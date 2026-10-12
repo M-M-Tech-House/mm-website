@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; background: #030712; font-family: 'Inter', sans-serif; color: white; }
+    #root { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
+    
+    .grid-bg { position: absolute; inset: 0; background-size: 50px 50px; background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px); }
+    
+    .app-window { width: 1600px; height: 900px; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; box-shadow: 0 40px 100px rgba(0,0,0,0.8); backdrop-filter: blur(20px); display: flex; overflow: hidden; position: relative; }
+    
+    /* Global Sidebar */
+    .sidebar { width: 300px; background: rgba(0,0,0,0.5); padding: 40px; display: flex; flex-direction: column; gap: 20px; border-right: 1px solid rgba(255,255,255,0.05);}
+    .sb-logo { font-size: 28px; font-weight: 900; background: linear-gradient(90deg, #10b981, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 40px; }
+    .sb-item { font-size: 18px; color: #64748b; font-weight: 600; padding: 16px; border-radius: 12px; transition: all 0.3s; }
+    .sb-item.active { background: rgba(59, 130, 246, 0.1); color: #3b82f6; border-left: 4px solid #3b82f6; }
+    
+    .scene { flex: 1; position: relative; padding: 40px; display: none; opacity: 0; }
+    .scene.active { display: flex; opacity: 1; }
+    
+    /* 1. OCR Tool */
+    .ocr-container { display: flex; gap: 40px; width: 100%; }
+    .ocr-doc { width: 500px; background: white; border-radius: 12px; padding: 40px; color: black; position: relative; overflow: hidden; }
+    .doc-head { border-bottom: 2px solid #e2e8f0; padding-bottom: 20px; margin-bottom: 20px; }
+    .laser { position: absolute; left: 0; width: 100%; height: 4px; background: #10b981; box-shadow: 0 0 20px 5px rgba(16, 185, 129, 0.5); opacity: 0; }
+    .highlight-box { position: absolute; border: 2px solid #10b981; background: rgba(16, 185, 129, 0.2); border-radius: 4px; opacity: 0; }
+    .ocr-json { flex: 1; background: #000; border-radius: 12px; padding: 40px; font-family: 'JetBrains Mono', monospace; font-size: 22px; line-height: 1.6; border: 1px solid #1e293b;}
+    
+    /* 2. Chatbot AI */
+    .chat-container { width: 100%; max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; background: #1e293b; border-radius: 20px; overflow: hidden; }
+    .chat-head { padding: 20px 40px; background: #0f172a; border-bottom: 1px solid #334155; font-size: 20px; font-weight: bold; }
+    .chat-body { flex: 1; padding: 40px; display: flex; flex-direction: column; gap: 30px; }
+    .msg { max-width: 80%; padding: 20px; border-radius: 20px; font-size: 18px; line-height: 1.5; opacity: 0; transform: translateY(20px); }
+    .msg.user { background: #3b82f6; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .msg.bot { background: #334155; align-self: flex-start; border-bottom-left-radius: 4px; }
+    .typing { display: flex; gap: 5px; align-items: center; height: 24px; opacity: 0; }
+    .type-dot { width: 8px; height: 8px; background: #94a3b8; border-radius: 50%; }
+    .sentiment-badge { position: absolute; top: 40px; right: 40px; background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #10b981; padding: 12px 24px; border-radius: 100px; font-weight: bold; font-size: 18px; opacity: 0; }
+    
+    /* 3. Predictive Analytics */
+    .pred-head { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 40px; }
+    .pred-btn { background: linear-gradient(90deg, #8b5cf6, #3b82f6); padding: 16px 32px; border-radius: 100px; font-weight: bold; display: flex; align-items: center; gap: 10px; cursor: pointer; position: relative; overflow: hidden; }
+    .pred-btn::before { content: ''; position: absolute; inset: 0; background: white; opacity: 0; }
+    .pred-chart { width: 100%; height: 600px; border: 1px dashed #334155; position: relative; border-radius: 16px; display: flex; align-items: flex-end; padding: 40px; gap: 20px;}
+    .pred-bar { flex: 1; background: #334155; border-radius: 8px 8px 0 0; position: relative; }
+    .pred-bar.future { background: #1e293b; border: 2px dashed #475569; border-bottom: none; }
+    .pred-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #3b82f6, #8b5cf6); opacity: 0; }
+  </style>
+</head>
+<body>
+  <audio class="clip" data-start="0" data-duration="35" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" loop autoplay volume="0.3"></audio>
+  
+  <div id="root" data-composition-id="main" data-start="0" data-duration="35" data-width="1920" data-height="1080">
+    <div class="grid-bg"></div>
+    
+    <div class="app-window">
+      <div class="sidebar">
+        <div class="sb-logo">M&M AI Engine</div>
+        <div class="sb-item active" id="sb1">1. Extracción OCR</div>
+        <div class="sb-item" id="sb2">2. Procesamiento NLP</div>
+        <div class="sb-item" id="sb3">3. Analítica Predictiva</div>
+      </div>
+      
+      <!-- 1. OCR Tool -->
+      <div class="scene active" id="scene-ocr">
+        <div class="ocr-container">
+          <div class="ocr-doc" id="doc">
+            <div class="doc-head">
+              <div style="font-size:24px;font-weight:900;">Global Logistics S.A.</div>
+              <div style="color:#64748b;">NIT: 900.123.456-7</div>
+            </div>
+            <div style="margin-bottom:20px;">
+              Factura No: <strong>INV-2026-4412</strong><br/>
+              Fecha: 14 Oct 2026
+            </div>
+            <table style="width:100%; text-align:left; border-collapse:collapse;">
+              <tr style="border-bottom:1px solid #e2e8f0;"><th>Descripción</th><th>Monto</th></tr>
+              <tr><td style="padding:10px 0;">Servicio de Carga Marítima</td><td>$ 8,500.00</td></tr>
+              <tr><td style="padding:10px 0;">Seguro Portuario</td><td>$ 1,200.00</td></tr>
+              <tr style="font-size:20px;font-weight:bold;border-top:2px solid black;"><td style="padding:10px 0;">TOTAL</td><td id="target-total">$ 9,700.00</td></tr>
+            </table>
+            
+            <div class="highlight-box" id="hl-1" style="width:250px;height:40px;top:40px;left:40px;"></div>
+            <div class="highlight-box" id="hl-2" style="width:160px;height:40px;top:110px;left:200px;"></div>
+            <div class="highlight-box" id="hl-3" style="width:160px;height:40px;top:260px;left:300px;"></div>
+            
+            <div class="laser" id="laser"></div>
+          </div>
+          
+          <div class="ocr-json">
+            <span style="color:#64748b;">// Procesando mediante modelo Vision IA...</span><br/><br/>
+            <span style="color:#eab308;">{</span><br/>
+            &nbsp;&nbsp;<span style="color:#38bdf8;">"vendor"</span>: <span style="color:#a3e635;opacity:0;" id="j-1">"Global Logistics S.A."</span>,<br/>
+            &nbsp;&nbsp;<span style="color:#38bdf8;">"invoice_id"</span>: <span style="color:#a3e635;opacity:0;" id="j-2">"INV-2026-4412"</span>,<br/>
+            &nbsp;&nbsp;<span style="color:#38bdf8;">"total_amount"</span>: <span style="color:#f472b6;opacity:0;" id="j-3">9700.00</span>,<br/>
+            &nbsp;&nbsp;<span style="color:#38bdf8;">"confidence_score"</span>: <span style="color:#f472b6;opacity:0;" id="j-4">0.998</span><br/>
+            <span style="color:#eab308;">}</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 2. Chatbot AI -->
+      <div class="scene" id="scene-nlp" style="justify-content:center;">
+        <div class="sentiment-badge" id="sentiment">★ Sentimiento: Positivo (95%)</div>
+        <div class="chat-container">
+          <div class="chat-head">🤖 M&M Asistente Virtual</div>
+          <div class="chat-body">
+            <div class="msg user" id="msg1">Hola, necesito ayuda urgente con mi pedido de ayer. Me cobraron doble en la tarjeta de crédito terminada en 4412.</div>
+            
+            <div class="typing" id="typing">
+              <div class="type-dot"></div><div class="type-dot"></div><div class="type-dot"></div>
+            </div>
+            
+            <div class="msg bot" id="msg2">Hola Luis. Lamento la confusión. He revisado nuestro sistema y veo el cobro duplicado. <strong>He procesado el reembolso de $45.00 inmediatamente</strong>. Lo verás reflejado en 24 horas. ¿Te puedo ayudar con algo más?</div>
+            
+            <div class="msg user" id="msg3">¡Wow, qué rápido! Muchas gracias, excelente servicio.</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 3. Predictive Analytics -->
+      <div class="scene" id="scene-pred" style="flex-direction:column;">
+        <div class="pred-head">
+          <div style="font-size:32px;font-weight:900;">Proyección de Ventas (Q4)</div>
+          <div class="pred-btn" id="pred-btn">✨ Generar Predicción IA</div>
+        </div>
+        <div class="pred-chart">
+          <!-- Históricos -->
+          <div class="pred-bar" style="height:30%"></div>
+          <div class="pred-bar" style="height:45%"></div>
+          <div class="pred-bar" style="height:40%"></div>
+          <div class="pred-bar" style="height:60%"></div>
+          <div class="pred-bar" style="height:50%"></div>
+          <div class="pred-bar" style="height:70%"></div>
+          
+          <!-- Futuros (AI predicted) -->
+          <div class="pred-bar future f-bar" style="height:20%"><div class="pred-overlay"></div></div>
+          <div class="pred-bar future f-bar" style="height:20%"><div class="pred-overlay"></div></div>
+          <div class="pred-bar future f-bar" style="height:20%"><div class="pred-overlay"></div></div>
+          <div class="pred-bar future f-bar" style="height:20%"><div class="pred-overlay"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = tl;
+
+    // SCENE 1: OCR
+    tl.to("#laser", { opacity: 1, duration: 0.2 }, 1)
+      .to("#laser", { top: "100%", duration: 3, ease: "power1.inOut" }, 1.2)
+      .to("#hl-1", { opacity: 1, duration: 0.2 }, 1.5)
+      .to("#j-1", { opacity: 1, duration: 0.2 }, 1.7)
+      .to("#hl-2", { opacity: 1, duration: 0.2 }, 2.5)
+      .to("#j-2", { opacity: 1, duration: 0.2 }, 2.7)
+      .to("#hl-3", { opacity: 1, duration: 0.2 }, 3.5)
+      .to("#j-3", { opacity: 1, duration: 0.2 }, 3.7)
+      .to("#j-4", { opacity: 1, duration: 0.2 }, 3.9)
+      .to("#laser", { opacity: 0, duration: 0.2 }, 4.2)
+      
+      // Transition to NLP (10s)
+      .to("#scene-ocr", { opacity: 0, duration: 0.5 }, 10)
+      .set("#scene-ocr", { display: "none" }, 10.5)
+      .set("#sb1", { className: "sb-item" }, 10.5)
+      .set("#sb2", { className: "sb-item active" }, 10.5)
+      .set("#scene-nlp", { display: "flex" }, 10.5)
+      .to("#scene-nlp", { opacity: 1, duration: 0.5 }, 10.5)
+      
+      // Chat interaction
+      .to("#msg1", { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 11)
+      .to("#typing", { opacity: 1, duration: 0.2 }, 12)
+      .to(".type-dot", { y: -5, duration: 0.3, stagger: 0.1, yoyo: true, repeat: 5 }, 12)
+      .to("#typing", { opacity: 0, duration: 0.2 }, 14)
+      .to("#msg2", { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 14.5)
+      .to("#msg3", { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 17)
+      .to("#sentiment", { opacity: 1, y: -20, duration: 1, ease: "power4.out" }, 17.5)
+      
+      // Transition to Predictive (22s)
+      .to("#scene-nlp", { opacity: 0, duration: 0.5 }, 22)
+      .set("#scene-nlp", { display: "none" }, 22.5)
+      .set("#sb2", { className: "sb-item" }, 22.5)
+      .set("#sb3", { className: "sb-item active" }, 22.5)
+      .set("#scene-pred", { display: "flex" }, 22.5)
+      .to("#scene-pred", { opacity: 1, duration: 0.5 }, 22.5)
+      
+      // Chart interaction
+      .to("#pred-btn", { scale: 0.95, duration: 0.1, yoyo: true, repeat: 1 }, 24) // auto click simulation
+      .to("#pred-btn::before", { opacity: 1, duration: 0.1, yoyo: true, repeat: 1 }, 24)
+      .to(".f-bar:nth-child(7)", { height: "75%", duration: 1, ease: "power2.out" }, 24.5)
+      .to(".f-bar:nth-child(8)", { height: "85%", duration: 1, ease: "power2.out" }, 24.7)
+      .to(".f-bar:nth-child(9)", { height: "95%", duration: 1, ease: "power2.out" }, 24.9)
+      .to(".f-bar:nth-child(10)", { height: "110%", duration: 1, ease: "power2.out" }, 25.1)
+      .to(".pred-overlay", { opacity: 1, duration: 1, stagger: 0.2 }, 25.5);
+
+    tl.seek(0);
+  </script>
+</body>
+</html>

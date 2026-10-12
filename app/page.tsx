@@ -6,7 +6,7 @@ import { LoadingScreen } from "@/components/loading-screen"
 import { Header } from "@/components/header"
 import { HeroSection } from "@/components/hero-section"
 import { StorytellingSection } from "@/components/storytelling-section"
-import { ServicesSection } from "@/components/services-section"
+import { MentorshipSection } from "@/components/mentorship-section"
 import { Footer } from "@/components/footer"
 
 export default function Home() {
@@ -47,6 +47,7 @@ export default function Home() {
           <HeroSection />
           <StorytellingSection />
           <ServicesSection />
+          <MentorshipSection />
           <Footer />
         </main>
       )}

@@ -13,6 +13,7 @@ const services = [
     subtitle: "Software único",
     description: "Soluciones exclusivas diseñadas para optimizar tus procesos reales, eliminando las funciones innecesarias que solo complican tu día a día.",
     span: "lg:col-span-3",
+    slug: "software-a-la-medida",
   },
   {
     icon: Globe,
@@ -20,6 +21,7 @@ const services = [
     subtitle: "Presencia y conversión",
     description: "Plataformas ultrarrápidas, tiendas en línea (e-commerce) y landing pages optimizadas para Google que convierten visitas en clientes.",
     span: "lg:col-span-3",
+    slug: "sitios-web",
   },
   {
     icon: Smartphone,
@@ -27,6 +29,7 @@ const services = [
     subtitle: "iOS y Android",
     description: "Aplicaciones fluidas, rápidas e intuitivas que tus clientes amarán llevar en sus bolsillos.",
     span: "lg:col-span-2",
+    slug: "aplicativos-moviles",
   },
   {
     icon: Sparkles,
@@ -34,6 +37,7 @@ const services = [
     subtitle: "Automatización inteligente",
     description: "Integración de automatizaciones inteligentes, lectura automatizada de datos (OCR) y modelos locales de lenguaje (LLMs) para decidir mejor.",
     span: "lg:col-span-2",
+    slug: "inteligencia-artificial",
   },
   {
     icon: Cpu,
@@ -41,6 +45,7 @@ const services = [
     subtitle: "Espacios conectados",
     description: "Automatización de tus espacios físicos (iluminación, seguridad, sensores) conectados directamente con tu software de gestión.",
     span: "lg:col-span-2",
+    slug: "domotica-iot",
   },
 ]
 
@@ -230,26 +235,39 @@ export function ServicesSection() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className={`group ${service.span}`}
             >
-              <div className="bg-white rounded-3xl p-8 h-full border border-slate-100/80 shadow-[0_4px_20px_rgba(15,23,42,0.02)] transition-all duration-500 hover:border-[#264164]/20 hover:shadow-[0_20px_40px_rgba(38,65,100,0.04)] hover:-translate-y-1">
-                {/* Icon Container */}
-                <div className="w-14 h-14 rounded-2xl bg-[#264164]/5 flex items-center justify-center mb-6 group-hover:bg-[#264164] transition-colors duration-500 shadow-sm">
-                  <service.icon className="w-6 h-6 text-[#264164] group-hover:text-white transition-colors duration-500" />
+              <div className="bg-white rounded-3xl p-8 h-full border border-slate-100/80 shadow-[0_4px_20px_rgba(15,23,42,0.02)] transition-all duration-500 hover:border-[#264164]/20 hover:shadow-[0_20px_40px_rgba(38,65,100,0.04)] hover:-translate-y-1 flex flex-col justify-between">
+                <div>
+                  {/* Icon Container */}
+                  <div className="w-14 h-14 rounded-2xl bg-[#264164]/5 flex items-center justify-center mb-6 group-hover:bg-[#264164] transition-colors duration-500 shadow-sm">
+                    <service.icon className="w-6 h-6 text-[#264164] group-hover:text-white transition-colors duration-500" />
+                  </div>
+
+                  {/* Subtitle / tag */}
+                  <span className="text-xs font-extrabold text-[#457bb3] tracking-wide uppercase">
+                    {service.subtitle}
+                  </span>
+
+                  {/* Title */}
+                  <h3 className="text-xl md:text-2xl font-bold mt-2 mb-4 text-slate-900">
+                    {service.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="text-slate-500 text-sm md:text-base leading-relaxed">
+                    {service.description}
+                  </p>
                 </div>
-
-                {/* Subtitle / tag */}
-                <span className="text-xs font-extrabold text-[#457bb3] tracking-wide uppercase">
-                  {service.subtitle}
-                </span>
-
-                {/* Title */}
-                <h3 className="text-xl md:text-2xl font-bold mt-2 mb-4 text-slate-900">
-                  {service.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-slate-500 text-sm md:text-base leading-relaxed">
-                  {service.description}
-                </p>
+                
+                {/* Saber Más Button */}
+                <div className="pt-6">
+                  <a
+                    href={`/servicios/${service.slug}`}
+                    className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#264164] hover:text-[#457bb3] transition-colors group/btn"
+                  >
+                    Saber Más
+                    <span className="transform translate-x-0 group-hover/btn:translate-x-1.5 transition-transform duration-300 ml-1">→</span>
+                  </a>
+                </div>
               </div>
             </motion.div>
           ))}

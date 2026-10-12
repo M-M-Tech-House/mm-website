@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta Comercial - Software EnCaja POS & Kardex | M&M Tech House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #264164;
+      --primary-dark: #1b2f48;
+      --accent: #457bb3;
+      --accent-light: #eaf2fb;
+      --highlight: #10b981;
+      --highlight-light: #ecfdf5;
+      --dark: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --card-bg: #f8fafc;
+      --paper: #ffffff;
+      --receipt-bg: #fafafa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #eef2f6;
+      color: var(--body);
+      line-height: 1.65;
+      padding: 30px 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .doc-container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--paper);
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    /* Top Accent Bars */
+    .top-bars {
+      width: 100%;
+    }
+    .top-bar-1 {
+      height: 8px;
+      background: var(--primary);
+    }
+    .top-bar-2 {
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .doc-inner {
+      padding: 44px 52px;
+    }
+
+    @media (max-width: 680px) {
+      .doc-inner {
+        padding: 24px 20px;
+      }
+    }
+
+    /* Header */
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1.5px solid var(--border);
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand-left img {
+      width: 62px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .brand-title h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+    }
+
+    .brand-title p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge-code {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-align: right;
+    }
+
+    .badge-code .tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-code .code {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    /* Title Section */
+    .title-banner {
+      text-align: center;
+      margin: 32px 0 28px;
+    }
+
+    .title-banner h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .title-banner h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .pill-subtitle {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* Client / Vendor Box */
+    .meta-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 650px) {
+      .meta-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta-col h4 {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .meta-col .party-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .meta-col p {
+      font-size: 0.8rem;
+      color: var(--body);
+      margin-bottom: 4px;
+    }
+
+    /* Content Sections */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 28px 0 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    p.paragraph {
+      font-size: 0.86rem;
+      color: var(--body);
+      text-align: justify;
+      margin-bottom: 14px;
+      line-height: 1.68;
+    }
+
+    /* Bullet List */
+    .feature-item {
+      margin-bottom: 12px;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .feature-item::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 1.1rem;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    .feature-item strong {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .feature-item p {
+      font-size: 0.84rem;
+      color: var(--body);
+      margin-top: 2px;
+      text-align: justify;
+    }
+
+    /* Document Showcase (Side-by-side examples) */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 24px 0 30px;
+    }
+
+    @media (max-width: 780px) {
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .showcase-card {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--card-bg);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    }
+
+    .showcase-header {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    /* Receipt preview style */
+    .receipt-box {
+      margin: 14px;
+      background: var(--receipt-bg);
+      border: 1px dashed #cbd5e1;
+      padding: 18px 16px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: #1e293b;
+    }
+
+    .receipt-box .text-center {
+      text-align: center;
+    }
+
+    .receipt-box .receipt-company {
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 3px;
+    }
+
+    .receipt-box .receipt-sub {
+      font-size: 0.7rem;
+      color: #64748b;
+      line-height: 1.35;
+    }
+
+    .receipt-box .dashed-line {
+      border-top: 1px dashed #94a3b8;
+      margin: 10px 0;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 3px 0;
+    }
+
+    .receipt-row.header {
+      font-weight: 700;
+      font-size: 0.72rem;
+      color: #0f172a;
+    }
+
+    .receipt-total {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #0f172a;
+    }
+
+    /* Cuenta Cobro formal preview style */
+    .cuenta-box {
+      margin: 14px;
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      padding: 14px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      color: #0f172a;
+    }
+
+    .cuenta-header-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+    }
+
+    .cuenta-header-table td {
+      border: 1px solid #64748b;
+      padding: 6px 8px;
+      vertical-align: middle;
+    }
+
+    .cuenta-client-box {
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      font-size: 0.72rem;
+    }
+
+    .cuenta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+    }
+
+    .cuenta-table th, .cuenta-table td {
+      border: 1px solid #64748b;
+      padding: 6px 8px;
+    }
+
+    .cuenta-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    .cuenta-legal {
+      font-size: 0.62rem;
+      color: #64748b;
+      line-height: 1.3;
+      margin-top: 8px;
+    }
+
+    .cuenta-sign {
+      margin-top: 12px;
+      border-top: 1px solid #0f172a;
+      display: inline-block;
+      padding-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* Pricing Section */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin: 24px 0 32px;
+    }
+
+    @media (max-width: 650px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .price-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 26px 24px;
+      position: relative;
+      border-left: 5px solid var(--primary);
+    }
+
+    .price-card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 8px 24px rgba(38, 65, 100, 0.08);
+      background: #ffffff;
+    }
+
+    .save-badge {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: var(--highlight);
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .plan-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .plan-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .plan-price {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--dark);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .price-card.featured .plan-price {
+      color: var(--primary);
+    }
+
+    .plan-unit {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .plan-features li {
+      font-size: 0.8rem;
+      color: var(--body);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plan-features li::before {
+      content: '✔';
+      color: var(--highlight);
+      font-weight: bold;
+    }
+
+    /* Signatures */
+    .signatures-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1.5px solid var(--border);
+    }
+
+    @media (max-width: 650px) {
+      .signatures-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sig-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+    }
+
+    .sig-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+
+    .sig-line {
+      border-top: 1.5px solid var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .sig-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .sig-role {
+      font-size: 0.74rem;
+      color: var(--body);
+      margin-top: 2px;
+    }
+
+    /* Action bar (Floating) */
+    .action-bar {
+      margin-top: 36px;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: background 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 4px 12px rgba(38, 65, 100, 0.2);
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-light);
+    }
+
+    /* Footer */
+    .doc-footer {
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="doc-container">
+    <div class="top-bars">
+      <div class="top-bar-1"></div>
+      <div class="top-bar-2"></div>
+    </div>
+
+    <div class="doc-inner">
+      <!-- HEADER -->
+      <header class="doc-header">
+        <div class="brand-left">
+          <img src="/images/logo.png" alt="M&M Tech House Logo">
+          <div class="brand-title">
+            <h1>M&M TECH HOUSE S.A.S.</h1>
+            <p>NIT: 901363776-2 • Soluciones Tecnológicas & Software Empresarial</p>
+            <p>Plataforma Integral de Gestión Comercial: EnCaja POS, Kardex & Cartera</p>
+          </div>
+        </div>
+        <div class="badge-code">
+          <div class="tag">Propuesta Comercial</div>
+          <div class="code">PROP-ENCAJA-2026-001</div>
+        </div>
+      </header>
+
+      <!-- TITLE -->
+      <section class="title-banner">
+        <h2>Propuesta de Servicios Tecnológicos y Software</h2>
+        <h3>Sistema EnCaja: POS, Kardex, Cartera & Calendario</h3>
+        <span class="pill-subtitle">Solución Especializada para Control Comercial y Autonomía Operativa</span>
+      </section>
+
+      <!-- METADATA PARTIES -->
+      <section class="meta-card">
+        <div class="meta-col">
+          <h4>Proveedor Tecnológico</h4>
+          <div class="party-name">M&M TECH HOUSE S.A.S.</div>
+          <p><strong>NIT:</strong> 901363776-2</p>
+          <p><strong>Representante Legal:</strong> Leonardo José Mira Pertuz</p>
+          <p><strong>Identificación:</strong> C.C. 1.047.395.329</p>
+          <p><strong>Contacto:</strong> info@mmtechhouse.co • www.mmtechhouse.com</p>
+          <p><strong>Solución:</strong> Sistema EnCaja (Operación Autónoma)</p>
+        </div>
+        <div class="meta-col">
+          <h4>Detalles de la Oferta</h4>
+          <div class="party-name">Cliente / Comercio Destinatario</div>
+          <p><strong>Tipo de Solución:</strong> Software POS, Inventario, Cartera & Calendario</p>
+          <p><strong>Modalidad:</strong> Suscripción Mensual o Anual (con Descuento)</p>
+          <p><strong>Fecha de Emisión:</strong> Octubre de 2026</p>
+          <p><strong>Vigencia:</strong> 30 días calendario</p>
+          <p><strong>Puesta en Marcha:</strong> Inmediata (Capacitación y Parametrización Incluida)</p>
+        </div>
+      </section>
+
+      <!-- 1. RESUMEN EJECUTIVO -->
+      <h3 class="section-title">1. Resumen Ejecutivo y Objetivo de la Solución</h3>
+      <p class="paragraph">
+        M&M TECH HOUSE S.A.S. se complace en presentar la propuesta técnica y comercial para la implementación del sistema EnCaja, una plataforma de software diseñada rigurosamente para optimizar las operaciones diarias de puntos de venta, el control de mercancías en bodega, la administración de cuentas por cobrar y la planificación temporal de comercios y empresas del sector retail y de servicios.
+      </p>
+      <p class="paragraph">
+        La solución EnCaja surge para resolver de raíz las fugas operativas que se producen al llevar ventas en papel, cuadernos o herramientas desconectadas. El sistema centraliza en un único entorno robusto y ágil cada transacción de venta, la rotación de bodega y la cartera de fiados, asegurando orden absoluto y disponibilidad en todo momento.
+      </p>
+
+      <!-- 2. MODULO I -->
+      <h3 class="section-title">2. Módulo I – Punto de Venta (POS + Tirilla POS / Recibo de Caja)</h3>
+      <p class="paragraph">
+        El módulo POS de EnCaja agiliza la atención al mostrador con una interfaz limpia, intuitiva y rápida, permitiendo facturar en segundos y llevar el control estricto de cada ingreso:
+      </p>
+      <div class="feature-item">
+        <strong>Facturación Ágil & Emisión de Comprobantes Térmicos y Digitales</strong>
+        <p>Permite buscar artículos por descripción o lector de código de barras. Genera tirillas de venta térmica tipo POS (58mm y 80mm) con numeración consecutiva, resolución DIAN parametrizable y recibos digitales oficiales en formato PDF listos para enviar por WhatsApp o correo electrónico.</p>
+      </div>
+      <div class="feature-item">
+        <strong>Múltiples Medios de Pago & Modalidad Mixta</strong>
+        <p>Soporte completo para pagos en efectivo, transferencias electrónicas (Bancolombia, Nequi, Daviplata, PSE), datáfono/tarjetas y cobro a crédito ("Fiado"), registrando de forma exacta los montos recibidos y el cálculo de cambio.</p>
+      </div>
+      <div class="feature-item">
+        <strong>Control de Caja, Movimientos y Cuadre de Turno</strong>
+        <p>Registro de base inicial de apertura, egresos menores de caja menor, ingresos adicionales y arqueo de caja con desglose detallado por medio de pago para prevenir descuadres y verificar saldos en cada jornada.</p>
+      </div>
+
+      <!-- 3. MODULO II -->
+      <h3 class="section-title">3. Módulo II – Control de Inventario y Kardex Automatizado</h3>
+      <p class="paragraph">
+        El inventario constituye el núcleo financiero y operativo de cualquier negocio comercial. El módulo de inventario de EnCaja provee trazabilidad integral de existencias para evitar pérdidas y garantizar abastecimiento permanente:
+      </p>
+      <div class="feature-item">
+        <strong>Kardex Autónomo y Trazabilidad de Movimientos</strong>
+        <p>Actualización automática del stock tras cada venta registrada o compra ingresada al software. Bitácora clara de compras a proveedores, salidas de mostrador, mermas, averías y devoluciones.</p>
+      </div>
+      <div class="feature-item">
+        <strong>Alertas Preventivas de Stock Mínimo</strong>
+        <p>Monitoreo inteligente de niveles críticos de mercancía que advierte con anticipación cuándo un producto está próximo a agotarse, optimizando la recompra sin sobrecostos de última hora.</p>
+      </div>
+      <div class="feature-item">
+        <strong>Control de Márgenes y Costeo de Mercancía</strong>
+        <p>Cálculo automático de costo unitario, precios de venta por escalas o volumen y valorización global de bodega, permitiendo conocer con certeza la rentabilidad bruta de cada producto comercializado.</p>
+      </div>
+
+      <!-- 4. MODULO III -->
+      <h3 class="section-title">4. Módulo III – CRM, Historial de Clientes y Fiados Sin Límite de Préstamo</h3>
+      <p class="paragraph">
+        La relación con los clientes y la administración de la cartera son pilares fundamentales de la confianza comercial. EnCaja profesionaliza la gestión crediticia otorgando máxima libertad comercial:
+      </p>
+      <div class="feature-item">
+        <strong>Directorio de Clientes y Trazabilidad Comercial</strong>
+        <p>Consolidación de base de datos con nombre, cédula o NIT, número de contacto, dirección y correo electrónico. Cada cliente cuenta con un historial completo de sus transacciones y hábitos de compra.</p>
+      </div>
+      <div class="feature-item">
+        <strong>Gestión de Cuentas por Cobrar y "Fiados" Sin Límite de Préstamo</strong>
+        <p>Los fiados y ventas a crédito no tienen límite de préstamo impuesto por el sistema. El comercio tiene plena autonomía para otorgar crédito a sus clientes sin topes restrictivos ni bloqueos de venta, asociando cada venta fiada al cliente correspondiente.</p>
+      </div>
+      <div class="feature-item">
+        <strong>Control y Liquidación Individual de Facturas Fiadas</strong>
+        <p>Trazabilidad clara de cada factura o transacción registrada bajo la modalidad a crédito. Permite consultar el estado de cada venta por cliente y liquidar o marcar como pagada cada factura de forma ágil e independiente al momento de recibir el pago.</p>
+      </div>
+
+      <!-- 5. MODULO IV -->
+      <h3 class="section-title">5. Módulo IV – Módulo de Calendario y Cronograma Operativo</h3>
+      <p class="paragraph">
+        El módulo de calendario permite coordinar y supervisar todas las operaciones comerciales organizadas cronológicamente, aportando orden financiero y previsibilidad al negocio:
+      </p>
+      <div class="feature-item">
+        <strong>Filtro Temporal y Consulta por Fechas (Día / Mes / Año)</strong>
+        <p>Herramienta de selección por fecha que permite auditar ventas, egresos de caja y compras correspondientes a cualquier jornada, semana o mes, facilitando cierres contables periódicos.</p>
+      </div>
+      <div class="feature-item">
+        <strong>Seguimiento a Vencimientos de Cobros y Pagos a Proveedores</strong>
+        <p>Programación de compromisos de pago de clientes fiados y vencimientos de facturas de proveedores en fechas determinadas, evitando olvidos de cobro y manteniendo la liquidez del negocio.</p>
+      </div>
+
+      <!-- 6. ARQUITECTURA -->
+      <h3 class="section-title">6. Arquitectura Tecnológica y Operación Autónoma (Local-First)</h3>
+      <p class="paragraph">
+        El sistema EnCaja está construido con una arquitectura sólida concebida por M&M Tech House para brindar máxima estabilidad y seguridad operativa:
+      </p>
+      <div class="feature-item">
+        <strong>Operación Autónoma Sin Dependencia de Tiempo Real ni Internet Permanente</strong>
+        <p>El sistema opera bajo un enfoque local-first autónomo. No requiere conexión en tiempo real permanente para procesar ventas, emitir tirillas ni consultar clientes; su caja jamás se detiene si la red o el servicio de internet presenta fallas.</p>
+      </div>
+      <div class="feature-item">
+        <strong>Sincronización Inteligente & Respaldos Periódicos</strong>
+        <p>Mecanismo de sincronización y copias de seguridad periódicas en infraestructura segura en la nube de M&M Tech House, garantizando la preservación, integridad y protección de la información transaccional de su negocio.</p>
+      </div>
+
+      <!-- 7. MODELOS DE SALIDAS DOCUMENTALES OFICIALES -->
+      <h3 class="section-title">7. Modelos de Salidas Documentales Oficiales del Sistema</h3>
+      <p class="paragraph">
+        El sistema EnCaja ofrece salidas de impresión y formatos digitales de alta fidelidad, diseñados según la normativa comercial colombiana. A continuación se presentan los ejemplos reales generados por el software:
+      </p>
+
+      <div class="showcase-grid">
+        <!-- EJEMPLO 1: FACTURA POS -->
+        <div class="showcase-card">
+          <div class="showcase-header">Ejemplo: Factura POS (Tirilla Térmica 80mm)</div>
+          <div class="receipt-box">
+            <div class="text-center">
+              <div class="receipt-company">EL CHARCO DEL INGENIERO</div>
+              <div class="receipt-sub">CC/NIT: 900.123.456-7<br>Régimen Responsable de IVA<br>Calle 123 # 45-67, Ciudad<br>Tel: 300 123 4567</div>
+              <div style="font-weight: 700; margin-top: 6px;">FACTURA POS Nº: POS1164</div>
+              <div class="receipt-sub">Fecha: 11/10/2026, 16:31:18<br>Cajero: Principal</div>
+            </div>
+            <div class="dashed-line"></div>
+            <div class="receipt-row header">
+              <span>Cant</span>
+              <span>Producto</span>
+              <span>Total</span>
+            </div>
+            <div class="receipt-row"><span>1</span><span>Papas Limon</span><span>$3000,00 COP</span></div>
+            <div class="receipt-row"><span>1</span><span>Detodito Mix</span><span>$3500,00 COP</span></div>
+            <div class="receipt-row"><span>1</span><span>Litro 1/2 Cocacola</span><span>$8000,00 COP</span></div>
+            <div class="receipt-row"><span>2</span><span>Pilsen</span><span>$9000,00 COP</span></div>
+            <div class="receipt-row"><span>1</span><span>Coctel</span><span>$15.000,00 COP</span></div>
+            <div class="receipt-row"><span>2</span><span>Aguardiente a Costo</span><span>$50.000,00 COP</span></div>
+            <div class="receipt-row"><span>1</span><span>Almuerzo</span><span>$20.000,00 COP</span></div>
+            <div class="dashed-line"></div>
+            <div class="receipt-row">
+              <span>Subtotal Base:</span>
+              <span>$108.500,00 COP</span>
+            </div>
+            <div class="receipt-row receipt-total">
+              <span>TOTAL A PAGAR:</span>
+              <span>$108.500,00 COP</span>
+            </div>
+            <div class="text-center" style="margin-top: 10px;">
+              <div class="receipt-sub">Res. DIAN 1876000000000 - 2026-01-01<br>Rango: POS-1 al POS-5000</div>
+              <div class="receipt-sub" style="margin-top: 4px;">Desarrollado por M&M Tech House<br>mmtechouse.co</div>
+              <div style="font-weight: 700; margin-top: 4px;">¡Gracias por su compra!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EJEMPLO 2: CUENTA DE COBRO -->
+        <div class="showcase-card">
+          <div class="showcase-header">Ejemplo: Cuenta de Cobro (Formato Formal)</div>
+          <div class="cuenta-box">
+            <table class="cuenta-header-table">
+              <tr>
+                <td style="width: 60%;">
+                  <strong>ÍNGRID GUTIÉRREZ HERNÁNDEZ</strong><br>
+                  CC/NIT: 22564710<br>
+                  Dirección: VEREDA LA MILAGROSA, SAN LUIS / ANTIOQUIA<br>
+                  Tel: 316 7424223
+                </td>
+                <td style="width: 40%; text-align: center;">
+                  <strong>CUENTA DE COBRO</strong><br>
+                  <span style="font-weight: 700; font-size: 0.8rem;">No. IDG145</span>
+                  <hr style="margin: 4px 0; border: none; border-top: 1px solid #64748b;">
+                  <div style="font-size: 0.65rem;">FECHA (D/M/A)</div>
+                  <strong style="font-size: 0.75rem;">11 / 10 / 2026</strong>
+                </td>
+              </tr>
+            </table>
+
+            <div class="cuenta-client-box">
+              <strong>Nombre:</strong> Hector luis Lopez Palacios &nbsp;|&nbsp; <strong>Tel:</strong> 3122226500<br>
+              <strong>CC/NIT:</strong> CC 1035862135 &nbsp;|&nbsp; <strong>Email:</strong> cliente@correo.com<br>
+              <strong>Dirección:</strong> Cr 44a #53 11
+            </div>
+
+            <table class="cuenta-table">
+              <thead>
+                <tr>
+                  <th>DEBE POR CONCEPTO DE:</th>
+                  <th style="text-align: right; width: 35%;">VALOR</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    1 x Afiliación a EPS, pensión (nuevo), ARL y Caja<br>
+                    <span style="font-size: 0.65rem; color: #64748b;">Nota: Soporte formal y registro de trámite</span>
+                    <div style="margin-top: 10px; font-weight: 600; font-size: 0.68rem; text-align: center;">
+                      Favor efectuar el pago en: consignación en cuenta de ahorros No. 61163322322 de Bancolombia
+                    </div>
+                  </td>
+                  <td style="text-align: right; font-weight: 700;">$ 110.000,00 COP</td>
+                </tr>
+                <tr>
+                  <td><strong>TOTAL</strong></td>
+                  <td style="text-align: right; font-weight: 800; font-size: 0.82rem;">$ 110.000,00 COP</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="cuenta-legal">
+              Nota Legal: Cuenta de cobro elaborada por computador según resolución 1165/96. No responsable de IVA. Parágrafo 2 del artículo 383 y numeral 10 del artículo 206 del Estatuto Tributario.
+            </div>
+
+            <div class="cuenta-sign">
+              ÍNGRID GUTIÉRREZ HERNÁNDEZ<br>
+              CC/NIT: 22564710
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="paragraph">
+        Ambos modelos pueden imprimirse directamente en impresoras térmicas (58mm y 80mm por Bluetooth/USB) o generarse como archivos PDF estándar listos para enviar por canales de mensajería instantánea o correo electrónico, sin costo adicional por documento.
+      </p>
+
+      <!-- 8. PROPUESTA ECONOMICA -->
+      <h3 class="section-title">8. Propuesta Económica y Planes de Suscripción</h3>
+      <p class="paragraph">
+        M&M TECH HOUSE S.A.S. ofrece un esquema de licenciamiento y soporte integral con dos alternativas claras, diseñadas para brindar flexibilidad o el máximo beneficio económico:
+      </p>
+
+      <div class="pricing-grid">
+        <!-- PLAN MENSUAL -->
+        <div class="price-card">
+          <div class="plan-title">Plan Mensual</div>
+          <div class="plan-sub">Máxima flexibilidad operativa</div>
+          <div class="plan-price">
+            $165.000
+            <span class="plan-unit">COP + IVA / mes</span>
+          </div>
+          <ul class="plan-features">
+            <li>POS, Kardex, Cartera y Calendario incluidos</li>
+            <li>Soporte continuo y actualizaciones de software</li>
+            <li>Sin cláusulas forzosas ni penalidades de retiro</li>
+          </ul>
+        </div>
+
+        <!-- PLAN ANUAL -->
+        <div class="price-card featured">
+          <div class="save-badge">Ahorro Preferencial</div>
+          <div class="plan-title">Plan Anual (Recomendado)</div>
+          <div class="plan-sub">Equivale a solo $150.000 + IVA / mes</div>
+          <div class="plan-price">
+            $1.800.000
+            <span class="plan-unit">COP + IVA / año</span>
+          </div>
+          <ul class="plan-features">
+            <li>Ahorro de $180.000 COP (>1 mes gratis de servicio)</li>
+            <li>Carga asistida del catálogo y soporte preferencial</li>
+            <li>Congelamiento de tarifa durante los 12 meses</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 9. CRONOGRAMA -->
+      <h3 class="section-title">9. Cronograma de Implementación, Capacitación y Soporte</h3>
+      <div class="feature-item">
+        <strong>Parametrización y Puesta en Marcha (Día 1 a 2)</strong>
+        <p>Configuración de datos fiscales del comercio (NIT, dirección, resolución DIAN, cuentas bancarias de cobro), carga del logo institucional y parametrización de medios de pago.</p>
+      </div>
+      <div class="feature-item">
+        <strong>Carga de Catálogo Inicial y Capacitación al Personal</strong>
+        <p>Importación de artículos y precios base. Capacitación práctica dirigida a administradores y personal de caja en el uso de POS, Kardex, Cartera de Fiados y Calendario.</p>
+      </div>
+      <div class="feature-item">
+        <strong>Soporte Técnico Continuo y Acompañamiento Empresarial</strong>
+        <p>Canal directo de atención para resolver dudas operativas, asistencia técnica remota y entrega de mejoras funcionales del software sin costos ocultos.</p>
+      </div>
+
+      <!-- 10. CONDICIONES -->
+      <h3 class="section-title">10. Condiciones Comerciales y Validez</h3>
+      <p class="paragraph">
+        • <strong>Forma de Pago:</strong> Pago anticipado mensual o anual a nombre de M&M Tech House S.A.S. mediante transferencia electrónica (Bancolombia, PSE, Nequi).<br>
+        • <strong>Equipamiento Compatible:</strong> Computador de escritorio, portátil o terminal con periféricos estándar (lector USB y mini impresora térmica USB o Bluetooth).<br>
+        • <strong>Validez de la Oferta:</strong> 30 días calendario a partir de su fecha de emisión.
+      </p>
+
+      <!-- SIGNATURES -->
+      <section class="signatures-grid">
+        <div class="sig-card">
+          <div class="sig-title">Presentado por (Proveedor):</div>
+          <div class="sig-line"></div>
+          <div class="sig-name">LEONARDO JOSÉ MIRA PERTUZ</div>
+          <div class="sig-role">Representante Legal - M&M TECH HOUSE S.A.S.</div>
+          <div class="sig-role">NIT: 901363776-2 • C.C. 1.047.395.329</div>
+          <div class="sig-role">info@mmtechhouse.co • Bogotá D.C. / Cartagena</div>
+        </div>
+
+        <div class="sig-card">
+          <div class="sig-title">Aceptación de la Propuesta (Cliente):</div>
+          <div class="sig-line"></div>
+          <div class="sig-name">FIRMA / ACEPTACIÓN AUTORIZADA</div>
+          <div class="sig-role">Nombre / Razón Social: _________________________</div>
+          <div class="sig-role">Cédula / NIT: _________________________________</div>
+          <div class="sig-role">Plan Aceptado: [ &nbsp; ] Mensual &nbsp;&nbsp;&nbsp;&nbsp; [ &nbsp; ] Anual</div>
+        </div>
+      </section>
+
+      <!-- ACTION BUTTONS -->
+      <div class="action-bar">
+        <a href="/Propuesta_Comercial_EnCaja_MM_Tech_House.pdf" target="_blank" class="btn">
+          Descargar Propuesta Oficial en PDF
+        </a>
+        <a href="/FacturaPOS_1791754278037.pdf" target="_blank" class="btn btn-secondary">
+          Ver Tirilla POS Original
+        </a>
+        <a href="/images/CuentaCobro_IDG145.pdf" target="_blank" class="btn btn-secondary">
+          Ver Cuenta de Cobro Original
+        </a>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="doc-footer">
+      M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • info@mmtechhouse.co • www.mmtechhouse.com • Propuesta Comercial PROP-ENCAJA-2026-001
+    </footer>
+  </div>
+
+</body>
+</html>

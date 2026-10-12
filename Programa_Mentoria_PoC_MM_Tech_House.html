@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programa de Mentoría & Prueba de Concepto Técnica (3 Semanas) | M&M Tech House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #264164;
+      --primary-dark: #1b2f48;
+      --accent: #457bb3;
+      --accent-light: #eaf2fb;
+      --highlight: #10b981;
+      --highlight-light: #ecfdf5;
+      --dark: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --card-bg: #f8fafc;
+      --paper: #ffffff;
+      --danger: #ef4444;
+      --danger-light: #fef2f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #eef2f6;
+      color: var(--body);
+      line-height: 1.65;
+      padding: 30px 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .doc-container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--paper);
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .top-bars {
+      width: 100%;
+    }
+    .top-bar-1 {
+      height: 8px;
+      background: var(--primary);
+    }
+    .top-bar-2 {
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .doc-inner {
+      padding: 44px 52px;
+    }
+
+    @media (max-width: 680px) {
+      .doc-inner {
+        padding: 24px 20px;
+      }
+    }
+
+    /* Header */
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1.5px solid var(--border);
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand-left img {
+      width: 62px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .brand-title h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+    }
+
+    .brand-title p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge-code {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-align: right;
+    }
+
+    .badge-code .tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-code .code {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    /* Title Section */
+    .title-banner {
+      text-align: center;
+      margin: 32px 0 26px;
+    }
+
+    .title-banner h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .title-banner h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .pill-subtitle {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* Program Metadata Card */
+    .meta-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 650px) {
+      .meta-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta-col h4 {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .meta-col .party-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .meta-col p {
+      font-size: 0.8rem;
+      color: var(--body);
+      margin-bottom: 4px;
+    }
+
+    /* Section Headings */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 28px 0 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    p.paragraph {
+      font-size: 0.86rem;
+      color: var(--body);
+      text-align: justify;
+      margin-bottom: 14px;
+      line-height: 1.68;
+    }
+
+    /* Routes Side by Side */
+    .routes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 20px 0 28px;
+    }
+
+    @media (max-width: 720px) {
+      .routes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .route-card {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--card-bg);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .route-header {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      text-align: center;
+      letter-spacing: 0.4px;
+    }
+
+    .route-card.route-b .route-header {
+      background: var(--accent);
+    }
+
+    .route-body {
+      padding: 18px 20px;
+      flex-grow: 1;
+    }
+
+    .route-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .route-body ul {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .route-body li {
+      font-size: 0.8rem;
+      color: var(--body);
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 14px;
+      text-align: justify;
+    }
+
+    .route-body li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .poc-highlight {
+      background: #ffffff;
+      border-left: 3px solid var(--highlight);
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      color: var(--dark);
+      margin-top: 12px;
+      font-weight: 500;
+    }
+
+    /* Timeline Cards */
+    .timeline-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 20px 0 28px;
+    }
+
+    .timeline-card {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 550px) {
+      .timeline-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .timeline-badge {
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 10px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+    }
+
+    .timeline-badge small {
+      font-size: 0.65rem;
+      font-weight: 500;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .timeline-content {
+      padding: 16px 20px;
+    }
+
+    .timeline-content h4 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .timeline-content ul {
+      list-style: none;
+    }
+
+    .timeline-content li {
+      font-size: 0.78rem;
+      color: var(--body);
+      margin-bottom: 4px;
+      position: relative;
+      padding-left: 12px;
+    }
+
+    .timeline-content li::before {
+      content: '✔';
+      position: absolute;
+      left: 0;
+      color: var(--highlight);
+      font-size: 0.7rem;
+    }
+
+    /* Scope Comparison (In vs Out) */
+    .scope-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 20px 0 28px;
+    }
+
+    @media (max-width: 720px) {
+      .scope-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .scope-box {
+      border-radius: 8px;
+      padding: 18px 20px;
+      border: 1.5px solid;
+    }
+
+    .scope-box.scope-in {
+      background: var(--highlight-light);
+      border-color: var(--highlight);
+    }
+
+    .scope-box.scope-out {
+      background: var(--danger-light);
+      border-color: var(--danger);
+    }
+
+    .scope-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scope-in .scope-title {
+      color: #065f46;
+    }
+
+    .scope-out .scope-title {
+      color: #991b1b;
+    }
+
+    .scope-box ul {
+      list-style: none;
+    }
+
+    .scope-box li {
+      font-size: 0.78rem;
+      margin-bottom: 8px;
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    .scope-in li {
+      color: #064e3b;
+    }
+
+    .scope-out li {
+      color: #7f1d1d;
+    }
+
+    /* Bullet List */
+    .feature-item {
+      margin-bottom: 12px;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .feature-item::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 1.1rem;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    .feature-item strong {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .feature-item p {
+      font-size: 0.84rem;
+      color: var(--body);
+      margin-top: 2px;
+      text-align: justify;
+    }
+
+    /* Registration Form Card */
+    .registration-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      padding: 24px;
+      margin-top: 28px;
+    }
+
+    .form-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .route-selection-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .route-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .route-option:hover {
+      background: var(--accent-light);
+    }
+
+    .route-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .form-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .form-fields-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      background: #ffffff;
+    }
+
+    /* Action bar */
+    .action-bar {
+      margin-top: 34px;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: background 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 4px 12px rgba(38, 65, 100, 0.2);
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-light);
+    }
+
+    /* Footer */
+    .doc-footer {
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="doc-container">
+    <div class="top-bars">
+      <div class="top-bar-1"></div>
+      <div class="top-bar-2"></div>
+    </div>
+
+    <div class="doc-inner">
+      <!-- HEADER -->
+      <header class="doc-header">
+        <div class="brand-left">
+          <img src="/images/logo.png" alt="M&M Tech House Logo">
+          <div class="brand-title">
+            <h1>M&M TECH HOUSE S.A.S.</h1>
+            <p>NIT: 901363776-2 • Ingeniería de Software & Transformación Digital</p>
+            <p>Programa de Acompañamiento Empresarial & Prototipado Tecnológico</p>
+          </div>
+        </div>
+        <div class="badge-code">
+          <div class="tag">Convocatoria Especial</div>
+          <div class="code">MENT-POC-2026-001</div>
+        </div>
+      </header>
+
+      <!-- TITLE -->
+      <section class="title-banner">
+        <h2>Programa de Mentoría & Prueba de Concepto Técnica (PoC)</h2>
+        <h3>Acompañamiento Estratégico y Prototipado Rápido para Pequeñas Empresas</h3>
+        <span class="pill-subtitle">Duración: 3 Semanas • Modalidad 100% Gratuita • Cupos Limitados</span>
+      </section>
+
+      <!-- METADATA CARD -->
+      <section class="meta-card">
+        <div class="meta-col">
+          <h4>Organización Responsable</h4>
+          <div class="party-name">M&M TECH HOUSE S.A.S.</div>
+          <p><strong>NIT:</strong> 901363776-2</p>
+          <p><strong>Facilitador Técnico:</strong> Equipo de Ingeniería de Software</p>
+          <p><strong>Contacto:</strong> info@mmtechhouse.co • www.mmtechhouse.com</p>
+          <p><strong>Modalidad:</strong> Sesiones virtuales 1 a 1 (60 min / semana)</p>
+        </div>
+        <div class="meta-col">
+          <h4>Características del Programa</h4>
+          <div class="party-name">Diagnóstico + Prototipo Funcional (PoC)</div>
+          <p><strong>Inversión Económica:</strong> $0 COP (Acceso Gratuito por Convocatoria)</p>
+          <p><strong>Objetivo Central:</strong> Validar antes de invertir en software definitivo</p>
+          <p><strong>Entregable Final:</strong> Prototipo funcional demo + Hoja de ruta técnica</p>
+        </div>
+      </section>
+
+      <!-- 1. OBJETIVO -->
+      <h3 class="section-title">1. Objetivo y Metodología del Programa</h3>
+      <p class="paragraph">
+        El propósito de este programa gratuito de 3 semanas es acompañar a pequeñas empresas a <strong>diagnosticar, diseñar y validar mediante una Prueba de Concepto (PoC) funcional</strong> la automatización de un área crítica de su negocio, seleccionando un único eje de trabajo: <strong>Ruta A (Marketing y Ventas)</strong> o <strong>Ruta B (Gestión Inteligente de Inventario)</strong>.
+      </p>
+      <p class="paragraph">
+        A diferencia de las consultorías tradicionales que solo entregan diapositivas o reportes teóricos, M&M Tech House demuestra en la práctica la viabilidad técnica de la solución construyendo un prototipo funcional en vivo. Esto permite que el equipo directivo experimente el valor real de la automatización en un entorno ágil antes de comprometer inversiones económicas significativas.
+      </p>
+
+      <!-- 2. RUTAS -->
+      <h3 class="section-title">2. Modalidad: Elección de un Único Eje de Enfoque</h3>
+      <p class="paragraph">
+        Para asegurar la entrega del prototipo funcional dentro de los tiempos previstos, cada empresa seleccionará exclusivamente una (1) de las dos rutas especializadas al inicio del programa:
+      </p>
+
+      <div class="routes-grid">
+        <!-- RUTA A -->
+        <div class="route-card">
+          <div class="route-header">Ruta A: Marketing & Ventas</div>
+          <div class="route-body">
+            <div class="route-tag">Enfoque: Captación digital y seguimiento comercial de prospectos.</div>
+            <ul>
+              <li>Diagnóstico del embudo actual de prospección y ventas.</li>
+              <li>Detección de puntos de fuga y demoras en atención al cliente.</li>
+              <li>Diseño de arquitectura de respuestas y avisos automáticos.</li>
+            </ul>
+            <div class="poc-highlight">
+              <strong>PoC Funcional a Entregar:</strong> Flujo demo de captación y notificación (ej. Formulario web ➔ Alerta automática vía WhatsApp o email ➔ Creación inmediata de registro en CRM).
+            </div>
+          </div>
+        </div>
+
+        <!-- RUTA B -->
+        <div class="route-card route-b">
+          <div class="route-header">Ruta B: Inventario & Operación</div>
+          <div class="route-body">
+            <div class="route-tag">Enfoque: Control de existencias y alertas de reposición de stock.</div>
+            <ul>
+              <li>Diagnóstico de registro de entradas, salidas y mermas en bodega.</li>
+              <li>Identificación de desabastecimientos y costos ocultos.</li>
+              <li>Diseño de lógica de alertas automáticas y stock crítico.</li>
+            </ul>
+            <div class="poc-highlight">
+              <strong>PoC Funcional a Entregar:</strong> Prototipo demo de registro de movimientos (ej. Simulación de venta ➔ Descuento automático de stock ➔ Disparo de alerta por nivel mínimo).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. CRONOGRAMA -->
+      <h3 class="section-title">3. Cronograma de 3 Semanas (Del Diagnóstico a la Demo en Vivo)</h3>
+      <p class="paragraph">
+        El programa se desarrolla a lo largo de 3 semanas mediante reuniones estructuradas de 60 minutos con nuestro equipo de ingeniería:
+      </p>
+
+      <div class="timeline-container">
+        <div class="timeline-card">
+          <div class="timeline-badge">
+            SEMANA 1
+            <small>60 min</small>
+          </div>
+          <div class="timeline-content">
+            <h4>Diagnóstico & Definición del Caso de Uso</h4>
+            <ul>
+              <li>Levantamiento del proceso operativo actual en la ruta seleccionada.</li>
+              <li>Identificación del cuello de botella más costoso o repetitivo.</li>
+              <li>Selección y delimitación del flujo clave ("Happy Path") a prototipar.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-card">
+          <div class="timeline-badge">
+            SEMANA 2
+            <small>60 min</small>
+          </div>
+          <div class="timeline-content">
+            <h4>Arquitectura & Validación Previa</h4>
+            <ul>
+              <li>Presentación del diagrama de arquitectura y herramientas recomendadas.</li>
+              <li>Aprobación formal de la lógica del flujo para la Prueba de Concepto.</li>
+              <li>Recopilación de requerimientos y datos muestra para el prototipo.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-card">
+          <div class="timeline-badge">
+            SEMANA 3
+            <small>60 min</small>
+          </div>
+          <div class="timeline-content">
+            <h4>Demostración de la PoC & Plan Maestro</h4>
+            <ul>
+              <li>Demostración en vivo de la Prueba de Concepto (PoC) funcionando.</li>
+              <li>Entrega formal del documento de Hoja de Ruta Técnica con recomendaciones.</li>
+              <li>Sesión de retroalimentación, testimonios y opciones de continuidad.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. QUE ES Y QUE NO ES LA POC -->
+      <h3 class="section-title">4. ¿Qué es y qué NO es la Prueba de Concepto (PoC)? (Límites y Blindaje)</h3>
+      <p class="paragraph">
+        Para garantizar la transparencia y el éxito del programa gratuito, el alcance técnico de la Prueba de Concepto está claramente delimitado por las siguientes condiciones operativas:
+      </p>
+
+      <div class="scope-grid">
+        <div class="scope-box scope-in">
+          <div class="scope-title">✔ Alcance de la Prueba de Concepto (PoC)</div>
+          <ul>
+            <li><strong>Entorno de Demostración (Sandbox):</strong> El prototipo se construye y valida en un entorno controlado por M&M Tech House utilizando datos de prueba.</li>
+            <li><strong>Un Único Flujo Clave ("Happy Path"):</strong> Se automatiza una secuencia clave de inicio a fin para comprobar la viabilidad lógica de la solución.</li>
+            <li><strong>Demostración en Vivo:</strong> Se exhibe su funcionamiento práctico durante la sesión final de la Semana 3.</li>
+          </ul>
+        </div>
+
+        <div class="scope-box scope-out">
+          <div class="scope-title">🚫 Fuera de Alcance (Límites Claros)</div>
+          <ul>
+            <li><strong>No es Producción:</strong> No se conecta directamente a servidores, bases de datos reales ni banca operativa de la empresa.</li>
+            <li><strong>Sin Migración Masiva:</strong> No incluye carga histórica de catálogos ni bases de clientes.</li>
+            <li><strong>No es Software Final:</strong> No incluye desarrollos completos ni soporte continuado sin contrato posterior.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. COMPROMISOS -->
+      <h3 class="section-title">5. Compromisos y Reglas de Participación (Valor por Valor)</h3>
+      <p class="paragraph">
+        Este programa se fundamenta en un acuerdo de colaboración profesional mutua ("Valor por Valor"), donde ambas partes asumen responsabilidades claras:
+      </p>
+      <div class="feature-item">
+        <strong>Compromisos de la Empresa Participante</strong>
+        <p>Asistencia puntual a las 3 sesiones agendadas (notificar cualquier cambio con al menos 24 horas de antelación). Participación indispensable de un tomador de decisión (socio, fundador o líder del área). Entrega oportuna de los datos muestra requeridos en la Semana 1. Al culminar, diligenciar una breve encuesta de satisfacción, aportar un testimonio sobre la experiencia y considerar a M&M Tech House como primera opción para desarrollos definitivos.</p>
+      </div>
+      <div class="feature-item">
+        <strong>Compromisos de M&M Tech House</strong>
+        <p>Estricta confidencialidad sobre la información suministrada. Explicación técnica en lenguaje de negocio accesible y claro, sin tecnicismos innecesarios. Cumplimiento puntual en el desarrollo y demostración en vivo de la PoC y entrega de la Hoja de Ruta Técnica personalizada.</p>
+      </div>
+
+      <!-- 6. CONTINUIDAD -->
+      <h3 class="section-title">6. Continuidad tras la Graduación del Programa</h3>
+      <p class="paragraph">
+        Una vez validada la Prueba de Concepto en la Semana 3, la empresa contará con el criterio técnico y operativo para decidir su siguiente paso:
+      </p>
+      <div class="feature-item">
+        <strong>Opción A – Implementación Interna</strong>
+        <p>La empresa conserva la Hoja de Ruta Técnica, diagramas de flujo y recomendaciones para evaluar su implementación de forma autónoma con su propio equipo o recursos.</p>
+      </div>
+      <div class="feature-item">
+        <strong>Opción B – Pase a Producción con M&M Tech House (Beneficio Preferencial)</strong>
+        <p>Si la empresa decide convertir la PoC en una solución definitiva conectada a sus sistemas de producción, M&M Tech House formulará una propuesta formal de ingeniería con tarifas preferenciales y acompañamiento continuo.</p>
+      </div>
+
+      <!-- 7. ACTA DE INSCRIPCION -->
+      <h3 class="section-title">7. Acta de Inscripción, Selección de Ruta y Compromiso</h3>
+      <p class="paragraph">
+        Diligencie el siguiente formulario para formalizar su postulación al programa de mentoría gratuita:
+      </p>
+
+      <section class="registration-card">
+        <div class="form-title">Selección de Ruta Temática y Postulación Oficial</div>
+        
+        <div class="route-selection-box">
+          <div style="font-size: 0.74rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 8px;">
+            Seleccione la Ruta para la PoC (Exclusivamente una opción):
+          </div>
+          <label class="route-option">
+            <input type="radio" name="route" value="A" checked>
+            <span>Ruta A: Automatización de Marketing y Ventas (Captación, Avisos & CRM)</span>
+          </label>
+          <label class="route-option">
+            <input type="radio" name="route" value="B">
+            <span>Ruta B: Gestión Inteligente de Inventario (Entradas/Salidas & Alertas de Stock)</span>
+          </label>
+        </div>
+
+        <div class="form-fields-grid">
+          <div class="form-group">
+            <label>Nombre de la Empresa</label>
+            <input type="text" placeholder="Ej. Comercializadora Andina S.A.S.">
+          </div>
+          <div class="form-group">
+            <label>Representante / Cargo</label>
+            <input type="text" placeholder="Ej. Carlos Mendoza - Gerente General">
+          </div>
+          <div class="form-group">
+            <label>Correo Electrónico de Contacto</label>
+            <input type="email" placeholder="gerencia@empresa.com">
+          </div>
+          <div class="form-group">
+            <label>Teléfono Celular / WhatsApp</label>
+            <input type="tel" placeholder="+57 300 123 4567">
+          </div>
+          <div class="form-group">
+            <label>Firma / Aceptación Autorizada</label>
+            <input type="text" placeholder="Firma digital o nombre completo">
+          </div>
+          <div class="form-group">
+            <label>Fecha de Postulación</label>
+            <input type="text" value="Octubre de 2026" readonly>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTION BUTTONS -->
+      <div class="action-bar">
+        <a href="/Programa_Mentoria_PoC_MM_Tech_House.pdf" target="_blank" class="btn">
+          Descargar Documento Oficial en PDF
+        </a>
+        <a href="mailto:info@mmtechhouse.co?subject=Postulación%20Programa%20de%20Mentoría%20y%20PoC" class="btn btn-secondary">
+          Postular mi Empresa por Correo
+        </a>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="doc-footer">
+      M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • info@mmtechhouse.co • www.mmtechhouse.com • MENT-POC-2026-001
+    </footer>
+  </div>
+
+</body>
+</html>

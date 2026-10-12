@@ -123,12 +123,13 @@ export default function CuentaDeCobroPage() {
   const [user, setUser] = useState<FirebaseUser | null>(null)
   const [isAuthLoading, setIsAuthLoading] = useState(true)
   const [customLogo, setCustomLogo] = useState<string>("")
+  const [customSignature, setCustomSignature] = useState<string>("")
 
   const [emisor, setEmisor] = useState({ nombre: "", nit: "", telefono: "", email: "" })
   const [cliente, setCliente] = useState({ nombre: "", nit: "" })
   const [cobro, setCobro] = useState({ numero: "001", fecha: "" })
-  const [conceptos, setConceptos] = useState<Array<{ descripcion: string, valor: string }>>([
-    { descripcion: "", valor: "" }
+  const [conceptos, setConceptos] = useState<Array<{ descripcion: string, valor: string, cantidad?: string, valorUnitario?: string }>>([
+    { descripcion: "", valor: "", cantidad: "1", valorUnitario: "" }
   ])
   const [pago, setPago] = useState({ banco: "", tipoCuenta: "Ahorros", numeroCuenta: "" })
   
@@ -170,6 +171,7 @@ export default function CuentaDeCobroPage() {
         await loadUserData(currentUser.uid)
       } else {
         setCustomLogo("")
+        setCustomSignature("")
         const savedClientsList = localStorage.getItem("mm_invoice_clients")
         if (savedClientsList) setSavedClients(JSON.parse(savedClientsList))
         else setSavedClients([])
@@ -182,12 +184,15 @@ export default function CuentaDeCobroPage() {
   const loadUserData = async (uid: string) => {
     if (!db) return
     try {
-      // 1. Load Custom Logo Settings
+      // 1. Load Custom Logo and Signature Settings
       const settingsDoc = await getDoc(doc(db, "users", uid, "settings", "profile"))
       if (settingsDoc.exists()) {
         const data = settingsDoc.data()
         if (data.logo) {
           setCustomLogo(data.logo)
+        }
+        if (data.signature) {
+          setCustomSignature(data.signature)
         }
       }
 
@@ -369,6 +374,76 @@ export default function CuentaDeCobroPage() {
     }
   }
 
+  // Signature Upload & Compression helper (max 300x150 px, stored as base64 in Firestore/localStorage)
+  const handleSignatureUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    if (!file.type.startsWith("image/")) {
+      alert("Por favor selecciona un archivo de imagen válido.")
+      return
+    }
+
+    const reader = new FileReader()
+    reader.onload = (event) => {
+      const img = new Image()
+      img.onload = () => {
+        const canvas = document.createElement("canvas")
+        const MAX_WIDTH = 300
+        const MAX_HEIGHT = 150
+        let width = img.width
+        let height = img.height
+
+        if (width > height) {
+          if (width > MAX_WIDTH) {
+            height *= MAX_WIDTH / width
+            width = MAX_WIDTH
+          }
+        } else {
+          if (height > MAX_HEIGHT) {
+            width *= MAX_HEIGHT / height
+            width = MAX_HEIGHT
+          }
+        }
+
+        canvas.width = width
+        canvas.height = height
+        const ctx = canvas.getContext("2d")
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, width, height)
+          const compressedBase64 = canvas.toDataURL("image/png")
+          setCustomSignature(compressedBase64)
+          
+          if (user && db) {
+            setDoc(doc(db, "users", user.uid, "settings", "profile"), {
+              signature: compressedBase64
+            }, { merge: true }).catch(err => {
+              console.error("Error saving signature to Firestore:", err)
+            })
+          }
+        }
+      }
+      img.src = event.target?.result as string
+    }
+    reader.readAsDataURL(file)
+  }
+
+  // Signature Delete helper
+  const handleDeleteSignature = async () => {
+    if (confirm("¿Seguro que deseas eliminar la firma personalizada?")) {
+      setCustomSignature("")
+      if (user && db) {
+        try {
+          await setDoc(doc(db, "users", user.uid, "settings", "profile"), {
+            signature: null
+          }, { merge: true })
+        } catch (err) {
+          console.error("Error deleting signature from Firestore:", err)
+        }
+      }
+    }
+  }
+
   // Hydration handling
   useEffect(() => {
     const today = new Date().toISOString().split("T")[0]
@@ -384,8 +459,24 @@ export default function CuentaDeCobroPage() {
     const savedDraft = localStorage.getItem("mm_invoice_draft")
     if (savedDraft) setCobro(prev => ({ ...prev, ...JSON.parse(savedDraft) }))
 
+    const savedSignature = localStorage.getItem("mm_invoice_signature")
+    if (savedSignature) setCustomSignature(savedSignature)
+
     const savedConceptos = localStorage.getItem("mm_invoice_conceptos")
-    if (savedConceptos) setConceptos(JSON.parse(savedConceptos))
+    if (savedConceptos) {
+      try {
+        const parsed = JSON.parse(savedConceptos)
+        const normalized = parsed.map((item: any) => ({
+          descripcion: item.descripcion || "",
+          valor: item.valor || "",
+          cantidad: item.cantidad || "1",
+          valorUnitario: item.valorUnitario || item.valor || ""
+        }))
+        setConceptos(normalized)
+      } catch (e) {
+        console.error("Error parsing saved conceptos:", e)
+      }
+    }
 
     // Only load local clients if user is not authenticated (handled by onAuthStateChanged too)
     if (!auth?.currentUser) {
@@ -412,6 +503,14 @@ export default function CuentaDeCobroPage() {
       localStorage.setItem("mm_invoice_draft", JSON.stringify(cobro))
     }
   }, [cobro])
+
+  useEffect(() => {
+    if (customSignature) {
+      localStorage.setItem("mm_invoice_signature", customSignature)
+    } else {
+      localStorage.removeItem("mm_invoice_signature")
+    }
+  }, [customSignature])
 
   useEffect(() => {
     if (conceptos.length > 0 && (conceptos[0].descripcion || conceptos[0].valor)) {
@@ -511,7 +610,7 @@ export default function CuentaDeCobroPage() {
       const today = new Date().toISOString().split("T")[0]
       setCliente({ nombre: "", nit: "" })
       setCobro({ numero: "001", fecha: today })
-      setConceptos([{ descripcion: "", valor: "" }])
+      setConceptos([{ descripcion: "", valor: "", cantidad: "1", valorUnitario: "" }])
       localStorage.removeItem("mm_invoice_draft")
       localStorage.removeItem("mm_invoice_conceptos")
     }
@@ -808,6 +907,50 @@ export default function CuentaDeCobroPage() {
                   />
                 </div>
               </div>
+              
+              {/* Signature Upload Section */}
+              <div className="border-t border-slate-100/80 pt-4 mt-2 space-y-2">
+                <label className="block text-xs font-bold text-slate-650 uppercase tracking-wider">
+                  Firma de la Cuenta de Cobro
+                </label>
+                <p className="text-[11px] text-slate-455">
+                  Sube una imagen de tu firma (preferiblemente en formato PNG con fondo transparente) para estamparla en el documento.
+                </p>
+                
+                {customSignature ? (
+                  <div className="flex items-center gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200/50">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={customSignature} alt="Firma Personalizada" className="h-10 object-contain shrink-0 max-w-[120px] bg-white border border-slate-200/40 p-1 rounded" />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[11px] font-bold text-slate-700">Firma personalizada activa</p>
+                      <button
+                        type="button"
+                        onClick={handleDeleteSignature}
+                        className="text-[10px] font-extrabold text-red-500 hover:text-red-700 transition-colors mt-0.5 cursor-pointer block"
+                      >
+                        Eliminar Firma
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div>
+                    <label 
+                      htmlFor="signature-upload" 
+                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-50 hover:bg-slate-100/50 border border-dashed border-slate-200 hover:border-slate-300 text-slate-600 font-bold rounded-xl text-xs transition-all cursor-pointer"
+                    >
+                      <Upload className="w-4 h-4 text-slate-400" />
+                      Subir Imagen de tu Firma
+                    </label>
+                    <input
+                      id="signature-upload"
+                      type="file"
+                      accept="image/*"
+                      onChange={handleSignatureUpload}
+                      className="hidden"
+                    />
+                  </div>
+                )}
+              </div>
             </div>
 
           {/* Card: Cliente */}
@@ -962,7 +1105,7 @@ export default function CuentaDeCobroPage() {
                 {conceptos.length < (user ? 10 : 3) ? (
                   <button
                     type="button"
-                    onClick={() => setConceptos([...conceptos, { descripcion: "", valor: "" }])}
+                    onClick={() => setConceptos([...conceptos, { descripcion: "", valor: "", cantidad: "1", valorUnitario: "" }])}
                     className="inline-flex items-center gap-1 text-xs font-extrabold text-[#457bb3] hover:text-[#264164] transition-colors cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" /> Agregar Ítem
@@ -999,24 +1142,65 @@ export default function CuentaDeCobroPage() {
                         className="w-full px-4 py-2 bg-white rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#264164] focus:ring-2 focus:ring-[#264164]/5 transition-all"
                       />
                     </div>
-                    <div>
-                      <label htmlFor={`concepto-valor-${index}`} className="block text-[10px] font-bold text-slate-600 mb-1.5 uppercase tracking-wider">
-                        Valor (COP $)
-                      </label>
-                      <div className="relative">
-                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs">$</span>
+                    <div className="grid grid-cols-12 gap-3">
+                      <div className="col-span-3">
+                        <label htmlFor={`concepto-cant-${index}`} className="block text-[10px] font-bold text-slate-600 mb-1.5 uppercase tracking-wider">
+                          Cant.
+                        </label>
                         <input
-                          id={`concepto-valor-${index}`}
+                          id={`concepto-cant-${index}`}
                           type="number"
-                          value={item.valor}
+                          min="1"
+                          value={item.cantidad || "1"}
                           onChange={(e) => {
+                            const val = e.target.value
                             const updated = [...conceptos]
-                            updated[index].valor = e.target.value
+                            updated[index].cantidad = val
+                            const qty = parseFloat(val) || 1
+                            const unitVal = parseFloat(updated[index].valorUnitario || updated[index].valor || "0") || 0
+                            updated[index].valor = (qty * unitVal).toString()
                             setConceptos(updated)
                           }}
-                          placeholder="Ej. 2500000"
-                          className="w-full pl-7 pr-4 py-2 bg-white rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#264164] focus:ring-2 focus:ring-[#264164]/5 transition-all font-semibold"
+                          className="w-full px-3 py-2 bg-white rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#264164] focus:ring-2 focus:ring-[#264164]/5 transition-all font-semibold"
                         />
+                      </div>
+                      <div className="col-span-5">
+                        <label htmlFor={`concepto-unit-${index}`} className="block text-[10px] font-bold text-slate-600 mb-1.5 uppercase tracking-wider">
+                          Valor Unitario (COP $)
+                        </label>
+                        <div className="relative">
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs">$</span>
+                          <input
+                            id={`concepto-unit-${index}`}
+                            type="number"
+                            value={item.valorUnitario || item.valor || ""}
+                            onChange={(e) => {
+                              const val = e.target.value
+                              const updated = [...conceptos]
+                              updated[index].valorUnitario = val
+                              const qty = parseFloat(updated[index].cantidad || "1") || 1
+                              const unitVal = parseFloat(val || "0") || 0
+                              updated[index].valor = (qty * unitVal).toString()
+                              setConceptos(updated)
+                            }}
+                            placeholder="Ej. 2500000"
+                            className="w-full pl-6 pr-3 py-2 bg-white rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#264164] focus:ring-2 focus:ring-[#264164]/5 transition-all font-semibold"
+                          />
+                        </div>
+                      </div>
+                      <div className="col-span-4">
+                        <label className="block text-[10px] font-bold text-slate-600 mb-1.5 uppercase tracking-wider">
+                          Valor Total
+                        </label>
+                        <div className="relative">
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs">$</span>
+                          <input
+                            type="text"
+                            value={formatCOP(item.valor)}
+                            disabled
+                            className="w-full pl-6 pr-3 py-2 bg-slate-100/80 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 select-none cursor-not-allowed"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -1280,44 +1464,80 @@ export default function CuentaDeCobroPage() {
               {conceptPages.map((pageItems, pageIdx) => (
                 <div 
                   key={pageIdx}
-                  className="w-[380px] sm:w-[420px] h-[537px] sm:h-[593px] bg-white shadow-md rounded border border-slate-200/50 pt-4 pb-3 px-4 md:pt-4 md:pb-3.5 md:px-5 flex flex-col justify-between text-[11px] leading-relaxed text-slate-700 select-none shrink-0"
+                  className="w-[380px] sm:w-[420px] h-[537px] sm:h-[593px] bg-white shadow-md rounded-xl border border-slate-200/50 pt-5 pb-0 px-4 md:px-5 flex flex-col justify-between text-[11px] leading-relaxed text-slate-700 select-none shrink-0 relative overflow-hidden"
                 >
+                  {/* Network watermarks in corners */}
+                  <div className="absolute -top-2 -right-2 w-24 h-24 opacity-[0.08] pointer-events-none text-slate-900 select-none">
+                    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="0.8" className="w-full h-full">
+                      <circle cx="85" cy="15" r="3" fill="currentColor" />
+                      <circle cx="65" cy="25" r="2.5" fill="currentColor" />
+                      <circle cx="80" cy="45" r="2.5" fill="currentColor" />
+                      <circle cx="55" cy="50" r="2" fill="currentColor" />
+                      <line x1="85" y1="15" x2="65" y2="25" />
+                      <line x1="85" y1="15" x2="80" y2="45" />
+                      <line x1="65" y1="25" x2="80" y2="45" />
+                      <line x1="65" y1="25" x2="55" y2="50" />
+                      <line x1="80" y1="45" x2="55" y2="50" />
+                    </svg>
+                  </div>
+                  <div className="absolute -bottom-2 -left-2 w-24 h-24 opacity-[0.08] pointer-events-none text-slate-900 select-none">
+                    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="0.8" className="w-full h-full">
+                      <circle cx="15" cy="85" r="3" fill="currentColor" />
+                      <circle cx="35" cy="75" r="2.5" fill="currentColor" />
+                      <circle cx="20" cy="55" r="2.5" fill="currentColor" />
+                      <circle cx="45" cy="50" r="2" fill="currentColor" />
+                      <line x1="15" y1="85" x2="35" y2="75" />
+                      <line x1="15" y1="85" x2="20" y2="55" />
+                      <line x1="35" y1="75" x2="20" y2="55" />
+                      <line x1="35" y1="75" x2="45" y2="50" />
+                      <line x1="20" y1="55" x2="45" y2="50" />
+                    </svg>
+                  </div>
+
                   {/* Upper Section */}
                   <div className="space-y-2">
                     {/* Header info */}
                     {pageIdx === 0 ? (
-                      <div className="flex justify-between items-start border-b border-slate-200 pb-2">
+                      <div className="flex justify-between items-center border-b border-slate-200 pb-2.5 z-10 relative">
                         <div className="flex items-center gap-2">
-                          {customLogo && (
+                          {customLogo ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={customLogo} alt="Logo" className="w-10 h-10 object-contain" />
+                          ) : (
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img src="/images/logo.png" alt="M&M Tech House Logo" className="w-8 h-8 object-contain" />
+                              <span className="font-black text-slate-900 tracking-tight text-[9px] leading-tight uppercase">
+                                M&M<br /><span className="text-[#264164] text-[8px]">Tech House</span>
+                              </span>
+                            </div>
                           )}
-                          <div>
-                            <h4 className="font-extrabold text-slate-900 text-sm uppercase leading-tight tracking-tight">
-                              Cuenta de Cobro
-                            </h4>
-                            <p className="text-[9px] text-[#457bb3] font-bold mt-0.5 uppercase tracking-wider">
-                              {customLogo ? "Plantilla Personalizada" : "M&M Tech House Template"}
-                            </p>
-                          </div>
                         </div>
                         <div className="text-right">
-                          <p className="font-bold text-slate-900">Nº {cobro.numero || "001"}</p>
-                          <p className="text-[9px] text-slate-400 mt-0.5">Fecha: {cobro.fecha || "AAAA-MM-DD"}</p>
+                          <h4 className="font-black text-[#264164] text-xs uppercase leading-tight tracking-tight">
+                            Cuenta de Cobro
+                          </h4>
+                          <div className="text-[8px] text-slate-400 mt-0.5 space-y-0.5 leading-none font-semibold">
+                            <p>Número: <span className="font-extrabold text-slate-700">{cobro.numero || "001"}</span></p>
+                            <p>Fecha: <span className="font-extrabold text-slate-700">{cobro.fecha || "AAAA-MM-DD"}</span></p>
+                          </div>
                         </div>
                       </div>
                     ) : (
-                      <div className="flex justify-between items-center border-b border-slate-200 pb-1.5">
+                      <div className="flex justify-between items-center border-b border-slate-200 pb-1.5 z-10 relative">
                         <div className="flex items-center gap-1.5">
-                          {customLogo && (
+                          {customLogo ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={customLogo} alt="Logo" className="w-6 h-6 object-contain" />
+                          ) : (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src="/images/logo.png" alt="Logo" className="w-5 h-5 object-contain" />
                           )}
-                          <span className="font-extrabold text-slate-900 text-[10px] uppercase">
+                          <span className="font-extrabold text-[#264164] text-[9px] uppercase tracking-wide">
                             Cuenta de Cobro Nº {cobro.numero || "001"}
                           </span>
                         </div>
-                        <span className="text-[9px] text-slate-400 font-bold">
+                        <span className="text-[8px] text-slate-400 font-bold">
                           Página {pageIdx + 1} de {conceptPages.length}
                         </span>
                       </div>
@@ -1325,37 +1545,56 @@ export default function CuentaDeCobroPage() {
 
                     {/* Issuer & Client Info Blocks (Only on page 1) */}
                     {pageIdx === 0 && (
-                      <div className="grid grid-cols-2 gap-2">
-                        <div className="space-y-0.5">
-                          <h5 className="font-bold text-slate-900 uppercase text-[9px] tracking-wider text-slate-400">De (Emisor)</h5>
-                          <p className="font-bold text-slate-900 text-[11px] leading-tight truncate">{emisor.nombre || "(Tu Nombre)"}</p>
-                          <p className="text-slate-500">NIT/CC: {emisor.nit || "(-)"}</p>
-                          {emisor.telefono && <p className="text-slate-500">Tel: {emisor.telefono}</p>}
-                          {emisor.email && <p className="text-slate-500 truncate">{emisor.email}</p>}
+                      <div className="grid grid-cols-2 gap-3 z-10 relative">
+                        {/* Emisor Box */}
+                        <div className="flex flex-col">
+                          <div className="bg-[#264164] text-white text-[8px] font-bold uppercase tracking-wider text-center py-0.5 px-2 rounded-t-lg">
+                            Emisor
+                          </div>
+                          <div className="bg-slate-50/80 border-x border-b border-slate-200/80 rounded-b-lg p-2 text-[8px] text-slate-500 space-y-0.5 flex-1 min-h-[55px]">
+                            <p className="font-extrabold text-slate-800 truncate leading-tight">{emisor.nombre || "(Tu Nombre)"}</p>
+                            <p className="leading-none">Identificación: <span className="font-semibold text-slate-700">{emisor.nit || "(-)"}</span></p>
+                            {emisor.telefono && <p className="leading-none">Tel: <span className="font-semibold text-slate-700">{emisor.telefono}</span></p>}
+                            {emisor.email && <p className="leading-none truncate">Email: <span className="font-semibold text-slate-700">{emisor.email}</span></p>}
+                          </div>
                         </div>
-                        <div className="space-y-0.5">
-                          <h5 className="font-bold text-slate-900 uppercase text-[9px] tracking-wider text-slate-400">Para (Cliente)</h5>
-                          <p className="font-bold text-slate-900 text-[11px] leading-tight truncate">{cliente.nombre || "(Nombre del Cliente)"}</p>
-                          <p className="text-slate-500">NIT/CC: {cliente.nit || "(-)"}</p>
+                        
+                        {/* Cliente Box */}
+                        <div className="flex flex-col">
+                          <div className="bg-[#264164] text-white text-[8px] font-bold uppercase tracking-wider text-center py-0.5 px-2 rounded-t-lg">
+                            Cliente
+                          </div>
+                          <div className="bg-slate-50/80 border-x border-b border-slate-200/80 rounded-b-lg p-2 text-[8px] text-slate-500 space-y-0.5 flex-1 min-h-[55px]">
+                            <p className="font-extrabold text-slate-800 truncate leading-tight">{cliente.nombre || "(Nombre del Cliente)"}</p>
+                            <p className="leading-none">Identificación: <span className="font-semibold text-slate-700">{cliente.nit || "(-)"}</span></p>
+                          </div>
                         </div>
                       </div>
                     )}
 
                     {/* Concept / Service Table */}
-                    <div className="mt-1.5">
-                      <div className="grid grid-cols-12 bg-slate-900 text-white font-bold text-[9px] uppercase tracking-wider py-1 px-2 rounded-t-md">
-                        <div className="col-span-8">Concepto / Descripción</div>
-                        <div className="col-span-4 text-right">Total</div>
+                    <div className="mt-1.5 z-10 relative">
+                      <div className="grid grid-cols-12 bg-[#264164] text-white font-bold text-[7.5px] uppercase tracking-wider py-1 px-2 rounded-t-lg">
+                        <div className="col-span-6">Concepto / Descripción</div>
+                        <div className="col-span-1 text-center">Cant.</div>
+                        <div className="col-span-2 text-right">Val. Unitario</div>
+                        <div className="col-span-3 text-right">Total</div>
                       </div>
-                      <div className="border-x border-slate-100 divide-y divide-slate-100 bg-slate-50/50">
+                      <div className="border-x border-b border-slate-200 divide-y divide-slate-100 bg-white rounded-b-lg overflow-hidden">
                         {pageItems.map((item, idx) => {
                           const originalIdx = conceptos.indexOf(item);
                           return (
-                            <div key={idx} className="grid grid-cols-12 py-1.5 px-2 items-center">
-                              <div className="col-span-8 text-[9.5px] break-words pr-2 leading-tight">
-                                {item.descripcion || `Ítem #${originalIdx + 1} (Sin descripción)`}
+                            <div key={idx} className="grid grid-cols-12 py-1 px-2 items-center">
+                              <div className="col-span-6 text-[8px] text-slate-600 truncate pr-1.5 leading-tight">
+                                {item.descripcion || `Ítem #${originalIdx + 1}`}
                               </div>
-                              <div className="col-span-4 text-right font-semibold text-slate-900 text-[9.5px]">
+                              <div className="col-span-1 text-center text-[8px] text-slate-500 font-semibold">
+                                {item.cantidad || "1"}
+                              </div>
+                              <div className="col-span-2 text-right text-[8px] text-slate-500">
+                                {formatCOP(item.valorUnitario || item.valor)}
+                              </div>
+                              <div className="col-span-3 text-right font-bold text-slate-900 text-[8px]">
                                 {formatCOP(item.valor)}
                               </div>
                             </div>
@@ -1366,14 +1605,14 @@ export default function CuentaDeCobroPage() {
 
                     {/* Total summary rows (Only on last page) */}
                     {pageIdx === conceptPages.length - 1 && (
-                      <div className="space-y-1">
-                        <div className="flex justify-between items-center bg-slate-50 p-1.5 rounded-md border border-slate-100">
-                          <span className="font-extrabold text-slate-900 uppercase text-[9px]">Total a Pagar</span>
-                          <span className="font-extrabold text-slate-900 text-[12px]">{formatCOP(numericValue)}</span>
+                      <div className="space-y-1 mt-1.5 z-10 relative">
+                        <div className="flex justify-between items-center bg-[#264164] text-white py-1 px-2.5 rounded-lg">
+                          <span className="font-bold uppercase text-[7.5px] tracking-wider">Total Neto a Pagar</span>
+                          <span className="font-black text-[#acd64a] text-[10px]">{formatCOP(numericValue)}</span>
                         </div>
                         {numericValue > 0 && (
-                          <div className="text-[8px] text-slate-400 uppercase tracking-tight text-right leading-tight italic px-1">
-                            Son: {valorEnLetras}
+                          <div className="text-[6.5px] text-slate-400 font-semibold uppercase tracking-tight text-right leading-tight italic px-1">
+                            Son: <span className="text-slate-600 font-bold">{valorEnLetras}</span>
                           </div>
                         )}
                       </div>
@@ -1381,44 +1620,73 @@ export default function CuentaDeCobroPage() {
                   </div>
 
                   {/* Bottom details inside preview */}
-                  <div className="space-y-1.5 pt-1 border-t border-slate-100 mt-1.5 flex flex-col justify-between flex-1">
-                    {pageIdx === conceptPages.length - 1 ? (
-                      <>
-                        {/* Payment account details */}
-                        {(pago.banco || pago.numeroCuenta) ? (
-                          <div className="p-1.5 bg-slate-50 rounded-lg border border-slate-100/80 space-y-0.5">
-                            <h6 className="font-bold text-slate-900 text-[8px] uppercase tracking-wider">Favor consignar en:</h6>
-                            <p className="text-[9.5px] text-slate-700">
-                              <span className="font-semibold">{pago.banco}</span> — Cuenta de {pago.tipoCuenta} Nº <span className="font-semibold">{pago.numeroCuenta}</span>
-                            </p>
-                          </div>
-                        ) : (
-                          <div className="p-1 bg-slate-50 rounded border border-slate-100 text-[8.5px] text-slate-400 italic text-center">
-                            Ingresa datos de pago para mostrarlos aquí.
-                          </div>
-                        )}
+                  <div className="space-y-2 pt-4 border-t border-slate-100 mt-6 flex flex-col justify-between flex-1 z-10 relative">
+                    <div>
+                      {pageIdx === conceptPages.length - 1 ? (
+                        <div className="flex justify-between items-start gap-4">
+                          {/* Bank details card */}
+                          {(pago.banco || pago.numeroCuenta) ? (
+                            <div className="p-1.5 bg-slate-50 border border-slate-200/80 rounded-lg space-y-0.5 flex items-start gap-1.5 max-w-[200px] shrink-0">
+                              <div className="w-5 h-5 rounded bg-[#264164]/5 text-[#264164] flex items-center justify-center shrink-0 mt-0.5">
+                                <CreditCard className="w-3 h-3" />
+                              </div>
+                              <div className="space-y-0.5">
+                                <h6 className="font-extrabold text-[#264164] text-[7px] uppercase tracking-wider leading-none">Datos de Pago:</h6>
+                                <p className="text-[6.5px] text-slate-500 leading-tight">
+                                  Banco: <span className="font-bold text-slate-700">{pago.banco}</span><br />
+                                  Cuenta: <span className="font-bold text-slate-700">{pago.tipoCuenta} Nº {pago.numeroCuenta}</span>
+                                </p>
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="p-1 bg-slate-50 rounded border border-slate-100 text-[6.5px] text-slate-400 italic text-center max-w-[150px]">
+                              Falta ingresar datos de consignación.
+                            </div>
+                          )}
 
-                        {/* Signature mockup */}
-                        <div className="flex justify-between items-end pt-1">
-                          <div className="w-[140px] border-t border-slate-300 pt-0.5">
-                            <p className="font-bold text-slate-900 truncate leading-tight">{emisor.nombre || "Firma del Emisor"}</p>
-                            <p className="text-[9px] text-slate-400">C.C. / NIT: {emisor.nit || "Identificación"}</p>
-                          </div>
-                          <div className="text-[8px] text-slate-400 text-right leading-tight max-w-[150px]">
-                            Esta cuenta de cobro se asimila a una factura de venta de conformidad con el Artículo 774 del Código de Comercio.
+                          {/* Signature Block */}
+                          <div className="flex flex-col items-center relative border-t border-slate-200 pt-1.5 w-24 shrink-0 mt-2">
+                            {customSignature ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={customSignature} alt="Firma" className="absolute -top-6 h-6 object-contain max-w-[80px]" />
+                            ) : (
+                              /* Cursive SVG signature mockup */
+                              <div className="absolute -top-2.5 w-12 h-6 text-slate-700 pointer-events-none select-none opacity-80">
+                                <svg viewBox="0 0 100 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-full h-full">
+                                  <path d="M10,25 Q25,5 30,22 T45,15 T60,28 T70,12 T85,25 T95,18" />
+                                  <path d="M5,22 L90,24" opacity="0.3" strokeWidth="1" />
+                                </svg>
+                              </div>
+                            )}
+                            <p className="font-bold text-slate-800 text-[7px] truncate max-w-full leading-tight">{emisor.nombre || "Firma del Emisor"}</p>
+                            <p className="text-[6px] text-slate-400">CC/NIT: {emisor.nit || ""}</p>
                           </div>
                         </div>
-                      </>
-                    ) : (
-                      <div className="flex justify-between items-center text-slate-400 text-[9px] italic">
-                        <span>Documento Soporte Nº {cobro.numero || "001"}</span>
-                        <span>Continúa en la página siguiente...</span>
-                      </div>
-                    )}
+                      ) : (
+                        <div className="flex justify-between items-center text-slate-400 text-[7.5px] italic">
+                          <span>Documento Soporte Nº {cobro.numero || "001"}</span>
+                          <span>Continúa en la página siguiente...</span>
+                        </div>
+                      )}
+                    </div>
 
-                    {/* Publicity footer */}
-                    <div className="text-center pt-1 border-t border-slate-100 text-[8px] text-slate-400 font-bold mt-1 shrink-0">
-                      Generado gratis en <a href="https://mmtechhouse.co" target="_blank" rel="noopener noreferrer" className="text-[#457bb3] hover:underline font-extrabold">mmtechhouse.co</a>
+                    {/* Full-width document footer like in the user's reference image */}
+                    <div className="relative h-6 bg-[#0f2942] mx-[-16px] md:mx-[-20px] flex items-center justify-between px-3 md:px-4 text-white overflow-hidden shrink-0 mt-2">
+                      <span className="text-[6px] font-bold tracking-wider uppercase opacity-85 z-10">
+                        Cuenta de Cobro Oficial
+                      </span>
+                      
+                      {/* Green accent skewed shape on the right */}
+                      <div className="absolute right-0 top-0 bottom-0 w-10 bg-[#45a048] transform skew-x-12 origin-top-right z-0" />
+                      
+                      <a 
+                        href="https://mmtechhouse.co" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="relative z-10 text-[6px] font-black hover:underline flex items-center gap-0.5 text-white/90 pr-2"
+                      >
+                        <span>www.mmtechhouse.co</span>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -1471,7 +1739,7 @@ export default function CuentaDeCobroPage() {
           {conceptPages.map((pageItems, pageIdx) => (
             <div 
               key={pageIdx}
-              className="bg-white text-slate-800 pt-10 pb-6 px-12 flex flex-col justify-between"
+              className="bg-white text-slate-800 pt-10 pb-0 px-12 flex flex-col justify-between relative overflow-hidden"
               style={{
                 width: "800px",
                 height: "1130px", // Exact A4 ratio
@@ -1481,43 +1749,75 @@ export default function CuentaDeCobroPage() {
                 lineHeight: "1.6",
               }}
             >
+              {/* Network watermarks in corners */}
+              <div className="absolute top-0 right-0 w-48 h-48 opacity-[0.08] pointer-events-none text-slate-900 select-none">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="0.8" className="w-full h-full">
+                  <circle cx="85" cy="15" r="3" fill="currentColor" />
+                  <circle cx="65" cy="25" r="2.5" fill="currentColor" />
+                  <circle cx="80" cy="45" r="2.5" fill="currentColor" />
+                  <circle cx="55" cy="50" r="2" fill="currentColor" />
+                  <line x1="85" y1="15" x2="65" y2="25" strokeWidth="0.5" />
+                  <line x1="85" y1="15" x2="80" y2="45" strokeWidth="0.5" />
+                  <line x1="65" y1="25" x2="80" y2="45" strokeWidth="0.5" />
+                  <line x1="65" y1="25" x2="55" y2="50" strokeWidth="0.5" />
+                  <line x1="80" y1="45" x2="55" y2="50" strokeWidth="0.5" />
+                </svg>
+              </div>
+              <div className="absolute bottom-16 left-0 w-48 h-48 opacity-[0.08] pointer-events-none text-slate-900 select-none">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="0.8" className="w-full h-full">
+                  <circle cx="15" cy="85" r="3" fill="currentColor" />
+                  <circle cx="35" cy="75" r="2.5" fill="currentColor" />
+                  <circle cx="20" cy="55" r="2.5" fill="currentColor" />
+                  <circle cx="45" cy="50" r="2" fill="currentColor" />
+                  <line x1="15" y1="85" x2="35" y2="75" strokeWidth="0.5" />
+                  <line x1="15" y1="85" x2="20" y2="55" strokeWidth="0.5" />
+                  <line x1="35" y1="75" x2="20" y2="55" strokeWidth="0.5" />
+                  <line x1="35" y1="75" x2="45" y2="50" strokeWidth="0.5" />
+                  <line x1="20" y1="55" x2="45" y2="50" strokeWidth="0.5" />
+                </svg>
+              </div>
+
               {/* Top content wrapper */}
               <div className="space-y-6">
                 
                 {/* Header info */}
                 {pageIdx === 0 ? (
-                  <div className="flex justify-between items-start border-b-2 border-slate-200 pb-6">
-                    <div className="flex items-center gap-5">
-                      {customLogo && (
+                  <div className="flex justify-between items-center border-b-2 border-slate-200 pb-5 z-10 relative">
+                    <div className="flex items-center gap-4">
+                      {customLogo ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={customLogo} alt="Logo" className="w-16 h-16 object-contain" />
+                      ) : (
+                        <div className="flex items-center gap-3 shrink-0">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src="/images/logo.png" alt="M&M Tech House Logo" className="w-14 h-14 object-contain" />
+                          <span className="font-black text-slate-900 tracking-tight text-lg leading-tight uppercase">
+                            M&M<br /><span className="text-[#264164] text-sm">Tech House</span>
+                          </span>
+                        </div>
                       )}
-                      <div>
-                        <h1 className="text-2xl font-black text-slate-900 uppercase tracking-tight">
-                          Cuenta de Cobro
-                        </h1>
-                        <p className="text-xs text-[#264164] font-bold mt-1 uppercase tracking-widest">
-                          DOCUMENTO SOPORTE DE COBRO
-                        </p>
-                      </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-lg font-black text-slate-900">
-                        Nº <span className="text-[#264164]">{cobro.numero || "001"}</span>
-                      </div>
-                      <div className="text-xs text-slate-500 mt-1">
-                        Fecha de Emisión: <span className="font-semibold text-slate-700">{cobro.fecha}</span>
+                      <h1 className="font-black text-[#264164] text-2xl uppercase leading-tight tracking-tight">
+                        Cuenta de Cobro
+                      </h1>
+                      <div className="text-xs text-slate-500 mt-1 space-y-0.5 leading-normal font-semibold">
+                        <p>Número: <span className="font-extrabold text-slate-900">{cobro.numero || "001"}</span></p>
+                        <p>Fecha de Emisión: <span className="font-extrabold text-slate-900">{cobro.fecha || "AAAA-MM-DD"}</span></p>
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="flex justify-between items-center border-b-2 border-slate-200 pb-4">
-                    <div className="flex items-center gap-3">
-                      {customLogo && (
+                  <div className="flex justify-between items-center border-b-2 border-slate-200 pb-3 z-10 relative">
+                    <div className="flex items-center gap-2.5">
+                      {customLogo ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={customLogo} alt="Logo" className="w-8 h-8 object-contain" />
+                        <img src={customLogo} alt="Logo" className="w-10 h-10 object-contain" />
+                      ) : (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src="/images/logo.png" alt="Logo" className="w-8 h-8 object-contain" />
                       )}
-                      <span className="font-black text-slate-900 text-sm uppercase">
+                      <span className="font-extrabold text-[#264164] text-sm uppercase tracking-wide">
                         Cuenta de Cobro Nº {cobro.numero || "001"}
                       </span>
                     </div>
@@ -1529,42 +1829,56 @@ export default function CuentaDeCobroPage() {
 
                 {/* Issuer and Client details (Only on page 1) */}
                 {pageIdx === 0 && (
-                  <div className="grid grid-cols-2 gap-10">
-                    <div className="space-y-2">
-                      <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">De (Emisor):</h3>
-                      <div className="space-y-1">
-                        <p className="text-sm font-black text-slate-900">{emisor.nombre || "Firma del Emisor"}</p>
-                        <p className="text-xs font-semibold text-slate-600">NIT / C.C.: {emisor.nit || ""}</p>
-                        {emisor.telefono && <p className="text-xs text-slate-500">Tel: {emisor.telefono}</p>}
-                        {emisor.email && <p className="text-xs text-slate-500">{emisor.email}</p>}
+                  <div className="grid grid-cols-2 gap-8 z-10 relative">
+                    {/* Emisor Box */}
+                    <div className="flex flex-col">
+                      <div className="bg-[#264164] text-white text-xs font-bold uppercase tracking-wider text-center py-1 px-4 rounded-t-xl">
+                        Emisor
+                      </div>
+                      <div className="bg-slate-50/80 border-x-2 border-b-2 border-slate-200/80 rounded-b-xl p-4 text-xs text-slate-500 space-y-1 flex-1 min-h-[90px] leading-relaxed">
+                        <p className="font-black text-slate-900 text-sm truncate leading-tight">{emisor.nombre || "(Tu Nombre)"}</p>
+                        <p>Identificación: <span className="font-bold text-slate-800">{emisor.nit || "(-)"}</span></p>
+                        {emisor.telefono && <p>Teléfono: <span className="font-bold text-slate-800">{emisor.telefono}</span></p>}
+                        {emisor.email && <p className="truncate">Correo Electrónico: <span className="font-bold text-slate-800">{emisor.email}</span></p>}
                       </div>
                     </div>
                     
-                    <div className="space-y-2">
-                      <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">A Nombre de (Cliente):</h3>
-                      <div className="space-y-1">
-                        <p className="text-sm font-black text-slate-900">{cliente.nombre || ""}</p>
-                        <p className="text-xs font-semibold text-slate-600">NIT / C.C.: {cliente.nit || ""}</p>
+                    {/* Cliente Box */}
+                    <div className="flex flex-col">
+                      <div className="bg-[#264164] text-white text-xs font-bold uppercase tracking-wider text-center py-1 px-4 rounded-t-xl">
+                        Cliente
+                      </div>
+                      <div className="bg-slate-50/80 border-x-2 border-b-2 border-slate-200/80 rounded-b-xl p-4 text-xs text-slate-500 space-y-1 flex-1 min-h-[90px] leading-relaxed">
+                        <p className="font-black text-slate-900 text-sm truncate leading-tight">{cliente.nombre || "(Nombre del Cliente)"}</p>
+                        <p>Identificación: <span className="font-bold text-slate-800">{cliente.nit || "(-)"}</span></p>
                       </div>
                     </div>
                   </div>
                 )}
 
                 {/* Concept table details */}
-                <div className="mt-5">
-                  <div className="grid grid-cols-12 bg-slate-900 text-white font-bold text-[10px] uppercase tracking-widest py-3 px-4 rounded-t-lg">
-                    <div className="col-span-9">Concepto o Descripción del Servicio</div>
-                    <div className="col-span-3 text-right">Valor Total</div>
+                <div className="mt-4 z-10 relative">
+                  <div className="grid grid-cols-12 bg-[#264164] text-white font-bold text-xs uppercase tracking-wider py-2.5 px-4 rounded-t-xl">
+                    <div className="col-span-6">Concepto o Descripción del Servicio</div>
+                    <div className="col-span-1 text-center">Cant.</div>
+                    <div className="col-span-2 text-right">Val. Unitario</div>
+                    <div className="col-span-3 text-right">Total</div>
                   </div>
-                  <div className="border-x-2 border-slate-100 divide-y-2 divide-slate-100 bg-slate-50/20">
+                  <div className="border-x-2 border-b-2 border-slate-200 divide-y-2 divide-slate-100 bg-white rounded-b-xl overflow-hidden">
                     {pageItems.map((item, idx) => {
                       const originalIdx = conceptos.indexOf(item);
                       return (
                         <div key={idx} className="grid grid-cols-12 py-2.5 px-4 items-center">
-                          <div className="col-span-9 text-xs text-slate-700 leading-relaxed pr-6">
+                          <div className="col-span-6 text-xs text-slate-700 pr-3 leading-relaxed break-words">
                             {item.descripcion || `Ítem #${originalIdx + 1}`}
                           </div>
-                          <div className="col-span-3 text-right font-bold text-slate-900 text-sm">
+                          <div className="col-span-1 text-center text-xs text-slate-650 font-bold">
+                            {item.cantidad || "1"}
+                          </div>
+                          <div className="col-span-2 text-right text-xs text-slate-650">
+                            {formatCOP(item.valorUnitario || item.valor)}
+                          </div>
+                          <div className="col-span-3 text-right font-black text-slate-900 text-sm">
                             {formatCOP(item.valor)}
                           </div>
                         </div>
@@ -1575,62 +1889,90 @@ export default function CuentaDeCobroPage() {
 
                 {/* Total Block (Only on last page) */}
                 {pageIdx === conceptPages.length - 1 && (
-                  <div className="space-y-3">
-                    <div className="flex justify-between items-center bg-slate-900 text-white py-3.5 px-6 rounded-xl border border-slate-800">
+                  <div className="space-y-2 mt-4 z-10 relative">
+                    <div className="flex justify-between items-center bg-[#264164] text-white py-3 px-5 rounded-xl">
                       <span className="font-extrabold text-xs uppercase tracking-widest">Total Neto a Pagar</span>
-                      <span className="font-black text-lg text-[#acd64a]">{formatCOP(totalValor)}</span>
+                      <span className="font-black text-lg text-[#acd64a]">{formatCOP(numericValue)}</span>
                     </div>
-                    <div className="text-xs text-slate-500 font-bold uppercase tracking-tight text-right leading-tight italic px-3">
-                      Son: <span className="text-slate-800 font-black">{valorEnLetras}</span>
-                    </div>
+                    {numericValue > 0 && (
+                      <div className="text-xs text-slate-500 font-bold uppercase tracking-tight text-right leading-tight italic px-2">
+                        Son: <span className="text-slate-800 font-black">{valorEnLetras}</span>
+                      </div>
+                    )}
                   </div>
                 )}
 
               </div>
 
               {/* Bottom content wrapper */}
-              <div className="space-y-4 pt-4 border-t-2 border-slate-100 flex flex-col justify-between flex-1">
+              <div className="space-y-4 pt-10 border-t-2 border-slate-100 flex flex-col justify-between flex-1 z-10 relative mt-6">
                 <div>
                   {pageIdx === conceptPages.length - 1 ? (
-                    <>
-                      {/* Account Payment details */}
-                      {(pago.banco || pago.numeroCuenta) && (
-                        <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-1">
-                          <h4 className="font-extrabold text-slate-900 text-[10px] uppercase tracking-wider">
-                            Información de Consignación:
-                          </h4>
-                          <p className="text-xs text-slate-700">
-                            Por favor realizar la transferencia bancaria a la siguiente cuenta:
-                          </p>
-                          <p className="text-xs font-semibold text-slate-900">
-                            Banco: <span className="font-black text-[#264164]">{pago.banco}</span> | Tipo: <span className="font-black text-[#264164]">{pago.tipoCuenta}</span> | Nº: <span className="font-black text-[#264164]">{pago.numeroCuenta}</span>
-                          </p>
+                    <div className="flex justify-between items-start gap-12 mt-2">
+                      {/* Bank details card */}
+                      {(pago.banco || pago.numeroCuenta) ? (
+                        <div className="p-3.5 bg-slate-50 border-2 border-slate-200/80 rounded-xl space-y-1 flex items-start gap-3 max-w-[400px] shrink-0">
+                          <div className="w-8 h-8 rounded bg-[#264164]/5 text-[#264164] flex items-center justify-center shrink-0 mt-0.5">
+                            <CreditCard className="w-5 h-5" />
+                          </div>
+                          <div className="space-y-0.5">
+                            <h6 className="font-black text-[#264164] text-[10px] uppercase tracking-wider leading-none">Detalles de Transferencia:</h6>
+                            <p className="text-xs text-slate-550 leading-relaxed">
+                              Por favor realizar consignación a la siguiente cuenta:<br />
+                              Banco: <span className="font-extrabold text-slate-800">{pago.banco}</span> | Cuenta de <span className="font-extrabold text-slate-800">{pago.tipoCuenta}</span><br />
+                              Número: <span className="font-extrabold text-slate-800">{pago.numeroCuenta}</span>
+                            </p>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="p-2 bg-slate-50 rounded border border-slate-100 text-xs text-slate-400 italic text-center max-w-[250px]">
+                          Falta ingresar datos de pago bancario.
                         </div>
                       )}
 
-                      {/* Signatures and footnotes */}
-                      <div className="flex justify-between items-end pt-4">
-                        <div className="w-[260px] border-t-2 border-slate-350 pt-3">
-                          <div className="h-9" /> {/* Spacer for physical signature */}
-                          <p className="font-extrabold text-slate-900 text-sm">{emisor.nombre || "Firma del Emisor"}</p>
-                          <p className="text-xs text-slate-400 font-semibold mt-0.5">C.C. / NIT: {emisor.nit}</p>
-                        </div>
-                        <div className="text-[10px] text-slate-400 font-semibold text-right leading-relaxed max-w-[280px]">
-                          Esta cuenta de cobro se asimila a una factura de venta de conformidad con lo establecido en el Artículo 774 del Código de Comercio colombiano.
-                        </div>
+                      {/* Signature Block */}
+                      <div className="flex flex-col items-center relative border-t-2 border-slate-250 pt-2.5 w-44 shrink-0 mt-4">
+                        {customSignature ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={customSignature} alt="Firma" className="absolute -top-12 h-12 object-contain max-w-[150px]" />
+                        ) : (
+                          /* Cursive SVG signature mockup */
+                          <div className="absolute -top-4 w-20 h-10 text-slate-700 pointer-events-none select-none opacity-85">
+                            <svg viewBox="0 0 100 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-full h-full">
+                              <path d="M10,25 Q25,5 30,22 T45,15 T60,28 T70,12 T85,25 T95,18" />
+                              <path d="M5,22 L90,24" opacity="0.3" strokeWidth="1" />
+                            </svg>
+                          </div>
+                        )}
+                        <p className="font-black text-slate-900 text-[11px] truncate max-w-full leading-tight">{emisor.nombre || "Firma del Emisor"}</p>
+                        <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider mt-0.5">C.C. / NIT: {emisor.nit || ""}</p>
                       </div>
-                    </>
+                    </div>
                   ) : (
-                    <div className="flex justify-between items-center text-slate-400 text-xs italic">
+                    <div className="flex justify-between items-center text-slate-450 text-xs italic font-bold">
                       <span>Documento Soporte Nº {cobro.numero || "001"}</span>
                       <span>Continúa en la página siguiente...</span>
                     </div>
                   )}
                 </div>
                 
-                {/* Publicity footer */}
-                <div className="text-center pt-2 border-t border-slate-200 text-[10px] text-slate-400 font-bold mt-2 shrink-0">
-                  Generado gratis en <a href="https://mmtechhouse.co" target="_blank" rel="noopener noreferrer" className="text-[#264164] hover:underline font-extrabold">mmtechhouse.co</a>
+                {/* Full-width document footer like in the user's reference image */}
+                <div className="relative h-10 bg-[#0f2942] mx-[-48px] flex items-center justify-between px-8 text-white overflow-hidden shrink-0 mt-4">
+                  <span className="text-[10px] font-extrabold tracking-wider uppercase opacity-85 z-10">
+                    Cuenta de Cobro Oficial
+                  </span>
+                  
+                  {/* Green accent skewed shape on the right */}
+                  <div className="absolute right-0 top-0 bottom-0 w-16 bg-[#45a048] transform skew-x-12 origin-top-right z-0" />
+                  
+                  <a 
+                    href="https://mmtechhouse.co" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="relative z-10 text-[10px] font-black hover:underline flex items-center gap-1 text-white/90 pr-4"
+                  >
+                    <span>www.mmtechhouse.co</span>
+                  </a>
                 </div>
               </div>
 

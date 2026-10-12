@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; background: #020617; font-family: 'Inter', sans-serif; color: white; }
+    #root { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
+    
+    .panel { width: 1400px; height: 800px; background: #0f172a; border-radius: 32px; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 40px 100px rgba(0,0,0,0.8); display: flex; flex-direction: column; overflow: hidden; position: relative; }
+    
+    /* Header tabs */
+    .p-header { height: 80px; background: rgba(0,0,0,0.3); display: flex; align-items: center; padding: 0 40px; gap: 40px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .tab { font-size: 20px; font-weight: 600; color: #64748b; cursor: pointer; transition: 0.3s; padding: 28px 0; border-bottom: 2px solid transparent;}
+    .tab.active { color: white; border-bottom: 2px solid #38bdf8; }
+    
+    .scene { flex: 1; position: absolute; top: 80px; left: 0; width: 100%; height: calc(100% - 80px); padding: 60px; display: none; opacity: 0; }
+    .scene.active { display: flex; opacity: 1; }
+    
+    /* 1. Smart Home */
+    .home-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; width: 100%; }
+    .h-card { background: #1e293b; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+    .h-icon { font-size: 64px; margin-bottom: 20px; filter: grayscale(1); opacity: 0.5;}
+    .h-title { font-size: 24px; font-weight: bold; margin-bottom: 10px; }
+    .h-status { color: #64748b; font-size: 18px; font-weight: 600; }
+    
+    .h-card.on { background: #0f172a; border: 1px solid #38bdf8; box-shadow: 0 0 40px rgba(56, 189, 248, 0.2); }
+    .h-card.on .h-icon { filter: grayscale(0); opacity: 1; text-shadow: 0 0 20px rgba(255,255,255,0.5); }
+    .h-card.on .h-status { color: #38bdf8; }
+    
+    /* 2. Industrial Telemetry */
+    .ind-layout { display: flex; width: 100%; gap: 60px; align-items: center; }
+    .motor-visual { flex: 1; height: 100%; background: radial-gradient(circle, #334155 0%, #0f172a 70%); border-radius: 24px; display: flex; align-items: center; justify-content: center; border: 2px dashed #475569; position: relative;}
+    .motor-img { font-size: 120px; }
+    .warning-ring { position: absolute; width: 300px; height: 300px; border-radius: 50%; border: 4px solid #ef4444; opacity: 0; transform: scale(0.8); }
+    
+    .ind-stats { flex: 1; display: flex; flex-direction: column; gap: 30px; }
+    .stat-row { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 20px 30px; border-radius: 16px; border-left: 4px solid #3b82f6;}
+    .stat-row.danger { border-left-color: #ef4444; }
+    .s-label { font-size: 20px; color: #94a3b8; }
+    .s-val { font-size: 32px; font-weight: 900; }
+    .s-val.danger { color: #ef4444; }
+    
+    /* 3. Agriculture */
+    .agr-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; width: 100%; }
+    .agr-kpis { display: flex; flex-direction: column; gap: 30px; }
+    .a-card { background: #1e293b; padding: 30px; border-radius: 20px; border-top: 4px solid #10b981; }
+    .a-val { font-size: 48px; font-weight: 900; color: #10b981; margin-top: 10px;}
+    
+    .agr-field { background: #064e3b; border-radius: 24px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; border: 2px solid #047857;}
+    .sprinkler-zone { width: 400px; height: 400px; border: 2px dashed #34d399; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #34d399; font-weight: bold; position: relative; }
+    .water-effect { position: absolute; inset: 0; background: radial-gradient(circle, rgba(56, 189, 248, 0.4) 0%, transparent 70%); border-radius: 50%; transform: scale(0); opacity: 0; }
+  </style>
+</head>
+<body>
+  <audio class="clip" data-start="0" data-duration="35" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" loop autoplay volume="0.2"></audio>
+  
+  <div id="root" data-composition-id="main" data-start="0" data-duration="35" data-width="1920" data-height="1080">
+    <div class="panel">
+      <div class="p-header">
+        <div class="tab active" id="t1">Smart Home</div>
+        <div class="tab" id="t2">Telemetría Industrial</div>
+        <div class="tab" id="t3">Agricultura IA</div>
+      </div>
+      
+      <!-- 1. Smart Home -->
+      <div class="scene active" id="s-home">
+        <div class="home-grid">
+          <div class="h-card" id="hc1">
+            <div class="h-icon">💡</div>
+            <div class="h-title">Luces Sala</div>
+            <div class="h-status">Apagado</div>
+          </div>
+          <div class="h-card on" id="hc2">
+            <div class="h-icon">❄️</div>
+            <div class="h-title">Termostato</div>
+            <div class="h-status">22°C - Automático</div>
+          </div>
+          <div class="h-card" id="hc3">
+            <div class="h-icon">📷</div>
+            <div class="h-title">Cámara Frontal</div>
+            <div class="h-status">Modo Noche</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 2. Industrial Telemetry -->
+      <div class="scene" id="s-ind">
+        <div class="ind-layout">
+          <div class="motor-visual">
+            <div class="warning-ring" id="w-ring"></div>
+            <div class="motor-img" id="motor">⚙️</div>
+          </div>
+          <div class="ind-stats">
+            <div class="stat-row">
+              <div class="s-label">RPM Motor Principal</div>
+              <div class="s-val">1450</div>
+            </div>
+            <div class="stat-row" id="sr-temp">
+              <div class="s-label">Temperatura Bobina</div>
+              <div class="s-val" id="ind-temp">65 °C</div>
+            </div>
+            <div class="stat-row danger" style="display:none; opacity:0; background:rgba(239, 68, 68, 0.1);" id="sr-alert">
+              <div class="s-label" style="color:#ef4444; font-weight:bold;">ESTADO MANTENIMIENTO</div>
+              <div class="s-val danger">CRÍTICO - DETENIENDO</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 3. Smart Agriculture -->
+      <div class="scene" id="s-agr">
+        <div class="agr-grid">
+          <div class="agr-kpis">
+            <div class="a-card">
+              <div style="color:#94a3b8;font-weight:bold;">HUMEDAD DEL SUELO</div>
+              <div class="a-val" id="agr-hum">24%</div>
+            </div>
+            <div class="a-card" style="border-top-color:#3b82f6;">
+              <div style="color:#94a3b8;font-weight:bold;">PREDICCIÓN LLUVIA</div>
+              <div class="a-val" style="color:#3b82f6;">0%</div>
+            </div>
+          </div>
+          <div class="agr-field">
+            <div class="sprinkler-zone">
+              Zona de Riego 4
+              <div class="water-effect" id="water"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = tl;
+
+    // SCENE 1: Smart Home (0-10s)
+    tl.to("#hc1", { className: "h-card on", duration: 0.2 }, 2)
+      .to("#hc1 .h-status", { textContent: "Encendido - 80%", duration: 0.1 }, 2)
+      .to("#hc3", { className: "h-card on", duration: 0.2 }, 4)
+      .to("#hc3 .h-status", { textContent: "En Vivo", duration: 0.1 }, 4)
+      
+      // Transition to Industry (10s)
+      .to("#s-home", { opacity: 0, duration: 0.5 }, 10)
+      .set("#s-home", { display: "none" }, 10.5)
+      .set("#t1", { className: "tab" }, 10.5)
+      .set("#t2", { className: "tab active" }, 10.5)
+      .set("#s-ind", { display: "flex" }, 10.5)
+      .to("#s-ind", { opacity: 1, duration: 0.5 }, 10.5)
+      
+      // Industry Interaction
+      .to("#motor", { rotation: 360, duration: 2, repeat: 4, ease: "none" }, 11) // spinning
+      .to("#ind-temp", { textContent: 98, duration: 3, snap: { textContent: 1 }, modifiers: { textContent: v => v + " °C" }, color: "#ef4444" }, 12)
+      .to("#sr-temp", { className: "stat-row danger", duration: 0.2 }, 14)
+      .set("#sr-alert", { display: "flex" }, 15)
+      .to("#sr-alert", { opacity: 1, duration: 0.5 }, 15)
+      .to("#w-ring", { scale: 1.2, opacity: 1, duration: 0.5, yoyo: true, repeat: 5 }, 15)
+      .to("#motor", { rotation: "+=180", duration: 3, ease: "power3.out" }, 16) // stopping motor
+      
+      // Transition to Agriculture (22s)
+      .to("#s-ind", { opacity: 0, duration: 0.5 }, 22)
+      .set("#s-ind", { display: "none" }, 22.5)
+      .set("#t2", { className: "tab" }, 22.5)
+      .set("#t3", { className: "tab active" }, 22.5)
+      .set("#s-agr", { display: "flex" }, 22.5)
+      .to("#s-agr", { opacity: 1, duration: 0.5 }, 22.5)
+      
+      // Agriculture Interaction
+      .to("#agr-hum", { color: "#ef4444", duration: 0.2 }, 23) // critically dry
+      .to("#water", { scale: 1.5, opacity: 1, duration: 0.5 }, 25) // turn on sprinkler
+      .to("#water", { opacity: 0.5, yoyo: true, repeat: 8, duration: 0.5 }, 25.5) // water pulsing
+      .to("#agr-hum", { textContent: 65, duration: 4, snap: { textContent: 1 }, modifiers: { textContent: v => v + "%" }, color: "#10b981" }, 26);
+
+    tl.seek(0);
+  </script>
+</body>
+</html>

@@ -12,6 +12,11 @@ export function HeroSection() {
   const [activeVideo, setActiveVideo] = useState<"video1" | "video2">("video1")
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const [scrollPulse, setScrollPulse] = useState(false)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const handleScrollDown = () => {
     const target = document.getElementById("proceso") ?? document.querySelector("#proceso")
@@ -96,7 +101,7 @@ export function HeroSection() {
 
       {/* Floating soft particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
-        {[...Array(15)].map((_, i) => (
+        {mounted && [...Array(15)].map((_, i) => (
           <motion.div
             key={i}
             className="absolute w-1.5 h-1.5 rounded-full bg-[#457bb3]/20"

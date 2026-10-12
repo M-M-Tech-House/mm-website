@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     '',
     '/encaja',
+    '/mentoria',
     '/herramientas/cuenta-de-cobro',
     '/herramientas/dashboard-oee',
     '/herramientas/automatizacion-iot',

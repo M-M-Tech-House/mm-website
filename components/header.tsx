@@ -9,8 +9,44 @@ import { usePathname, useRouter } from "next/navigation"
 
 const navItems = [
   { name: "Inicio", href: "/#" },
-  { name: "Servicios", href: "/#servicios" },
+  { 
+    name: "Servicios", 
+    href: "#", 
+    dropdownItems: [
+      { 
+        name: "Software a la Medida", 
+        href: "/servicios/software-a-la-medida", 
+        description: "Soluciones exclusivas para tu negocio" 
+      },
+      { 
+        name: "Sitios Web Profesionales", 
+        href: "/servicios/sitios-web", 
+        description: "Plataformas optimizadas para conversión" 
+      },
+      { 
+        name: "Aplicativos Móviles", 
+        href: "/servicios/aplicativos-moviles", 
+        description: "Experiencias nativas en iOS y Android" 
+      },
+      { 
+        name: "Inteligencia Artificial", 
+        href: "/servicios/inteligencia-artificial", 
+        description: "Automatización con voz e imágenes (OCR)" 
+      },
+      { 
+        name: "Domótica & IoT", 
+        href: "/servicios/domotica-iot", 
+        description: "Conectividad física y telemetría" 
+      },
+      { 
+        name: "Ver Todos", 
+        href: "/#servicios", 
+        description: "Explorar todas nuestras especialidades" 
+      }
+    ]
+  },
   { name: "Proceso", href: "/#proceso" },
+  { name: "Mentoría PoC", href: "/mentoria" },
   { 
     name: "Herramientas", 
     href: "#", 

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acuerdo de Confidencialidad (NDA) - M&M Tech House S.A.S. | Alvaro Jorge Acosta Peña</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #264164;
+      --accent: #457bb3;
+      --dark: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --card-bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f1f5f9;
+      color: var(--body);
+      line-height: 1.6;
+      font-size: 11pt;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .no-print-bar {
+      background: var(--dark);
+      color: white;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .no-print-bar button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .no-print-bar button:hover {
+      background: #346394;
+      transform: translateY(-1px);
+    }
+
+    .document-container {
+      max-width: 850px;
+      margin: 30px auto;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .page {
+      padding: 55px 65px;
+      min-height: 1056px;
+      position: relative;
+      background: white;
+    }
+
+    .page-break {
+      page-break-after: always;
+      border-bottom: 2px dashed #cbd5e1;
+    }
+
+    /* Header styling */
+    .header-bar-top {
+      height: 6px;
+      background: var(--primary);
+      width: 100%;
+    }
+    .header-bar-accent {
+      height: 3px;
+      background: var(--accent);
+      width: 100%;
+      margin-bottom: 25px;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 25px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-logo {
+      width: 58px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .company-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .company-subtitle {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .doc-badge {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 14px;
+      text-align: right;
+    }
+
+    .doc-badge-tag {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .doc-badge-code {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-top: 2px;
+    }
+
+    /* Titles */
+    .title-block {
+      text-align: center;
+      margin: 15px 0 25px 0;
+    }
+
+    .doc-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.2px;
+      line-height: 1.3;
+    }
+
+    .doc-subtitle {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .legal-pill {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Parties Card */
+    .parties-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .party-col h4 {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .party-col .party-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .party-col p {
+      font-size: 10px;
+      color: var(--body);
+      line-height: 1.5;
+    }
+
+    /* Content styling */
+    p.justified {
+      text-align: justify;
+      text-justify: inter-word;
+      font-size: 10.5px;
+      line-height: 1.65;
+      color: var(--body);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 20px 0 10px 0;
+      letter-spacing: 0.2px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 14px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .bullet-block {
+      margin-bottom: 12px;
+    }
+
+    .bullet-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bullet-text {
+      padding-left: 16px;
+      font-size: 10.2px;
+      line-height: 1.65;
+      color: var(--body);
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    /* Signatures */
+    .signatures-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .sig-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .sig-role {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 40px;
+    }
+
+    .sig-line {
+      border-bottom: 1.5px solid var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .sig-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+
+    .sig-detail {
+      font-size: 9.5px;
+      color: var(--body);
+      line-height: 1.5;
+    }
+
+    /* Mini Header for subsequent pages */
+    .mini-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+
+    .mini-header strong {
+      color: var(--primary);
+    }
+
+    /* Footer */
+    .page-footer {
+      position: absolute;
+      bottom: 25px;
+      left: 65px;
+      right: 65px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+      .no-print-bar {
+        display: none;
+      }
+      .document-container {
+        box-shadow: none;
+        max-width: 100%;
+        margin: 0;
+      }
+      .page {
+        padding: 40px 50px;
+        min-height: auto;
+      }
+      .page-break {
+        page-break-after: always;
+        border-bottom: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print-bar">
+    <div>
+      <strong>M&M Tech House S.A.S.</strong> • Vista de Documento Corporativo (Fuente Montserrat & Párrafos Justificados)
+    </div>
+    <button onclick="window.print()">
+      🖨️ Imprimir / Guardar como PDF
+    </button>
+  </div>
+
+  <div class="document-container">
+    
+    <!-- PÁGINA 1 -->
+    <div class="page page-break">
+      <div class="header-bar-top"></div>
+      <div class="header-bar-accent"></div>
+
+      <div class="header-content">
+        <div class="header-left">
+          <img src="/images/logo.png" alt="M&M Tech House Logo" class="header-logo">
+          <div>
+            <div class="company-title">M&M TECH HOUSE S.A.S.</div>
+            <div class="company-subtitle">NIT: 901363776-2 (Antiguamente WaveSystems S.A.S.)</div>
+            <div class="company-subtitle">Soluciones de Software, Inteligencia Artificial & Transformación Digital</div>
+          </div>
+        </div>
+        <div class="doc-badge">
+          <div class="doc-badge-tag">DOCUMENTO CORPORATIVO</div>
+          <div class="doc-badge-code">NDA-MM-2026-004</div>
+        </div>
+      </div>
+
+      <div class="title-block">
+        <div class="doc-title">ACUERDO DE CONFIDENCIALIDAD, NO DIVULGACIÓN</div>
+        <div class="doc-subtitle">Y PROTECCIÓN DE SECRETOS EMPRESARIALES (NDA)</div>
+        <div class="legal-pill">RÉGIMEN LEGAL Y COMERCIAL DE LA REPÚBLICA DE COLOMBIA</div>
+      </div>
+
+      <div class="parties-card">
+        <div class="party-col">
+          <h4>PARTE REVELADORA / LA EMPRESA:</h4>
+          <div class="party-name">M&M TECH HOUSE S.A.S.</div>
+          <p><strong>NIT:</strong> 901363776-2 (Ant. WaveSystems S.A.S.)</p>
+          <p><strong>Rep. Legal:</strong> Leonardo José Mira Pertuz</p>
+          <p><strong>C.C.:</strong> 1.047.395.329 de Cartagena (Exp. 25/04/2006)</p>
+          <p><strong>Correo:</strong> info@mmtechhouse.co</p>
+          <p><strong>Domicilio:</strong> Bogotá D.C. / Cartagena, Colombia</p>
+          <p><strong>Portal:</strong> www.mmtechhouse.com</p>
+        </div>
+        <div class="party-col">
+          <h4>PARTE RECEPTORA / EL COLABORADOR:</h4>
+          <div class="party-name">ALVARO JORGE ACOSTA PEÑA</div>
+          <p><strong>C.C.:</strong> N° 1.069.719.017 de Fusagasugá</p>
+          <p><strong>Municipio:</strong> Fusagasugá, Cundinamarca</p>
+          <p><strong>Correo:</strong> liderazgoconproposito30@gmail.com</p>
+          <p><strong>Calidad:</strong> Vendedor / Asesor Comercial / Consultor</p>
+          <p><strong>Notificación:</strong> liderazgoconproposito30@gmail.com</p>
+          <p><strong>Aceptación:</strong> Sujeto a Términos de Confidencialidad</p>
+        </div>
+      </div>
+
+      <p class="justified">
+        Entre los suscritos, a saber: por una parte, <strong>M&M TECH HOUSE S.A.S.</strong> (identificada con NIT 901363776-2, anteriormente denominada WaveSystems S.A.S.), debidamente representada por su Representante Legal, <strong>LEONARDO JOSÉ MIRA PERTUZ</strong>, identificado con Cédula de Ciudadanía N° 1.047.395.329 expedida en Cartagena el 25 de abril de 2006; y por la otra parte, <strong>ALVARO JORGE ACOSTA PEÑA</strong>, mayor de edad, identificado con Cédula de Ciudadanía N° 1.069.719.017 de Fusagasugá (Cundinamarca), quienes en adelante se denominarán conjuntamente las "Partes" o individualmente la "Parte Reveladora" y la "Parte Receptora" respectivamente, convienen celebrar el presente ACUERDO DE CONFIDENCIALIDAD, NO DIVULGACIÓN Y PROTECCIÓN DE SECRETOS EMPRESARIALES, aplicable a las actividades comerciales, de ventas y de consultoría, sujeto a las siguientes estipulaciones:
+      </p>
+
+      <div class="section-title">CLÁUSULA PRIMERA – ANTECEDENTES Y PROPÓSITO</div>
+      <p class="justified">
+        Las Partes han iniciado o proyectan formalizar una relación jurídica, comercial, laboral, de intermediación, ventas o de prestación de servicios y colaboración estratégica que conlleva la promoción, comercialización, venta, intermediación de negocios, conceptualización, diseño, formulación, desarrollo, auditoría e implementación de soluciones tecnológicas, plataformas web, aplicaciones móviles, sistemas de inteligencia artificial, arquitecturas en la nube y modelos de automatización desarrollados por o encomendados a M&M TECH HOUSE S.A.S., así como las actividades que desarrolle el RECEPTOR en calidad de vendedor, asesor comercial, consultor o colaborador de LA EMPRESA.
+      </p>
+      <p class="justified">
+        En desarrollo de dicha interacción comercial, de ventas y de desarrollo, LA EMPRESA suministrará al RECEPTOR información reservada de alto valor estratégico, comercial y técnico (incluyendo listas de prospectos, clientes activos y potenciales, tarifas, comisiones, márgenes operativos y argumentos de venta). El propósito inexcusable de este Acuerdo es blindar la intangibilidad de dicha información, prevenir cualquier uso no autorizado, fuga de datos o competencia desleal, y garantizar que el uso de la misma se limite estricta y únicamente a los fines específicos autorizados por escrito en el marco de sus funciones comerciales y de ventas.
+      </p>
+
+      <div class="section-title">CLÁUSULA SEGUNDA – DEFINICIÓN Y ALCANCE DE LA INFORMACIÓN CONFIDENCIAL</div>
+      <p class="justified">
+        Para todos los efectos legales, se entenderá por "Información Confidencial" cualquier dato, documento, conocimiento técnico o comercial, revelado de manera verbal, escrita, gráfica, electrónica o por cualquier medio tangible o intangible, que incluya, sin limitación taxativa:
+      </p>
+
+      <div class="bullet-block">
+        <div class="bullet-title">• Propiedad Tecnológica y Software:</div>
+        <div class="bullet-text">Código fuente, repositorios Git, arquitectura de microservicios, bases de datos (PostgreSQL, MongoDB, Redis u homólogos), scripts, algoritmos de recomendación, modelos de IA/Machine Learning, llaves de API, credenciales SSH/Cloud, flujos de backend y frontend.</div>
+      </div>
+      <div class="bullet-block">
+        <div class="bullet-title">• Información Comercial y Estratégica:</div>
+        <div class="bullet-text">Modelos de negocio, planes de expansión, tarifas, márgenes operativos, estructura de costos, propuestas técnicas a clientes, planes de mercadeo y oportunidades de negocio.</div>
+      </div>
+      <div class="bullet-block">
+        <div class="bullet-title">• Ecosistema de Clientes y Proveedores:</div>
+        <div class="bullet-text">Listados de clientes activos y potenciales, bases de datos de proveedores, aliados de infraestructura, condiciones comerciales y acuerdos en curso.</div>
+      </div>
+      <div class="bullet-block">
+        <div class="bullet-title">• Secretos Empresariales y Know-How:</div>
+        <div class="bullet-text">Todo método organizativo, procesos de integración y despliegue (CI/CD), metodologías ágiles propietarias y conocimientos amparados por el régimen de Secreto Empresarial de la Decisión 486 de la Comunidad Andina de Naciones (CAN).</div>
+      </div>
+
+      <div class="page-footer">
+        <div>M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • info@mmtechhouse.co • www.mmtechhouse.com</div>
+        <div><strong>Página 1 de 3</strong></div>
+      </div>
+    </div>
+
+    <!-- PÁGINA 2 -->
+    <div class="page page-break">
+      <div class="mini-header">
+        <div><strong>M&M TECH HOUSE S.A.S.</strong> • Acuerdo de Confidencialidad y No Divulgación (NDA) • Alvaro Jorge Acosta Peña</div>
+        <div>NDA-MM-2026-004</div>
+      </div>
+
+      <div class="section-title">CLÁUSULA TERCERA – OBLIGACIONES DE LA PARTE RECEPTORA</div>
+      <p class="justified">El RECEPTOR asume formalmente las siguientes obligaciones esenciales de hacer y no hacer:</p>
+
+      <div class="bullet-block">
+        <div class="bullet-title">• Deber de Estricta Reserva:</div>
+        <div class="bullet-text">Salvaguardar la Información Confidencial con el mayor grado de diligencia y prudencia (mínimo el estándar de cuidado que emplearía con su propia información reservada).</div>
+      </div>
+      <div class="bullet-block">
+        <div class="bullet-title">• Prohibición Absoluta de Divulgación:</div>
+        <div class="bullet-text">No comunicar, publicar, difundir, ceder ni facilitar a terceros ajenos a la relación el acceso a la Información Confidencial, sea de forma directa, indirecta o a través de redes telemáticas.</div>
+      </div>
+      <div class="bullet-block">
+        <div class="bullet-title">• Uso Estrictamente Confinado:</div>
+        <div class="bullet-text">Utilizar la información recibida exclusivamente para el cumplimiento del encargo o propósito tecnológico encomendado expresamente por M&M TECH HOUSE S.A.S.</div>
+      </div>
+      <div class="bullet-block">
+        <div class="bullet-title">• Prohibición de Ingeniería Inversa y Copia:</div>
+        <div class="bullet-text">Abstenerse de descompilar, duplicar, aplicar ingeniería inversa o crear obras derivadas basadas en el código fuente, diseños o documentos de M&M TECH HOUSE S.A.S.</div>
+      </div>
+      <div class="bullet-block">
+        <div class="bullet-title">• Seguridad de la Información:</div>
+        <div class="bullet-text">Implementar contraseñas robustas, autenticación multifactor (2FA), cifrado de almacenamiento y evitar la descarga de activos confidenciales en equipos no autorizados o redes públicas no seguras.</div>
+      </div>
+
+      <div class="section-title">CLÁUSULA CUARTA – EXCEPCIONES A LA CONFIDENCIALIDAD</div>
+      <p class="justified">
+        No se considerará vulneración del presente Acuerdo la revelación de información que: (a) sea del dominio público al momento de su comunicación o pase a serlo sin mediar incumplimiento por parte del RECEPTOR; (b) se encontrara en posesión legítima y demostrable del RECEPTOR con anterioridad a su divulgación por LA EMPRESA; o (c) deba ser revelada por orden judicial o mandamiento de autoridad administrativa competente, evento en el cual el RECEPTOR deberá notificar a M&M TECH HOUSE S.A.S. de manera perentoria y por escrito dentro de las veinticuatro (24) horas siguientes a la notificación, para posibilitar el ejercicio oportuno de las acciones de protección y amparo que correspondan.
+      </p>
+
+      <div class="section-title">CLÁUSULA QUINTA – PROPIEDAD INTELECTUAL Y DERECHOS PATRIMONIALES</div>
+      <p class="justified">
+        Toda la Información Confidencial, desarrollos, software, mejoras, marcas y creaciones objeto o derivadas del presente vínculo son y continuarán siendo propiedad exclusiva de M&M TECH HOUSE S.A.S. El presente acuerdo no confiere, expresa ni tácitamente, licencia, derecho, patente ni titularidad alguna sobre la propiedad intelectual o industrial de LA EMPRESA, manteniéndose indemne bajo la Ley 23 de 1982, Ley 44 de 1993 y la Decisión Andina 351.
+      </p>
+
+      <div class="section-title">CLÁUSULA SEXTA – NO COMPETENCIA DESLEAL Y NO CAPTACIÓN (NON-SOLICITATION)</div>
+      <p class="justified">
+        El RECEPTOR se obliga expresamente a no utilizar la Información Confidencial ni los conocimientos estratégicos adquiridos para competir deslealmente (conforme a los preceptos de la Ley 256 de 1996) contra M&M TECH HOUSE S.A.S. Asimismo, durante la vigencia del acuerdo y por dos (2) años posteriores, no podrá inducir, captar ni contratar directa o indirectamente a empleados, colaboradores, contratistas o clientes vinculados contractualmente a LA EMPRESA.
+      </p>
+
+      <div class="section-title">CLÁUSULA SÉPTIMA – PROTECCIÓN DE DATOS PERSONALES (HABEAS DATA)</div>
+      <p class="justified">
+        Las Partes declaran que en el tratamiento de datos personales que llegaren a conocer en virtud de este acuerdo, darán estricto cumplimiento a la Ley Estatutaria 1581 de 2012, el Decreto 1377 de 2013 y demás normas concordantes, adoptando las medidas técnicas y jurídicas requeridas para garantizar la seguridad, integridad y confidencialidad de la información tratada.
+      </p>
+
+      <div class="section-title">CLÁUSULA OCTAVA – DEVOLUCIÓN O DESTRUCCIÓN DE LA INFORMACIÓN</div>
+      <p class="justified">
+        A la terminación de la relación jurídica entre las Partes, o en cualquier momento ante el requerimiento formal de M&M TECH HOUSE S.A.S., el RECEPTOR deberá de forma inmediata: (a) restituir a LA EMPRESA todo soporte material, archivos magnéticos o documentación confidencial; y (b) eliminar permanentemente y de forma no recuperable cualquier copia digital, repositorio local o documento derivado en su poder, remitiendo certificación escrita de dicha destrucción.
+      </p>
+
+      <div class="page-footer">
+        <div>M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • info@mmtechhouse.co • www.mmtechhouse.com</div>
+        <div><strong>Página 2 de 3</strong></div>
+      </div>
+    </div>
+
+    <!-- PÁGINA 3 -->
+    <div class="page">
+      <div class="mini-header">
+        <div><strong>M&M TECH HOUSE S.A.S.</strong> • Acuerdo de Confidencialidad y No Divulgación (NDA) • Alvaro Jorge Acosta Peña</div>
+        <div>NDA-MM-2026-004</div>
+      </div>
+
+      <div class="section-title">CLÁUSULA NOVENA – VIGENCIA Y SUPERVIVENCIA TEMPORAL</div>
+      <p class="justified">
+        El presente Acuerdo entrará en vigor a partir de la fecha de su suscripción. Las obligaciones de confidencialidad y no divulgación permanecerán vigentes durante toda la ejecución de los servicios o proyectos comunes, y se extenderán por un lapso adicional de CINCO (5) AÑOS contados a partir de la finalización de cualquier relación contractual entre las partes. Sin perjuicio de lo anterior, la reserva sobre secretos empresariales, código fuente y fórmulas propietarias se mantendrá con CARÁCTER INDEFINIDO conforme a la legislación aplicable.
+      </p>
+
+      <div class="section-title">CLÁUSULA DÉCIMA – CLÁUSULA PENAL Y RESPONSABILIDAD LEGAL</div>
+      <p class="justified">
+        El incumplimiento total o parcial de cualquiera de las obligaciones de confidencialidad aquí pactadas dará derecho a M&M TECH HOUSE S.A.S. a exigir, a título de pena y sin necesidad de requerimiento judicial previo de constitución en mora, una suma equivalente a VEINTICINCO SALARIOS MÍNIMOS LEGALES MENSUALES VIGENTES (25 SMLMV), sin perjuicio del cobro de las indemnizaciones integrales por los perjuicios directos, indirectos, lucro cesante y daño emergente que se logren tasar. Lo anterior no obsta para el ejercicio de las acciones penales a que haya lugar, incluyendo las consagradas en los Artículos 269 (Delitos Informáticos) y 308 (Violación de Secreto Industrial o Comercial) de la Ley 599 de 2000 (Código Penal Colombiano).
+      </p>
+
+      <div class="section-title">CLÁUSULA DÉCIMA PRIMERA – LEY APLICABLE Y RESOLUCIÓN DE CONTROVERSIAS</div>
+      <p class="justified">
+        El presente Acuerdo se regirá e interpretará en todas sus partes bajo las leyes de la República de Colombia. En caso de divergencia o controversia surgida con ocasión de la interpretación o ejecución del presente instrumento, las Partes buscarán un arreglo directo en un término improrrogable de quince (15) días calendario. En su defecto, someterán la controversia a los jueces de la República de Colombia o a un Centro de Conciliación legalmente establecido en el domicilio de LA EMPRESA.
+      </p>
+
+      <div class="section-title">CLÁUSULA DÉCIMA SEGUNDA – DOMICILIO CONTRACTUAL Y VALIDEZ ELECTRÓNICA</div>
+      <p class="justified">
+        Para todos los efectos legales, se fija como domicilio contractual la ciudad de Bogotá D.C. Las Partes acuerdan expresamente otorgar plena validez jurídica, probatoria y vinculante a la suscripción del presente documento mediante firma digital, electrónica o confirmación mediante mensajes de datos cruzados a través de los correos electrónicos oficiales aquí consignados, de conformidad con la Ley 527 de 1999 y el Decreto 2364 de 2012.
+      </p>
+
+      <p class="justified" style="color: var(--muted); margin-top: 15px;">
+        En constancia de aceptación, consentimiento libre y conformidad con todas y cada una de las estipulaciones pactadas, se suscribe el presente acuerdo en dos (2) ejemplares de idéntico tenor y valor probatorio, en Bogotá D.C., Cartagena y Fusagasugá (Cundinamarca), a los 11 días del mes de Octubre de 2026.
+      </p>
+
+      <div class="signatures-grid">
+        <div class="sig-card">
+          <div class="sig-role">POR LA PARTE REVELADORA / LA EMPRESA:</div>
+          <div class="sig-line"></div>
+          <div class="sig-name">LEONARDO JOSÉ MIRA PERTUZ</div>
+          <div class="sig-detail"><strong>Representante Legal - M&M TECH HOUSE S.A.S.</strong></div>
+          <div class="sig-detail">C.C. N° 1.047.395.329 de Cartagena (Exp. 25/04/2006)</div>
+          <div class="sig-detail">NIT: 901363776-2 (Ant. WaveSystems S.A.S.)</div>
+          <div class="sig-detail">Email: info@mmtechhouse.co</div>
+          <div class="sig-detail" style="color: var(--accent); margin-top: 4px;">Firma Autorizada y Representación Legal</div>
+        </div>
+
+        <div class="sig-card">
+          <div class="sig-role" style="color: var(--accent);">POR LA PARTE RECEPTORA / EL COLABORADOR:</div>
+          <div class="sig-line" style="border-bottom-color: var(--accent);"></div>
+          <div class="sig-name">ALVARO JORGE ACOSTA PEÑA</div>
+          <div class="sig-detail"><strong>C.C. N° 1.069.719.017 de Fusagasugá</strong></div>
+          <div class="sig-detail">Domicilio: Fusagasugá, Cundinamarca</div>
+          <div class="sig-detail">Email: liderazgoconproposito30@gmail.com</div>
+          <div class="sig-detail">Calidad: Vendedor / Asesor Comercial / Contraparte</div>
+          <div class="sig-detail" style="color: var(--primary); margin-top: 4px;">Firma Manuscrita / Digital Aceptada</div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <div>M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • info@mmtechhouse.co • www.mmtechhouse.com</div>
+        <div><strong>Página 3 de 3</strong></div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

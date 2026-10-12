@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "render-demos": "mkdir -p public/videos && npx hyperframes render -c hyperframes-demos/software-a-la-medida.html -o public/videos/demo-software-a-la-medida.mp4 && npx hyperframes render -c hyperframes-demos/sitios-web.html -o public/videos/demo-sitios-web.mp4 && npx hyperframes render -c hyperframes-demos/aplicativos-moviles.html -o public/videos/demo-aplicativos-moviles.mp4 && npx hyperframes render -c hyperframes-demos/inteligencia-artificial.html -o public/videos/demo-inteligencia-artificial.mp4 && npx hyperframes render -c hyperframes-demos/domotica-iot.html -o public/videos/demo-domotica-iot.mp4"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
