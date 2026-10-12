@@ -165,8 +165,8 @@ function generateNDA() {
     doc.text('Rep. Legal: Leonardo José Mira Pertuz', col1X, y + 18.6);
     doc.text('C.C. 1.047.395.329 de Cartagena (Exp. 25/04/2006)', col1X, y + 22.8);
     doc.text('Correo: info@mmtechhouse.co', col1X, y + 27.0);
-    doc.text('Domicilio: Bogotá D.C. / Cartagena, Colombia', col1X, y + 31.2);
-    doc.text('Portal: www.mmtechhouse.com', col1X, y + 35.4);
+    doc.text('Dirección: Socorro, plan 554, MZ 101 LT 3', col1X, y + 31.2);
+    doc.text('Ciudad: Cartagena, Bolívar, Colombia', col1X, y + 35.4);
 
     // Divider line between columns
     doc.setDrawColor(...COLOR_BORDER);
@@ -351,7 +351,7 @@ function generateNDA() {
 
   addSectionHeader('CLÁUSULA DÉCIMA SEGUNDA – DOMICILIO CONTRACTUAL Y VALIDEZ ELECTRÓNICA');
   addParagraph(
-    'Para todos los efectos legales, se fija como domicilio contractual la ciudad de Bogotá D.C. Las Partes acuerdan expresamente otorgar plena validez jurídica, probatoria y vinculante a la suscripción del presente documento mediante firma digital, electrónica o confirmación mediante mensajes de datos cruzados a través de los correos electrónicos oficiales aquí consignados, de conformidad con la Ley 527 de 1999 y el Decreto 2364 de 2012.'
+    'Para todos los efectos legales, se fija como domicilio contractual la ciudad de Cartagena, Bolívar (Socorro, plan 554, MZ 101 LT 3). Las Partes acuerdan expresamente otorgar plena validez jurídica, probatoria y vinculante a la suscripción del presente documento mediante firma digital, electrónica o confirmación mediante mensajes de datos cruzados a través de los correos electrónicos oficiales aquí consignados, de conformidad con la Ley 527 de 1999 y el Decreto 2364 de 2012.'
   );
 
   // Signatures
@@ -369,7 +369,7 @@ function generateNDA() {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.5);
     doc.setTextColor(...COLOR_MUTED);
-    const dateText = 'En constancia de aceptación, consentimiento libre y conformidad con todas y cada una de las estipulaciones pactadas, se suscribe el presente acuerdo en dos (2) ejemplares de idéntico tenor y valor probatorio, en Bogotá D.C. y Fusagasugá (Cundinamarca), a los 11 días del mes de Octubre de 2026.';
+    const dateText = 'En constancia de aceptación, consentimiento libre y conformidad con todas y cada una de las estipulaciones pactadas, se suscribe el presente acuerdo en dos (2) ejemplares de idéntico tenor y valor probatorio, en Cartagena (Bolívar) y Fusagasugá (Cundinamarca), a los 11 días del mes de Octubre de 2026.';
     const dimDate = doc.getTextDimensions(dateText, { maxWidth: contentWidth });
     doc.text(dateText, marginX, y, { align: 'justify', maxWidth: contentWidth });
     y += dimDate.h + 8;
@@ -487,7 +487,7 @@ function generateNDA() {
     doc.setFontSize(6.8);
     doc.setTextColor(...COLOR_MUTED);
     doc.text(
-      'M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • info@mmtechhouse.co • www.mmtechhouse.com',
+      'M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • Socorro, plan 554, MZ 101 LT 3, Cartagena Bolivar • info@mmtechhouse.co',
       marginX,
       footerY + 1.5
     );

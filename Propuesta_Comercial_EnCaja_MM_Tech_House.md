@@ -131,7 +131,7 @@ El sistema EnCaja incluye soporte nativo para dos formatos de salida estándar u
 Representante Legal – M&M TECH HOUSE S.A.S.  
 NIT: 901363776-2 • C.C. 1.047.395.329  
 Correo: `info@mmtechhouse.co`  
-Bogotá D.C. / Cartagena, Colombia  
+Dirección: Socorro, plan 554, MZ 101 LT 3, Cartagena Bolivar  
 
 ---
 

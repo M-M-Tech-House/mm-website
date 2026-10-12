@@ -848,7 +848,7 @@ function generateProposal() {
     doc.setTextColor(...COLOR_BODY);
     doc.text('Representante Legal - M&M TECH HOUSE S.A.S.', box1X + 6, y + 25.0);
     doc.text('NIT: 901363776-2 • C.C. 1.047.395.329', box1X + 6, y + 28.5);
-    doc.text('info@mmtechhouse.co • Bogotá D.C. / Cartagena', box1X + 6, y + 32.0);
+    doc.text('info@mmtechhouse.co • Socorro, plan 554, MZ 101 LT 3, Cartagena Bolivar', box1X + 6, y + 32.0);
 
     // Card 2: CLIENTE
     doc.setFillColor(...COLOR_CARD_BG);

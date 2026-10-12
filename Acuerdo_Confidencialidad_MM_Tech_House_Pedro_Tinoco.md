@@ -1,14 +1,14 @@
 # ACUERDO DE CONFIDENCIALIDAD, NO DIVULGACIÓN Y PROTECCIÓN DE SECRETOS TECNOLÓGICOS (NDA)
 **CÓDIGO DE CONTROL:** NDA-MM-2026-005  
 **FECHA DE SUSCRIPCIÓN:** 12 de Octubre de 2026  
-**LUGAR:** Bogotá D.C. / Cartagena, República de Colombia  
+**LUGAR:** Cartagena (Bolívar), República de Colombia  
 
 ---
 
 ### ENTRE LAS PARTES:
 
 1. **LA PARTE REVELADORA / LA EMPRESA:**  
-   **M&M TECH HOUSE S.A.S.** (anteriormente denominada **WaveSystems S.A.S.**), sociedad comercial legalmente constituida de conformidad con las leyes de la República de Colombia, identificada con **NIT: 901363776-2**, con domicilio principal en Bogotá D.C., representada legalmente en este acto por su Representante Legal, **LEONARDO JOSÉ MIRA PERTUZ**, mayor de edad, identificado con Cédula de Ciudadanía N° **1.047.395.329** expedida en Cartagena el 25 de abril de 2006, con correo electrónico oficial de contacto y notificaciones: **info@mmtechhouse.co**, en adelante la **"EMPRESA"** o la **"PARTE REVELADORA"**.
+   **M&M TECH HOUSE S.A.S.** (anteriormente denominada **WaveSystems S.A.S.**), sociedad comercial legalmente constituida de conformidad con las leyes de la República de Colombia, identificada con **NIT: 901363776-2**, con domicilio principal y sede en **Socorro, plan 554, MZ 101 LT 3, Cartagena, Bolívar**, representada legalmente en este acto por su Representante Legal, **LEONARDO JOSÉ MIRA PERTUZ**, mayor de edad, identificado con Cédula de Ciudadanía N° **1.047.395.329** expedida en Cartagena el 25 de abril de 2006, con correo electrónico oficial de contacto y notificaciones: **info@mmtechhouse.co**, en adelante la **"EMPRESA"** o la **"PARTE REVELADORA"**.
 
 2. **LA PARTE RECEPTORA / EL ARQUITECTO DE SOFTWARE:**  
    **PEDRO RAFAEL TINOCO GARCÍA**, persona natural, mayor de edad, identificado con Cédula de Ciudadanía N° **73.202.393**, en calidad de **Arquitecto de Software, Consultor Técnico Especializado y/o Ingeniero de Soluciones**, con correo electrónico oficial de contacto y notificaciones: **ptinocogarcia@gmail.com**, en adelante el **"ARQUITECTO"**, el **"RECEPTOR"** o la **"PARTE RECEPTORA"**.
@@ -94,16 +94,16 @@ El incumplimiento total o parcial de cualquiera de las obligaciones de confidenc
 ---
 
 ### CLÁUSULA DÉCIMA PRIMERA – LEY APLICABLE Y JURISDICCIÓN
-El presente Acuerdo se regirá bajo las leyes de la República de Colombia. Cualquier diferencia se resolverá primeramente por arreglo directo en un término de quince (15) días calendario, y en su defecto ante la justicia ordinaria de la República de Colombia en la ciudad de Bogotá D.C.
+El presente Acuerdo se regirá bajo las leyes de la República de Colombia. Cualquier diferencia se resolverá primeramente por arreglo directo en un término de quince (15) días calendario, y en su defecto ante la justicia ordinaria de la República de Colombia en la ciudad de Cartagena, Bolívar.
 
 ---
 
-### CLÁUSULA DÉCIMA SEGUNDA – VALIDEZ ELECTRÓNICA Y DOMICILIO
-Las Partes acuerdan expresamente otorgar plena validez jurídica y probatoria a la firma electrónica o digital del presente documento, así como al intercambio de consentimientos por correo electrónico oficial, de conformidad con la Ley 527 de 1999 y el Decreto 2364 de 2012.
+### CLÁUSULA DÉCIMA SEGUNDA – VALIDEZ ELECTRÓNICA Y DOMICILIO CONTRACTUAL
+Para todos los efectos legales, se fija como domicilio contractual la ciudad de Cartagena, Bolívar (Socorro, plan 554, MZ 101 LT 3). Las Partes acuerdan expresamente otorgar plena validez jurídica y probatoria a la firma electrónica o digital del presente documento, así como al intercambio de consentimientos por correo electrónico oficial, de conformidad con la Ley 527 de 1999 y el Decreto 2364 de 2012.
 
 ---
 
-En constancia de aceptación y consentimiento libre, se suscribe el presente acuerdo en dos (2) ejemplares de idéntico tenor y valor probatorio, en Bogotá D.C. y Cartagena, a los 12 días del mes de Octubre de 2026.
+En constancia de aceptación y consentimiento libre, se suscribe el presente acuerdo en dos (2) ejemplares de idéntico tenor y valor probatorio, en Cartagena (Bolívar), a los 12 días del mes de Octubre de 2026.
 
 ---
 
@@ -116,5 +116,6 @@ En constancia de aceptación y consentimiento libre, se suscribe el presente acu
 | **Representante Legal - M&M TECH HOUSE S.A.S.** | **C.C. N°:** 73.202.393 |
 | **C.C. N°:** 1.047.395.329 de Cartagena (Exp. 25/04/2006) | **Calidad:** Arquitecto de Software / Consultor Técnico |
 | **NIT:** 901363776-2 (Ant. WaveSystems S.A.S.) | **Email:** ptinocogarcia@gmail.com |
-| **Email:** info@mmtechhouse.co | **Firma Manuscrita / Digital Aceptada** |
+| **Dirección:** Socorro, plan 554, MZ 101 LT 3, Cartagena | **Firma Manuscrita / Digital Aceptada** |
+| **Email:** info@mmtechhouse.co | |
 | **Firma Autorizada y Representación Legal** | |

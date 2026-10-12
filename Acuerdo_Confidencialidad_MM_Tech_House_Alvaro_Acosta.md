@@ -1,14 +1,14 @@
 # ACUERDO DE CONFIDENCIALIDAD, NO DIVULGACIÓN Y PROTECCIÓN DE SECRETOS EMPRESARIALES (NDA)
 **CÓDIGO DE CONTROL:** NDA-MM-2026-004  
 **FECHA DE SUSCRIPCIÓN:** 11 de Octubre de 2026  
-**LUGAR:** Bogotá D.C. / Cartagena / Fusagasugá (Cundinamarca), República de Colombia  
+**LUGAR:** Cartagena (Bolívar) y Fusagasugá (Cundinamarca), República de Colombia  
 
 ---
 
 ### ENTRE LAS PARTES:
 
 1. **LA PARTE REVELADORA / LA EMPRESA:**  
-   **M&M TECH HOUSE S.A.S.** (anteriormente denominada **WaveSystems S.A.S.**), sociedad comercial legalmente constituida de conformidad con las leyes de la República de Colombia, identificada con **NIT: 901363776-2**, con domicilio en Bogotá D.C., representada legalmente en este acto por su Representante Legal, **LEONARDO JOSÉ MIRA PERTUZ**, mayor de edad, identificado con Cédula de Ciudadanía N° **1.047.395.329** expedida en Cartagena el 25 de abril de 2006, con correo de contacto y notificaciones: **info@mmtechhouse.co**, en adelante la **"EMPRESA"** o la **"PARTE REVELADORA"**.
+   **M&M TECH HOUSE S.A.S.** (anteriormente denominada **WaveSystems S.A.S.**), sociedad comercial legalmente constituida de conformidad con las leyes de la República de Colombia, identificada con **NIT: 901363776-2**, con domicilio principal y sede en **Socorro, plan 554, MZ 101 LT 3, Cartagena, Bolívar**, representada legalmente en este acto por su Representante Legal, **LEONARDO JOSÉ MIRA PERTUZ**, mayor de edad, identificado con Cédula de Ciudadanía N° **1.047.395.329** expedida en Cartagena el 25 de abril de 2006, con correo de contacto y notificaciones: **info@mmtechhouse.co**, en adelante la **"EMPRESA"** o la **"PARTE REVELADORA"**.
 
 2. **LA PARTE RECEPTORA / EL COLABORADOR:**  
    **ALVARO JORGE ACOSTA PEÑA**, persona natural, mayor de edad, con domicilio en el municipio de Fusagasugá (Cundinamarca), identificado con Cédula de Ciudadanía N° **1.069.719.017** expedida en Fusagasugá, Cundinamarca, en calidad de **Vendedor, Asesor Comercial, Consultor o Colaborador**, con dirección de notificación y correo electrónico oficial: **liderazgoconproposito30@gmail.com**, en adelante el **"RECEPTOR"** o la **"PARTE RECEPTORA"**.
@@ -97,11 +97,11 @@ El presente Acuerdo se regirá e interpretará en todas sus partes bajo las leye
 ---
 
 ### CLÁUSULA DÉCIMA SEGUNDA – DOMICILIO CONTRACTUAL Y VALIDEZ ELECTRÓNICA
-Para todos los efectos legales, se fija como domicilio contractual la ciudad de Bogotá D.C. Las Partes acuerdan expresamente otorgar plena validez jurídica, probatoria y vinculante a la suscripción del presente documento mediante firma digital, electrónica o confirmación mediante mensajes de datos cruzados a través de los correos electrónicos oficiales aquí consignados, de conformidad con la Ley 527 de 1999 y el Decreto 2364 de 2012.
+Para todos los efectos legales, se fija como domicilio contractual la ciudad de Cartagena, Bolívar (Socorro, plan 554, MZ 101 LT 3). Las Partes acuerdan expresamente otorgar plena validez jurídica, probatoria y vinculante a la suscripción del presente documento mediante firma digital, electrónica o confirmación mediante mensajes de datos cruzados a través de los correos electrónicos oficiales aquí consignados, de conformidad con la Ley 527 de 1999 y el Decreto 2364 de 2012.
 
 ---
 
-En constancia de aceptación, consentimiento libre y conformidad con todas y cada una de las estipulaciones pactadas, se suscribe el presente acuerdo en dos (2) ejemplares de idéntico tenor y valor probatorio, en Bogotá D.C., Cartagena y Fusagasugá (Cundinamarca), a los 11 días del mes de Octubre de 2026.
+En constancia de aceptación, consentimiento libre y conformidad con todas y cada una de las estipulaciones pactadas, se suscribe el presente acuerdo en dos (2) ejemplares de idéntico tenor y valor probatorio, en Cartagena (Bolívar) y Fusagasugá (Cundinamarca), a los 11 días del mes de Octubre de 2026.
 
 ---
 
@@ -114,5 +114,6 @@ En constancia de aceptación, consentimiento libre y conformidad con todas y cad
 | **Representante Legal - M&M TECH HOUSE S.A.S.** | **C.C. N°:** 1.069.719.017 de Fusagasugá |
 | **C.C. N°:** 1.047.395.329 de Cartagena (Exp. 25/04/2006) | **Domicilio:** Fusagasugá, Cundinamarca |
 | **NIT:** 901363776-2 (Ant. WaveSystems S.A.S.) | **Email:** liderazgoconproposito30@gmail.com |
-| **Email:** info@mmtechhouse.co | **Calidad:** Vendedor / Asesor Comercial / Contraparte |
-| **Firma Autorizada y Representación Legal** | **Firma Manuscrita / Digital Aceptada** |
+| **Dirección:** Socorro, plan 554, MZ 101 LT 3, Cartagena | **Calidad:** Vendedor / Asesor Comercial / Contraparte |
+| **Email:** info@mmtechhouse.co | **Firma Manuscrita / Digital Aceptada** |
+| **Firma Autorizada y Representación Legal** | |
