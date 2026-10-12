@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Acta de Inicio y Levantamiento Técnico - Semana 1 | M&M Tech House</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+    
+    @page {
+      size: A4;
+      margin: 20mm 18mm 20mm 18mm;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: #334155;
+      background-color: #f8fafc;
+      margin: 0;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    .document-sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 48px;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .header-bar {
+      border-bottom: 3px solid #264164;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #264164;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .doc-title {
+      text-align: center;
+      margin: 24px 0 8px;
+    }
+
+    .doc-title h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #264164;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: -0.3px;
+    }
+
+    .doc-title p {
+      font-size: 13px;
+      font-weight: 700;
+      color: #457bb3;
+      margin: 6px 0 24px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #264164;
+      text-transform: uppercase;
+      background: #f1f5f9;
+      padding: 8px 14px;
+      border-left: 4px solid #264164;
+      margin: 24px 0 14px;
+      letter-spacing: 0.5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 12px;
+    }
+
+    table, th, td {
+      border: 1px solid #cbd5e1;
+    }
+
+    th {
+      background-color: #264164;
+      color: #ffffff;
+      padding: 8px 12px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 8px 12px;
+      color: #334155;
+    }
+
+    td.label-cell {
+      background-color: #f8fafc;
+      font-weight: 700;
+      color: #264164;
+      width: 32%;
+    }
+
+    .fill-box {
+      border: 1px dashed #94a3b8;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 6px;
+      min-height: 44px;
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 14px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .checkbox-box {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid #264164;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .signature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 40px;
+      padding-top: 20px;
+    }
+
+    .sig-block {
+      border-top: 1px solid #264164;
+      padding-top: 8px;
+      font-size: 11px;
+    }
+
+    .sig-title {
+      font-weight: 700;
+      color: #264164;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .document-sheet {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="document-sheet">
+    <div class="header-bar">
+      <div>
+        <div class="brand-title">M&M TECH HOUSE S.A.S.</div>
+        <div class="brand-subtitle">Tecnología Simple y a tu Medida</div>
+      </div>
+      <div style="text-align: right; font-size: 11px; font-weight: 700; color: #457bb3;">
+        PROGRAMA DE MENTORÍA & PoC TÉCNICA<br>
+        <span style="color: #64748b; font-weight: 500;">Convocatoria de 3 Semanas</span>
+      </div>
+    </div>
+
+    <div class="doc-title">
+      <h1>Acta de Inicio y Levantamiento Técnico</h1>
+      <p>Semana 1: Diagnóstico Operativo y Delimitación de la PoC</p>
+    </div>
+
+    <!-- 1. FICHA GENERAL -->
+    <div class="section-title">1. Ficha General de la Sesión</div>
+    <table>
+      <tr>
+        <td class="label-cell">Empresa / Comercio:</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="label-cell">NIT / Identificación:</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Representante(s) Cliente:</td>
+        <td><strong>Nombre:</strong><br><strong>Cargo:</strong><br><strong>WhatsApp / Tel:</strong><br><strong>Email:</strong></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Líder Técnico Asignado:</td>
+        <td>Equipo de Ingeniería de Software — M&M Tech House</td>
+      </tr>
+      <tr>
+        <td class="label-cell">Fecha y Hora de la Sesión:</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Modalidad:</td>
+        <td>[ &nbsp; ] Virtual Google Meet &nbsp;&nbsp;&nbsp;&nbsp; [ &nbsp; ] Presencial</td>
+      </tr>
+    </table>
+
+    <!-- 2. RUTA TEMÁTICA -->
+    <div class="section-title">2. Ruta Temática Seleccionada (Marcar una sola)</div>
+    <div style="margin-bottom: 12px;">
+      <div class="checklist-item">
+        <span class="checkbox-box"></span>
+        <div>
+          <strong style="color: #264164;">RUTA A: MARKETING & VENTAS (Embudo Comercial)</strong><br>
+          <span style="font-size: 11px; color: #64748b;">Enfoque: Captación digital de prospectos, respuestas inmediatas automáticas y centralización de oportunidades en tablero CRM.</span>
+        </div>
+      </div>
+      <div class="checklist-item" style="margin-top: 10px;">
+        <span class="checkbox-box"></span>
+        <div>
+          <strong style="color: #264164;">RUTA B: INVENTARIO & OPERACIÓN (Control de Bodega)</strong><br>
+          <span style="font-size: 11px; color: #64748b;">Enfoque: Control de existencias clave, registro de salidas simuladas, stock mínimo crítico y alerta automática para compras.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. DIAGNÓSTICO AS-IS -->
+    <div class="section-title">3. Diagnóstico del Proceso Actual (Estado "AS-IS")</div>
+    <div style="font-size: 12px; font-weight: 700; color: #264164; margin-bottom: 4px;">A. Descripción del Flujo Actual (¿Cómo lo hacen hoy?):</div>
+    <div class="fill-box">
+      <em>(Describir paso a paso: herramientas utilizadas, cuadernos, Excel, canales de chat, personas involucradas...)</em>
+    </div>
+
+    <div style="font-size: 12px; font-weight: 700; color: #264164; margin-bottom: 6px;">B. Dolores y Fricciones Detectadas:</div>
+    <div class="checklist-item"><span class="checkbox-box"></span><span>Demora excesiva en responder a clientes o prospectos (más de ______ horas).</span></div>
+    <div class="checklist-item"><span class="checkbox-box"></span><span>Pérdida de ventas por falta de seguimiento estructurado a cotizaciones.</span></div>
+    <div class="checklist-item"><span class="checkbox-box"></span><span>Quiebres de inventario sorpresa (quedarse sin producto sin aviso oportuno).</span></div>
+    <div class="checklist-item"><span class="checkbox-box"></span><span>Sobrestock con capital atrapado en bodega sin rotación clara.</span></div>
+    <div class="checklist-item"><span class="checkbox-box"></span><span>Retipificación manual y riesgo constante de error de digitación.</span></div>
+
+    <!-- 4. HAPPY PATH -->
+    <div class="section-title">4. Caso de Uso y Flujo Clave de la PoC ("Happy Path")</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 25%;">Etapa</th>
+          <th>Descripción del Evento a Prototipar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label-cell">1. Entrada (Trigger)</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td class="label-cell">2. Procesamiento</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td class="label-cell">3. Salida (Output)</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 5. SANDBOX DATA -->
+    <div class="section-title">5. Requerimiento de Datos Muestra (Sandbox)</div>
+    <div style="font-size: 12px;">
+      <p style="margin: 0 0 8px;"><strong>• Volumen de muestra:</strong> Entre 10 y 20 registros ficticios o representativos.</p>
+      <p style="margin: 0 0 8px;"><strong>• Campos solicitados:</strong> _________________________________________________________________</p>
+      <p style="margin: 0;"><strong>• Fecha máxima de entrega por el Cliente:</strong> _____ / _____ / 2026 (Plazo: 48 horas).</p>
+    </div>
+
+    <!-- 6. CRITERIOS DE ÉXITO -->
+    <div class="section-title">6. Criterios de Éxito para la Semana 3</div>
+    <div class="checklist-item"><span class="checkbox-box"></span><span>El flujo delimitado se ejecuta en vivo de extremo a extremo sin error en el sandbox.</span></div>
+    <div class="checklist-item"><span class="checkbox-box"></span><span>Las alertas o disparadores automáticos toman menos de 60 segundos.</span></div>
+    <div class="checklist-item"><span class="checkbox-box"></span><span>La visualización de los datos es clara para el equipo del cliente.</span></div>
+    <div class="checklist-item"><span class="checkbox-box"></span><span>Entrega de la Hoja de Ruta Técnica con recomendaciones de arquitectura por M&M.</span></div>
+
+    <!-- 7. PRÓXIMA SESIÓN -->
+    <div class="section-title">7. Agendamiento de la Semana 2 (Arquitectura & Sandbox)</div>
+    <div style="font-size: 12px; font-weight: 700; color: #264164;">
+      Fecha y Hora acordada: ____________________________________ (60 minutos)
+    </div>
+
+    <!-- FIRMAS -->
+    <div class="signature-grid">
+      <div class="sig-block">
+        <div class="sig-title">POR LA EMPRESA CLIENTE</div>
+        <div>Firma Representante Autorizado</div>
+        <div style="color: #64748b; margin-top: 4px;">Nombre: _________________________</div>
+        <div style="color: #64748b;">C.C. / Cargo: ___________________</div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-title">POR M&M TECH HOUSE S.A.S.</div>
+        <div>Líder de Ingeniería de Software</div>
+        <div style="color: #64748b; margin-top: 4px;">info@mmtechhouse.co</div>
+        <div style="color: #64748b;">+57 301 247 1864</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
