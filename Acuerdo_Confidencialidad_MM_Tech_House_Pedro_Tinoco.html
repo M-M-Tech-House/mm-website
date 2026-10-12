@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acuerdo de Confidencialidad (NDA) - M&M Tech House S.A.S. | Pedro Rafael Tinoco García</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #264164;
+      --accent: #457bb3;
+      --dark: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --card-bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f1f5f9;
+      color: var(--body);
+      line-height: 1.6;
+      font-size: 11pt;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .no-print-bar {
+      background: var(--dark);
+      color: white;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .no-print-bar button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .no-print-bar button:hover {
+      background: #346394;
+      transform: translateY(-1px);
+    }
+
+    .document-container {
+      max-width: 850px;
+      margin: 30px auto;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .page {
+      padding: 55px 65px;
+      min-height: 1056px;
+      position: relative;
+      background: white;
+    }
+
+    .page-break {
+      page-break-after: always;
+      border-bottom: 2px dashed #cbd5e1;
+    }
+
+    .header-bar-top {
+      height: 6px;
+      background: var(--primary);
+      width: 100%;
+    }
+    .header-bar-accent {
+      height: 3px;
+      background: var(--accent);
+      width: 100%;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 25px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-img {
+      width: 65px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .company-info h1 {
+      font-size: 16pt;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      margin-bottom: 2px;
+    }
+
+    .company-info p {
+      font-size: 8.5pt;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .code-badge {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-align: right;
+    }
+
+    .code-badge span {
+      display: block;
+      font-size: 7.5pt;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .code-badge strong {
+      font-size: 10pt;
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .doc-title-block {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .doc-title-block h2 {
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+      text-transform: uppercase;
+    }
+
+    .doc-title-block h3 {
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .doc-badge-pill {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--primary);
+      color: white;
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 3px 12px;
+      border-radius: 12px;
+      text-transform: uppercase;
+    }
+
+    .parties-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 25px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .party-col h4 {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .party-col .name {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .party-col p {
+      font-size: 8pt;
+      color: var(--body);
+      line-height: 1.45;
+    }
+
+    .clause {
+      margin-bottom: 18px;
+    }
+
+    .clause-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .clause-bar {
+      width: 4px;
+      height: 14px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .clause-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .clause-body {
+      font-size: 8.5pt;
+      color: var(--body);
+      text-align: justify;
+      line-height: 1.55;
+    }
+
+    .clause-body p {
+      margin-bottom: 8px;
+    }
+
+    .bullets {
+      list-style: none;
+      padding-left: 0;
+      margin: 8px 0;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 7px;
+      font-size: 8.3pt;
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    .bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 11pt;
+    }
+
+    .bullets li strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .signatures-block {
+      margin-top: 35px;
+    }
+
+    .signatures-intro {
+      font-size: 8pt;
+      color: var(--muted);
+      text-align: justify;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .sig-box {
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .sig-header-tag {
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 25px;
+    }
+
+    .sig-line {
+      width: 100%;
+      height: 1px;
+      background: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .sig-name {
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 3px;
+    }
+
+    .sig-details {
+      font-size: 7.5pt;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .footer-bar {
+      margin-top: 35px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.5pt;
+      color: var(--muted);
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+      .no-print-bar {
+        display: none;
+      }
+      .document-container {
+        box-shadow: none;
+        margin: 0;
+        max-width: 100%;
+      }
+      .page {
+        padding: 40px 45px;
+        min-height: auto;
+      }
+      .page-break {
+        page-break-after: always;
+        border-bottom: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print-bar">
+    <div style="font-weight: 700; font-size: 14px;">Acuerdo de Confidencialidad Técnica (NDA) — Pedro Rafael Tinoco García</div>
+    <div style="display: flex; gap: 10px;">
+      <a href="/Acuerdo_Confidencialidad_MM_Tech_House_Pedro_Tinoco.pdf" download style="text-decoration: none;">
+        <button type="button">⬇ Descargar PDF Oficial</button>
+      </a>
+      <button type="button" onclick="window.print()">🖨 Imprimir / Guardar como PDF</button>
+    </div>
+  </div>
+
+  <div class="header-bar-top"></div>
+  <div class="header-bar-accent"></div>
+
+  <div class="document-container">
+    <!-- PAGE 1 -->
+    <div class="page">
+      <div class="header">
+        <div class="header-left">
+          <img src="/images/logo.png" alt="M&M Tech House" class="logo-img" onerror="this.style.display='none'">
+          <div class="company-info">
+            <h1>M&M TECH HOUSE S.A.S.</h1>
+            <p>NIT: 901363776-2 (Antiguamente WaveSystems S.A.S.)</p>
+            <p>Soluciones de Software, Inteligencia Artificial & Transformación Digital</p>
+          </div>
+        </div>
+        <div class="code-badge">
+          <span>Documento Corporativo</span>
+          <strong>NDA-MM-2026-005</strong>
+        </div>
+      </div>
+
+      <div class="doc-title-block">
+        <h2>Acuerdo de Confidencialidad, No Divulgación</h2>
+        <h3>y Protección de Secretos Tecnológicos (NDA)</h3>
+        <div class="doc-badge-pill">Rol: Arquitectura de Software e Infraestructura Técnica</div>
+      </div>
+
+      <div class="parties-card">
+        <div class="party-col">
+          <h4>Parte Reveladora / La Empresa:</h4>
+          <div class="name">M&M TECH HOUSE S.A.S.</div>
+          <p>NIT: 901363776-2 (Ant. WaveSystems S.A.S.)</p>
+          <p>Rep. Legal: Leonardo José Mira Pertuz</p>
+          <p>C.C. 1.047.395.329 de Cartagena</p>
+          <p>Correo: info@mmtechhouse.co</p>
+          <p>Domicilio: Bogotá D.C. / Cartagena, Colombia</p>
+          <p>Portal: https://mmtechhouse.co</p>
+        </div>
+        <div class="party-col">
+          <h4>Parte Receptora / El Arquitecto:</h4>
+          <div class="name">PEDRO RAFAEL TINOCO GARCÍA</div>
+          <p>C.C. N° 73.202.393</p>
+          <p>Calidad: Arquitecto de Software / Consultor Técnico</p>
+          <p>Correo: ptinocogarcia@gmail.com</p>
+          <p>Alcance: Sistemas, Cloud, Microservicios & Bases de Datos</p>
+          <p>Notificación: ptinocogarcia@gmail.com</p>
+          <p>Aceptación: Sujeto a Términos de Confidencialidad Técnica</p>
+        </div>
+      </div>
+
+      <div class="clause-body" style="margin-bottom: 16px;">
+        <p>Entre los suscritos, a saber: por una parte, <strong>M&M TECH HOUSE S.A.S.</strong> (identificada con NIT 901363776-2), debidamente representada por su Representante Legal, <strong>LEONARDO JOSÉ MIRA PERTUZ</strong>, identificado con Cédula de Ciudadanía N° 1.047.395.329; y por la otra parte, <strong>PEDRO RAFAEL TINOCO GARCÍA</strong>, mayor de edad, identificado con Cédula de Ciudadanía N° 73.202.393, en calidad de Arquitecto de Software y Consultor Técnico Especializado, quienes en adelante se denominarán conjuntamente las "Partes" o individualmente la "Parte Reveladora" y el "Arquitecto / Parte Receptora" respectivamente, convienen celebrar el presente <strong>ACUERDO DE CONFIDENCIALIDAD, NO DIVULGACIÓN Y PROTECCIÓN DE SECRETOS TECNOLÓGICOS</strong>, sujeto a las siguientes estipulaciones:</p>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <div class="clause-bar"></div>
+          <div class="clause-title">Cláusula Primera – Antecedentes y Propósito Técnico</div>
+        </div>
+        <div class="clause-body">
+          <p>Las Partes han iniciado o proyectan formalizar una relación jurídica, técnica y profesional de consultoría, prestación de servicios especializados o colaboración estratégica orientada al diseño de arquitectura de software, estructuración de sistemas de cómputo, ingeniería de soluciones cloud, modelado de bases de datos, auditoría técnica, seguridad informática, despliegue de microservicios y desarrollo de tecnologías e inteligencia artificial desarrolladas por o encomendadas a <strong>M&M TECH HOUSE S.A.S.</strong></p>
+          <p>En desarrollo de dichas funciones técnicas de alta sensibilidad, LA EMPRESA conferirá al ARQUITECTO acceso privilegiado a activos digitales de misión crítica, repositorios de código fuente, diagramas de arquitectura interna, credenciales de entornos de nube, bases de datos de producción y staging, así como know-how tecnológico patentable o reservado. El propósito inexcusable de este Acuerdo es blindar la intangibilidad y confidencialidad absoluta de dicha información técnica, prevenir cualquier uso no autorizado, fuga de código o datos, ingeniería inversa o aprovechamiento indebido de la propiedad intelectual, garantizando que el uso de la misma se limite estricta y únicamente a los fines específicos encomendados en el marco de sus funciones técnicas de arquitectura de software.</p>
+        </div>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <div class="clause-bar"></div>
+          <div class="clause-title">Cláusula Segunda – Definición y Alcance de la Información Confidencial Técnica</div>
+        </div>
+        <div class="clause-body">
+          <p>Para todos los efectos legales, se entenderá por <strong>"Información Confidencial"</strong> cualquier dato, documento, diseño, diagrama, especificación o conocimiento técnico revelado de manera verbal, escrita, gráfica, electrónica o por cualquier medio tangible o intangible, que incluya, sin limitación taxativa:</p>
+          <ul class="bullets">
+            <li><strong>Arquitectura de Sistemas e Infraestructura Cloud:</strong> Diagramas de arquitectura física y lógica, especificaciones de microservicios, configuraciones de Kubernetes/Docker, infraestructura como código (Terraform, CloudFormation o equivalentes), topologías de red, balanceadores de carga, mecanismos de cifrado y esquemas de almacenamiento cloud (AWS, GCP, Azure o servidores privados).</li>
+            <li><strong>Propiedad Tecnológica y Código Fuente:</strong> Código fuente de aplicaciones backend, frontend, móviles y firmware; repositorios privados de Git; scripts de automatización; algoritmos propietarios; modelos y pesos de Inteligencia Artificial / Machine Learning; llaves criptográficas, tokens de API y credenciales de acceso administrativo (SSH, IAM, bases de datos).</li>
+            <li><strong>Bases de Datos y Estructuras de Datos:</strong> Esquemas entidad-relación, diccionarios de datos, particionamiento, pipelines ETL, índices y cualquier dato de clientes, usuarios o transacciones albergado en motores SQL (PostgreSQL, MySQL) o NoSQL (MongoDB, Redis, Elasticsearch u homólogos).</li>
+            <li><strong>Metodologías, DevOps y Secretos Industriales:</strong> Procesos de integración y entrega continua (CI/CD), pruebas automatizadas, políticas internas de seguridad informática, herramientas propietarias de monitoreo y telemetría, y cualquier know-how amparado por el régimen de Secreto Empresarial de la Decisión 486 de la Comunidad Andina de Naciones (CAN).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <span>M&M Tech House S.A.S. • NIT 901363776-2 • info@mmtechhouse.co</span>
+        <span>Página 1 de 3</span>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- PAGE 2 -->
+    <div class="page">
+      <div class="clause">
+        <div class="clause-header">
+          <div class="clause-bar"></div>
+          <div class="clause-title">Cláusula Tercera – Obligaciones del Arquitecto de Software</div>
+        </div>
+        <div class="clause-body">
+          <p>El ARQUITECTO asume formalmente las siguientes obligaciones esenciales de hacer y no hacer:</p>
+          <ul class="bullets">
+            <li><strong>Deber de Estricta Reserva y Custodia:</strong> Salvaguardar la Información Confidencial técnica y los accesos conferidos con el máximo grado de diligencia profesional y técnica (empleando las mejores prácticas de la industria en seguridad del software).</li>
+            <li><strong>Prohibición Absoluta de Divulgación y Extracción:</strong> No comunicar, publicar, clonar a repositorios personales no autorizados, transferir a terceros ni divulgar a colaboradores externos el código fuente, la arquitectura, los esquemas de bases de datos o las credenciales recibidas, sea directa o indirectamente.</li>
+            <li><strong>Uso Estrictamente Confinado a la Arquitectura Encomendada:</strong> Utilizar la información recibida exclusivamente para el diseño, optimización, auditoría o implementación técnica de las arquitecturas expresamente contratadas o autorizadas por M&M TECH HOUSE S.A.S.</li>
+            <li><strong>Prohibición de Copia, Reutilización o Derivados:</strong> Abstenerse de reutilizar módulos de código, librerías propietarias o arquitecturas exclusivas de LA EMPRESA en proyectos personales o para clientes terceros sin el consentimiento previo, expreso y por escrito de M&M TECH HOUSE S.A.S.</li>
+            <li><strong>Protocolos de Ciberseguridad Obligatorios:</strong> Implementar autenticación multifactor (2FA/MFA) obligatoria en todos los accesos provistos, no almacenar credenciales o llaves privadas en texto plano, utilizar entornos cifrados de trabajo y abstenerse de conectarse a entornos sensibles desde redes públicas inseguras sin VPN autorizada.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <div class="clause-bar"></div>
+          <div class="clause-title">Cláusula Cuarta – Excepciones a la Confidencialidad</div>
+        </div>
+        <div class="clause-body">
+          <p>No se considerará vulneración del presente Acuerdo la información que: (a) sea del dominio público sin mediar incumplimiento por parte del ARQUITECTO; (b) corresponda a conocimientos estándar de la industria o librerías de código abierto (Open Source) de libre licenciamiento público que formen parte de la solución; o (c) deba ser revelada por requerimiento formal de autoridad judicial o regulatoria competente, caso en el cual el ARQUITECTO notificará inmediatamente a M&M TECH HOUSE S.A.S. dentro de las veinticuatro (24) horas siguientes al requerimiento, para coordinar las medidas legales pertinentes.</p>
+        </div>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <div class="clause-bar"></div>
+          <div class="clause-title">Cláusula Quinta – Propiedad Intelectual, Código y Derechos Patrimoniales</div>
+        </div>
+        <div class="clause-body">
+          <p>Todo desarrollo, arquitectura, diseño técnico, documentación, script, repositorio, API, modelo algorítmico o solución de software creada, co-creada, optimizada o documentada por el ARQUITECTO con ocasión o en ejecución de su labor para M&M TECH HOUSE S.A.S., pertenecerá de manera exclusiva y definitiva a <strong>M&M TECH HOUSE S.A.S.</strong>, configurándose una cesión total de derechos patrimoniales de autor en los términos de la Ley 23 de 1982, la Ley 44 de 1993, la Ley 1450 de 2011 y la Decisión Andina 351, sin que el ARQUITECTO conserve derecho alguno sobre el código o la arquitectura producida para LA EMPRESA.</p>
+        </div>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <div class="clause-bar"></div>
+          <div class="clause-title">Cláusula Sexta – No Competencia Desleal y No Captación Técnica (Non-Solicitation)</div>
+        </div>
+        <div class="clause-body">
+          <p>El ARQUITECTO se obliga expresamente a no utilizar las arquitecturas, código fuente o información confidencial a la que tenga acceso para realizar actos de competencia desleal (Ley 256 de 1996) contra M&M TECH HOUSE S.A.S. Asimismo, durante la vinculación y por dos (2) años posteriores a su terminación, no podrá inducir, captar ni contratar a ingenieros, desarrolladores, colaboradores ni clientes vinculados contractualmente a LA EMPRESA.</p>
+        </div>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <div class="clause-bar"></div>
+          <div class="clause-title">Cláusula Séptima – Protección de Datos Personales (Habeas Data)</div>
+        </div>
+        <div class="clause-body">
+          <p>En caso de que las funciones de arquitectura conlleven acceso incidental o programático a datos de usuarios o clientes, el ARQUITECTO se obliga a acatar la Ley Estatutaria 1581 de 2012 y el Decreto 1377 de 2013, implementando medidas de anonimización, seudonimización y mínimo privilegio (Principle of Least Privilege).</p>
+        </div>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <div class="clause-bar"></div>
+          <div class="clause-title">Cláusula Octava – Revocación de Accesos y Devolución de Activos</div>
+        </div>
+        <div class="clause-body">
+          <p>A la terminación de la relación técnica entre las Partes, o inmediatamente a solicitud de LA EMPRESA, el ARQUITECTO deberá: (a) desvincularse y entregar cualquier credencial, token o acceso administrativo; (b) restituir o destruir cualquier copia digital local de bases de datos de prueba o repositorios clonados en sus estaciones de trabajo; y (c) certificar por escrito la eliminación segura de dichos activos.</p>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <span>M&M Tech House S.A.S. • NIT 901363776-2 • info@mmtechhouse.co</span>
+        <span>Página 2 de 3</span>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- PAGE 3 -->
+    <div class="page">
+      <div class="clause">
+        <div class="clause-header">
+          <div class="clause-bar"></div>
+          <div class="clause-title">Cláusula Novena – Vigencia y Supervivencia Temporal</div>
+        </div>
+        <div class="clause-body">
+          <p>El presente Acuerdo entra en vigor en la fecha de su suscripción. Las obligaciones de confidencialidad técnica permanecerán vigentes durante toda la ejecución de los servicios y se extenderán por un lapso de <strong>CINCO (5) AÑOS</strong> contados a partir de la finalización de la relación entre las partes. La reserva sobre secretos industriales, algoritmos propietarios, arquitectura central y código fuente se mantendrá con <strong>CARÁCTER INDEFINIDO</strong> mientras conserve su condición de secreto empresarial bajo la Decisión Andina 486.</p>
+        </div>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <div class="clause-bar"></div>
+          <div class="clause-title">Cláusula Décima – Cláusula Penal y Responsabilidad Legal</div>
+        </div>
+        <div class="clause-body">
+          <p>El incumplimiento total o parcial de cualquiera de las obligaciones de confidencialidad técnica aquí pactadas dará derecho a M&M TECH HOUSE S.A.S. a exigir, a título de pena y sin necesidad de requerimiento judicial previo de constitución en mora, una suma equivalente a <strong>VEINTICINCO SALARIOS MÍNIMOS LEGALES MENSUALES VIGENTES (25 SMLMV)</strong>, sin perjuicio del cobro de las indemnizaciones por perjuicios directos, lucro cesante y daño emergente. Lo anterior es sin perjuicio de las sanciones penales correspondientes por Delitos Informáticos (Ley 1273 de 2009 / Arts. 269A-269J del Código Penal) y Violación de Reserva Industrial (Art. 308 del Código Penal Colombiano).</p>
+        </div>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <div class="clause-bar"></div>
+          <div class="clause-title">Cláusula Décima Primera – Ley Aplicable y Jurisdicción</div>
+        </div>
+        <div class="clause-body">
+          <p>El presente Acuerdo se regirá bajo las leyes de la República de Colombia. Cualquier diferencia se resolverá primeramente por arreglo directo en un término de quince (15) días calendario, y en su defecto ante la justicia ordinaria de la República de Colombia en la ciudad de Bogotá D.C.</p>
+        </div>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <div class="clause-bar"></div>
+          <div class="clause-title">Cláusula Décima Segunda – Validez Electrónica y Domicilio</div>
+        </div>
+        <div class="clause-body">
+          <p>Para todos los efectos legales, se fija como domicilio contractual la ciudad de Bogotá D.C. Las Partes acuerdan expresamente otorgar plena validez jurídica y probatoria a la firma electrónica o digital del presente documento, así como al intercambio de consentimientos por correo electrónico oficial, de conformidad con la Ley 527 de 1999 y el Decreto 2364 de 2012.</p>
+        </div>
+      </div>
+
+      <div class="signatures-block">
+        <div class="signatures-intro">
+          En constancia de aceptación, consentimiento libre y conformidad con todas y cada una de las estipulaciones pactadas, se suscribe el presente acuerdo en dos (2) ejemplares de idéntico tenor y valor probatorio, en Bogotá D.C. y Cartagena, a los 12 días del mes de Octubre de 2026.
+        </div>
+
+        <div class="sig-grid">
+          <div class="sig-box">
+            <div class="sig-header-tag">Por la Parte Reveladora / La Empresa:</div>
+            <div class="sig-line"></div>
+            <div class="sig-name">LEONARDO JOSÉ MIRA PERTUZ</div>
+            <div class="sig-details">Representante Legal - M&M TECH HOUSE S.A.S.</div>
+            <div class="sig-details">C.C. N° 1.047.395.329 de Cartagena (Exp. 25/04/2006)</div>
+            <div class="sig-details">NIT: 901363776-2 (Ant. WaveSystems S.A.S.)</div>
+            <div class="sig-details">Email: info@mmtechhouse.co</div>
+            <div class="sig-details" style="margin-top: 4px; font-weight: 600; color: var(--primary);">Firma Autorizada y Representación Legal</div>
+          </div>
+
+          <div class="sig-box">
+            <div class="sig-header-tag" style="color: var(--accent);">Por la Parte Receptora / El Arquitecto:</div>
+            <div class="sig-line" style="background: var(--accent);"></div>
+            <div class="sig-name">PEDRO RAFAEL TINOCO GARCÍA</div>
+            <div class="sig-details">C.C. N° 73.202.393</div>
+            <div class="sig-details">Calidad: Arquitecto de Software / Consultor Técnico</div>
+            <div class="sig-details">Email: ptinocogarcia@gmail.com</div>
+            <div class="sig-details">Alcance: Sistemas, Cloud, Microservicios & BD</div>
+            <div class="sig-details" style="margin-top: 4px; font-weight: 600; color: var(--accent);">Firma Manuscrita / Digital Aceptada</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <span>M&M Tech House S.A.S. • NIT 901363776-2 • info@mmtechhouse.co</span>
+        <span>Página 3 de 3</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
