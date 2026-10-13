@@ -9,7 +9,7 @@ function generateSalesLeaderContractPDF() {
     format: 'letter', // 215.9 x 279.4 mm
   });
 
-  // Load and register Montserrat fonts in jsPDF
+  // Load and register official Montserrat fonts in jsPDF
   const fontRegPath = path.join(__dirname, 'fonts/Montserrat-Regular.ttf');
   const fontBoldPath = path.join(__dirname, 'fonts/Montserrat-Bold.ttf');
 
@@ -28,8 +28,8 @@ function generateSalesLeaderContractPDF() {
     doc.setFont('helvetica', 'normal');
   }
 
-  // Enhanced line height factor for legibility
-  doc.setLineHeightFactor(1.38);
+  // Set line height factor to 1.35 for clean, legible vertical rhythm without overlaps
+  doc.setLineHeightFactor(1.35);
 
   const pageWidth = 215.9;
   const pageHeight = 279.4;
@@ -204,15 +204,19 @@ function generateSalesLeaderContractPDF() {
   }
 
   function addSectionHeader(title) {
-    checkPageBreak(12);
-    doc.setFillColor(...COLOR_PRIMARY);
-    doc.rect(marginX, y, 2.2, 4.5, 'F');
-
     doc.setFont('Montserrat', 'bold');
-    doc.setFontSize(8.2);
+    doc.setFontSize(8.4);
+    const dim = doc.getTextDimensions(title, { maxWidth: contentWidth - 6 });
+
+    checkPageBreak(dim.h + 8);
+    y += 2.5;
+
+    doc.setFillColor(...COLOR_PRIMARY);
+    doc.rect(marginX, y - 3.2, 2.5, dim.h + 0.6, 'F');
+
     doc.setTextColor(...COLOR_PRIMARY);
-    doc.text(title, marginX + 4.5, y + 3.6);
-    y += 7.2;
+    doc.text(title, marginX + 5, y, { maxWidth: contentWidth - 6 });
+    y += dim.h + 3.2;
   }
 
   function addParagraph(text, isBold = false) {
@@ -226,28 +230,38 @@ function generateSalesLeaderContractPDF() {
     y += dim.h + 3.2;
   }
 
+  // BULLET POINTS WITH FULL DIMENSION ADVANCEMENT TO PREVENT OVERLAPPING
   function addBullet(bulletTitle, bulletText) {
-    checkPageBreak(14);
+    const bulletWidth = contentWidth - 7;
 
     doc.setFont('Montserrat', 'bold');
-    doc.setFontSize(7.8);
-    doc.setTextColor(...COLOR_PRIMARY);
-    doc.text(`•  ${bulletTitle}`, marginX + 2, y + 2.5);
-    y += 4.2;
+    doc.setFontSize(7.9);
+    const titleDim = doc.getTextDimensions(`•  ${bulletTitle}`, { maxWidth: contentWidth - 3 });
 
     doc.setFont('Montserrat', 'normal');
     doc.setFontSize(7.5);
+    const bodyDim = doc.getTextDimensions(bulletText, { maxWidth: bulletWidth });
+
+    // Check if the whole bullet fits or breaks cleanly
+    checkPageBreak(titleDim.h + bodyDim.h + 5);
+
+    // 1. Draw Bullet Title
+    doc.setFont('Montserrat', 'bold');
+    doc.setFontSize(7.9);
+    doc.setTextColor(...COLOR_PRIMARY);
+    doc.text(`•  ${bulletTitle}`, marginX + 2, y, { maxWidth: contentWidth - 3 });
+    y += titleDim.h + 2.5; // Clear space: advances Y completely below the title!
+
+    // 2. Draw Bullet Body Text (Indented)
+    doc.setFont('Montserrat', 'normal');
+    doc.setFontSize(7.5);
     doc.setTextColor(...COLOR_BODY);
-    const indent = 6;
-    const bulletWidth = contentWidth - indent;
-    const dim = doc.getTextDimensions(bulletText, { maxWidth: bulletWidth });
-    checkPageBreak(dim.h + 2.5);
-    doc.text(bulletText, marginX + indent, y, { align: 'justify', maxWidth: bulletWidth });
-    y += dim.h + 2.8;
+    doc.text(bulletText, marginX + 7, y, { align: 'justify', maxWidth: bulletWidth });
+    y += bodyDim.h + 3.8; // Clear space before next item
   }
 
   function drawFinancialTable() {
-    const tableHeight = 35;
+    const tableHeight = 36;
     checkPageBreak(tableHeight + 5);
 
     // Box Container
@@ -257,14 +271,14 @@ function generateSalesLeaderContractPDF() {
 
     // Header row
     doc.setFillColor(...COLOR_PRIMARY);
-    doc.rect(marginX, y, contentWidth, 6.5, 'F');
+    doc.rect(marginX, y, contentWidth, 7, 'F');
     doc.setFont('Montserrat', 'bold');
     doc.setFontSize(7.2);
     doc.setTextColor(255, 255, 255);
-    doc.text('CONCEPTO / ETAPA DE PAGO', marginX + 4, y + 4.5);
-    doc.text('MONTO USD', marginX + 75, y + 4.5);
-    doc.text('TASA PACTADA', marginX + 105, y + 4.5);
-    doc.text('VALOR LIQUIDADO EN COP', marginX + 135, y + 4.5);
+    doc.text('CONCEPTO / ETAPA DE PAGO', marginX + 4, y + 4.8);
+    doc.text('MONTO USD', marginX + 75, y + 4.8);
+    doc.text('TASA PACTADA', marginX + 105, y + 4.8);
+    doc.text('VALOR LIQUIDADO EN COP', marginX + 135, y + 4.8);
 
     // Rows
     const rows = [
@@ -278,7 +292,7 @@ function generateSalesLeaderContractPDF() {
       const isTotal = idx === rows.length - 1;
       if (isTotal) {
         doc.setFillColor(241, 245, 249);
-        doc.rect(marginX, rowY, contentWidth, 7, 'F');
+        doc.rect(marginX, rowY, contentWidth, 7.5, 'F');
         doc.setFont('Montserrat', 'bold');
         doc.setFontSize(7.5);
         doc.setTextColor(...COLOR_PRIMARY);
@@ -288,15 +302,15 @@ function generateSalesLeaderContractPDF() {
         doc.setTextColor(...COLOR_BODY);
       }
 
-      doc.text(r.desc, marginX + 4, rowY + 4.5);
-      doc.text(r.usd, marginX + 75, rowY + 4.5);
-      doc.text(r.rate, marginX + 105, rowY + 4.5);
-      doc.text(r.cop, marginX + 135, rowY + 4.5);
+      doc.text(r.desc, marginX + 4, rowY + 5.0);
+      doc.text(r.usd, marginX + 75, rowY + 5.0);
+      doc.text(r.rate, marginX + 105, rowY + 5.0);
+      doc.text(r.cop, marginX + 135, rowY + 5.0);
 
       doc.setDrawColor(...COLOR_BORDER);
       doc.setLineWidth(0.2);
-      doc.line(marginX, rowY + 7, marginX + contentWidth, rowY + 7);
-      rowY += 7;
+      doc.line(marginX, rowY + 7.5, marginX + contentWidth, rowY + 7.5);
+      rowY += 7.5;
     });
 
     y += tableHeight + 4.5;
@@ -309,11 +323,11 @@ function generateSalesLeaderContractPDF() {
     const textCol = isIP ? [133, 77, 14] : [22, 101, 52];
 
     doc.setFont('Montserrat', 'normal');
-    doc.setFontSize(7.3);
-    const dim = doc.getTextDimensions(text, { maxWidth: contentWidth - 8 });
-    const boxH = dim.h + 10;
+    doc.setFontSize(7.4);
+    const dim = doc.getTextDimensions(text, { maxWidth: contentWidth - 12 });
+    const boxH = dim.h + 12;
 
-    checkPageBreak(boxH + 3);
+    checkPageBreak(boxH + 4);
 
     doc.setFillColor(...bg);
     doc.setDrawColor(...border);
@@ -323,21 +337,23 @@ function generateSalesLeaderContractPDF() {
     doc.setFillColor(...border);
     doc.rect(marginX, y, 2.5, boxH, 'F');
 
+    // Title
     doc.setFont('Montserrat', 'bold');
-    doc.setFontSize(7.7);
+    doc.setFontSize(7.8);
     doc.setTextColor(...textCol);
-    doc.text(title, marginX + 5, y + 4.5);
+    doc.text(title, marginX + 6, y + 4.8);
 
+    // Body text
     doc.setFont('Montserrat', 'normal');
-    doc.setFontSize(7.2);
+    doc.setFontSize(7.4);
     doc.setTextColor(...textCol);
-    doc.text(text, marginX + 5, y + 8.5, { align: 'justify', maxWidth: contentWidth - 9 });
+    doc.text(text, marginX + 6, y + 9.2, { align: 'justify', maxWidth: contentWidth - 12 });
 
-    y += boxH + 3.5;
+    y += boxH + 4.0;
   }
 
   function drawSignatures() {
-    const sigBoxHeight = 46;
+    const sigBoxHeight = 48;
     checkPageBreak(sigBoxHeight + 15);
 
     doc.setFont('Montserrat', 'normal');
@@ -346,11 +362,11 @@ function generateSalesLeaderContractPDF() {
     const dateText = 'En constancia de aceptación, consentimiento libre y conformidad con todas y cada una de las cláusulas pactadas, se suscribe el presente acuerdo en dos (2) ejemplares de idéntico tenor y valor legal, en Cartagena y Fusagasugá, a los 13 días del mes de Octubre de 2026.';
     const dimDate = doc.getTextDimensions(dateText, { maxWidth: contentWidth });
     doc.text(dateText, marginX, y, { align: 'justify', maxWidth: contentWidth });
-    y += dimDate.h + 6;
+    y += dimDate.h + 7;
 
-    const boxWidth = (contentWidth - 8) / 2;
+    const boxWidth = (contentWidth - 10) / 2;
     const box1X = marginX;
-    const box2X = marginX + boxWidth + 8;
+    const box2X = marginX + boxWidth + 10;
 
     // Line 1 - Contratante
     doc.setDrawColor(...COLOR_PRIMARY);
@@ -370,11 +386,11 @@ function generateSalesLeaderContractPDF() {
     doc.setFont('Montserrat', 'normal');
     doc.setFontSize(7.1);
     doc.setTextColor(...COLOR_BODY);
-    doc.text('C.C. N° 1.047.395.329 de Cartagena (Exp. 25/04/2006)', box1X, y + 25.2);
-    doc.text('Representante Legal - M&M TECH HOUSE S.A.S.', box1X, y + 29.4);
-    doc.text('NIT: 901363776-2 (Ant. WaveSystems S.A.S.)', box1X, y + 33.6);
-    doc.text('Dirección: Socorro, plan 554, MZ 101 LT 3, Cartagena', box1X, y + 37.8);
-    doc.text('info@mmtechhouse.co', box1X, y + 42.0);
+    doc.text('C.C. N° 1.047.395.329 de Cartagena (Exp. 25/04/2006)', box1X, y + 25.4);
+    doc.text('Representante Legal - M&M TECH HOUSE S.A.S.', box1X, y + 29.6);
+    doc.text('NIT: 901363776-2 (Ant. WaveSystems S.A.S.)', box1X, y + 33.8);
+    doc.text('Dirección: Socorro, plan 554, MZ 101 LT 3, Cartagena', box1X, y + 38.0);
+    doc.text('info@mmtechhouse.co', box1X, y + 42.2);
 
     // Line 2 - Contratista
     doc.setDrawColor(...COLOR_ACCENT);
@@ -394,11 +410,11 @@ function generateSalesLeaderContractPDF() {
     doc.setFont('Montserrat', 'normal');
     doc.setFontSize(7.1);
     doc.setTextColor(...COLOR_BODY);
-    doc.text('C.C. N° 1.069.719.017 de Fusagasugá', box2X, y + 25.2);
-    doc.text('Líder Comercial / Consultor Independiente', box2X, y + 29.4);
-    doc.text('Calidad: Contratista Independiente', box2X, y + 33.6);
-    doc.text('Domicilio: Fusagasugá, Cundinamarca', box2X, y + 37.8);
-    doc.text('liderazgoconproposito30@gmail.com', box2X, y + 42.0);
+    doc.text('C.C. N° 1.069.719.017 de Fusagasugá', box2X, y + 25.4);
+    doc.text('Líder Comercial / Consultor Independiente', box2X, y + 29.6);
+    doc.text('Calidad: Contratista Independiente', box2X, y + 33.8);
+    doc.text('Domicilio: Fusagasugá, Cundinamarca', box2X, y + 38.0);
+    doc.text('liderazgoconproposito30@gmail.com', box2X, y + 42.2);
 
     y += sigBoxHeight + 6;
   }
@@ -575,7 +591,7 @@ function generateSalesLeaderContractPDF() {
   fs.writeFileSync(outPathRoot, buffer);
   fs.writeFileSync(outPathPublic, buffer);
 
-  console.log('PDF generado exitosamente con branding oficial de M&M y Montserrat:');
+  console.log('PDF generado exitosamente con branding oficial de M&M, Montserrat y cero solapamiento:');
   console.log(`- ${outPathRoot} (${(buffer.length / 1024).toFixed(1)} KB)`);
   console.log(`- ${outPathPublic} (${(buffer.length / 1024).toFixed(1)} KB)`);
   console.log(`Total páginas generadas: ${totalPages}`);
