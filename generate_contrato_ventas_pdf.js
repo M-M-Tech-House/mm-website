@@ -502,6 +502,9 @@ function generateSalesLeaderContractPDF() {
     'El CONTRATISTA se compromete a mantener estricta reserva y confidencialidad respecto de toda la información técnica, comercial, estratégica, financiera y listados de prospectos o clientes a los que tenga acceso. Las obligaciones de confidencialidad asumidas se rigen y complementan en su totalidad por el Acuerdo de Confidencialidad y No Divulgación (NDA) celebrado previamente entre las Partes.'
   );
 
+  // SALTO DE PÁGINA: Iniciar Cláusula Séptima y su párrafo juntos en la siguiente página
+  newPage();
+
   // CLÁUSULA 7
   addSectionHeader('CLÁUSULA SÉPTIMA. – INDEPENDENCIA Y AUSENCIA DE RELACIÓN LABORAL');
   addParagraph(
