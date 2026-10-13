@@ -1,0 +1,525 @@
+const { jsPDF } = require('jspdf');
+const fs = require('fs');
+const path = require('path');
+
+function generateSalesLeaderContractPDF() {
+  const doc = new jsPDF({
+    orientation: 'portrait',
+    unit: 'mm',
+    format: 'a4',
+  });
+
+  const pageWidth = 210;
+  const pageHeight = 297;
+  const marginX = 18;
+  const contentWidth = pageWidth - marginX * 2;
+  const footerMargin = 18;
+  let y = 0;
+
+  // COLOR PALETTE (M&M TECH HOUSE)
+  const COLOR_PRIMARY = [38, 65, 100];     // #264164 Navy
+  const COLOR_ACCENT = [69, 123, 179];     // #457bb3 Blue
+  const COLOR_DARK = [15, 23, 42];         // #0f172a Slate dark
+  const COLOR_BODY = [51, 65, 85];         // #334155 Slate text
+  const COLOR_MUTED = [100, 116, 139];     // #64748b Slate muted
+  const COLOR_CARD_BG = [248, 250, 252];   // #f8fafc Light grey
+  const COLOR_BORDER = [226, 232, 240];    // #e2e8f0 Border line
+  const COLOR_HIGHLIGHT = [239, 246, 255]; // #eff6ff Soft blue
+
+  function checkPageBreak(requiredSpace) {
+    if (y + requiredSpace > pageHeight - footerMargin) {
+      doc.addPage();
+      y = 22;
+      drawHeaderRunning();
+    }
+  }
+
+  function drawHeaderRunning() {
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.5);
+    doc.setTextColor(...COLOR_PRIMARY);
+    doc.text('M&M TECH HOUSE S.A.S. • CONTRATO DE PRESTACIÓN DE SERVICIOS PROFESIONALES', marginX, 12);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7);
+    doc.setTextColor(...COLOR_MUTED);
+    doc.text('CPS-MM-2026-004 • LIDERAZGO COMERCIAL & SETTERS', pageWidth - marginX, 12, { align: 'right' });
+
+    doc.setDrawColor(...COLOR_BORDER);
+    doc.setLineWidth(0.3);
+    doc.line(marginX, 15, pageWidth - marginX, 15);
+  }
+
+  function drawFirstPageHeader() {
+    // Top Bar Brand
+    doc.setFillColor(...COLOR_PRIMARY);
+    doc.rect(marginX, 10, 18, 14, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10.5);
+    doc.setTextColor(255, 255, 255);
+    doc.text('M&M', marginX + 9, 18.5, { align: 'center' });
+
+    // Company Name & Subtitle
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(14.5);
+    doc.setTextColor(...COLOR_PRIMARY);
+    doc.text('M&M TECH HOUSE S.A.S.', marginX + 22, 16);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(...COLOR_MUTED);
+    doc.text('NIT: 901363776-2 • Soluciones de Software, Inteligencia Artificial & Transformación Digital', marginX + 22, 21.5);
+
+    // Reference Badge on Right
+    doc.setFillColor(...COLOR_CARD_BG);
+    doc.setDrawColor(...COLOR_BORDER);
+    doc.roundedRect(pageWidth - marginX - 52, 10, 52, 14, 2, 2, 'FD');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(6.8);
+    doc.setTextColor(...COLOR_ACCENT);
+    doc.text('CONTRATO DE SERVICIOS', pageWidth - marginX - 48, 14.5);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.2);
+    doc.setTextColor(...COLOR_DARK);
+    doc.text('MM-CPS-2026-004', pageWidth - marginX - 48, 20);
+
+    // Separator line
+    doc.setDrawColor(...COLOR_PRIMARY);
+    doc.setLineWidth(0.5);
+    doc.line(marginX, 27, pageWidth - marginX, 27);
+
+    y = 33;
+
+    // Document Titles
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(12);
+    doc.setTextColor(...COLOR_PRIMARY);
+    doc.text('CONTRATO DE PRESTACIÓN DE SERVICIOS PROFESIONALES INDEPENDIENTES', pageWidth / 2, y, { align: 'center' });
+    y += 5.2;
+
+    doc.setFontSize(9.5);
+    doc.setTextColor(...COLOR_ACCENT);
+    doc.text('LIDERAZGO COMERCIAL, DISEÑO DE EMBUDO DE VENTAS Y CAPACITACIÓN DE SETTERS', pageWidth / 2, y, { align: 'center' });
+    y += 6.5;
+
+    // Pill badge
+    doc.setFillColor(...COLOR_PRIMARY);
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(7);
+    doc.setFont('helvetica', 'bold');
+    const badgeText = 'RÉGIMEN CIVIL Y COMERCIAL • REPÚBLICA DE COLOMBIA';
+    const badgeW = doc.getTextWidth(badgeText) + 8;
+    doc.roundedRect((pageWidth - badgeW) / 2, y - 3.8, badgeW, 5.2, 1.5, 1.5, 'F');
+    doc.text(badgeText, pageWidth / 2, y - 0.2, { align: 'center' });
+    y += 8.5;
+
+    drawPartiesCard();
+  }
+
+  function drawPartiesCard() {
+    const cardHeight = 39;
+    checkPageBreak(cardHeight + 4);
+
+    doc.setFillColor(...COLOR_CARD_BG);
+    doc.setDrawColor(...COLOR_PRIMARY);
+    doc.setLineWidth(0.4);
+    doc.roundedRect(marginX, y, contentWidth, cardHeight, 2, 2, 'FD');
+
+    const col1X = marginX + 4;
+    const col2X = marginX + contentWidth / 2 + 3;
+
+    // Column 1 - CONTRATANTE
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.6);
+    doc.setTextColor(...COLOR_PRIMARY);
+    doc.text('EL CONTRATANTE:', col1X, y + 5.5);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.2);
+    doc.setTextColor(...COLOR_DARK);
+    doc.text('M&M TECH HOUSE S.A.S.', col1X, y + 10.2);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.1);
+    doc.setTextColor(...COLOR_BODY);
+    doc.text('NIT: 901363776-2', col1X, y + 14.4);
+    doc.text('Rep. Legal: LEONARDO JOSÉ MIRA PERTUZ', col1X, y + 18.6);
+    doc.text('C.C. 1.047.395.329 de Cartagena (Exp. 25/04/2006)', col1X, y + 22.8);
+    doc.text('Dirección: Socorro, plan 554, MZ 101 LT 3, Cartagena', col1X, y + 27.0);
+    doc.text('Ciudad: Cartagena, Bolívar, Colombia', col1X, y + 31.2);
+    doc.text('Correo: info@mmtechhouse.co', col1X, y + 35.4);
+
+    // Divider
+    doc.setDrawColor(...COLOR_BORDER);
+    doc.setLineWidth(0.3);
+    doc.line(col2X - 3, y + 3, col2X - 3, y + cardHeight - 3);
+
+    // Column 2 - CONTRATISTA
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.6);
+    doc.setTextColor(...COLOR_ACCENT);
+    doc.text('EL CONTRATISTA:', col2X, y + 5.5);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.2);
+    doc.setTextColor(...COLOR_DARK);
+    doc.text('ALVARO JORGE ACOSTA PEÑA', col2X, y + 10.2);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.1);
+    doc.setTextColor(...COLOR_BODY);
+    doc.text('C.C. N° 1.069.719.017 de Fusagasugá', col2X, y + 14.4);
+    doc.text('Domicilio: Fusagasugá, Cundinamarca', col2X, y + 18.6);
+    doc.text('Correo: liderazgoconproposito30@gmail.com', col2X, y + 22.8);
+    doc.text('Calidad: Consultor / Líder Comercial Independiente', col2X, y + 27.0);
+    doc.text('Plazo de Ejecución: Treinta (30) días calendario', col2X, y + 31.2);
+    doc.text('Régimen: Independiente (Sin subordinación laboral)', col2X, y + 35.4);
+
+    y += cardHeight + 5;
+  }
+
+  function addSectionHeader(title) {
+    checkPageBreak(12);
+    doc.setFillColor(...COLOR_PRIMARY);
+    doc.rect(marginX, y, 2.5, 4.5, 'F');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.4);
+    doc.setTextColor(...COLOR_PRIMARY);
+    doc.text(title, marginX + 5, y + 3.6);
+    y += 7.2;
+  }
+
+  function addParagraph(text, isBold = false) {
+    doc.setFont('helvetica', isBold ? 'bold' : 'normal');
+    doc.setFontSize(7.7);
+    doc.setTextColor(...COLOR_BODY);
+
+    const dim = doc.getTextDimensions(text, { maxWidth: contentWidth });
+    checkPageBreak(dim.h + 3);
+    doc.text(text, marginX, y, { align: 'justify', maxWidth: contentWidth });
+    y += dim.h + 3.2;
+  }
+
+  function addBullet(bulletTitle, bulletText) {
+    checkPageBreak(13);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.8);
+    doc.setTextColor(...COLOR_PRIMARY);
+    doc.text(`•  ${bulletTitle}`, marginX + 2, y + 2.5);
+    y += 4.5;
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.6);
+    doc.setTextColor(...COLOR_BODY);
+    const indent = 6;
+    const bulletWidth = contentWidth - indent;
+    const dim = doc.getTextDimensions(bulletText, { maxWidth: bulletWidth });
+    checkPageBreak(dim.h + 2.5);
+    doc.text(bulletText, marginX + indent, y, { align: 'justify', maxWidth: bulletWidth });
+    y += dim.h + 2.8;
+  }
+
+  function drawFinancialTable() {
+    const tableHeight = 35;
+    checkPageBreak(tableHeight + 5);
+
+    // Box Container
+    doc.setFillColor(...COLOR_CARD_BG);
+    doc.setDrawColor(...COLOR_BORDER);
+    doc.roundedRect(marginX, y, contentWidth, tableHeight, 2, 2, 'FD');
+
+    // Header row
+    doc.setFillColor(...COLOR_PRIMARY);
+    doc.rect(marginX, y, contentWidth, 6.5, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.2);
+    doc.setTextColor(255, 255, 255);
+    doc.text('CONCEPTO / ETAPA DE PAGO', marginX + 4, y + 4.5);
+    doc.text('MONTO USD', marginX + 75, y + 4.5);
+    doc.text('TASA PACTADA', marginX + 105, y + 4.5);
+    doc.text('VALOR LIQUIDADO EN COP', marginX + 135, y + 4.5);
+
+    // Rows
+    const rows = [
+      { desc: '1. Anticipo Inicial (A la Firma del Contrato)', usd: '$700,00 USD', rate: '$3.181,91 COP', cop: '$2.227.337 COP' },
+      { desc: '2. Saldo Posterior (Por Mutuo Acuerdo Escrito)', usd: '$300,00 USD', rate: '$3.181,91 COP', cop: '$954.573 COP' },
+      { desc: 'TOTAL HONORARIOS FIJOS INTEGRALES', usd: '$1.000,00 USD', rate: '$3.181,91 COP', cop: '$3.181.910 COP' },
+    ];
+
+    let rowY = y + 7;
+    rows.forEach((r, idx) => {
+      const isTotal = idx === rows.length - 1;
+      if (isTotal) {
+        doc.setFillColor(241, 245, 249);
+        doc.rect(marginX, rowY, contentWidth, 7, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7.5);
+        doc.setTextColor(...COLOR_PRIMARY);
+      } else {
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.3);
+        doc.setTextColor(...COLOR_BODY);
+      }
+
+      doc.text(r.desc, marginX + 4, rowY + 4.5);
+      doc.text(r.usd, marginX + 75, rowY + 4.5);
+      doc.text(r.rate, marginX + 105, rowY + 4.5);
+      doc.text(r.cop, marginX + 135, rowY + 4.5);
+
+      doc.setDrawColor(...COLOR_BORDER);
+      doc.setLineWidth(0.2);
+      doc.line(marginX, rowY + 7, marginX + contentWidth, rowY + 7);
+      rowY += 7;
+    });
+
+    y += tableHeight + 4.5;
+  }
+
+  function addCalloutBox(title, text, type = 'ip') {
+    const isIP = type === 'ip';
+    const bg = isIP ? [254, 252, 232] : [240, 253, 244];
+    const border = isIP ? [202, 138, 4] : [22, 163, 74];
+    const textCol = isIP ? [133, 77, 14] : [22, 101, 52];
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.3);
+    const dim = doc.getTextDimensions(text, { maxWidth: contentWidth - 8 });
+    const boxH = dim.h + 10;
+
+    checkPageBreak(boxH + 3);
+
+    doc.setFillColor(...bg);
+    doc.setDrawColor(...border);
+    doc.roundedRect(marginX, y, contentWidth, boxH, 1.5, 1.5, 'FD');
+
+    // Left thick bar
+    doc.setFillColor(...border);
+    doc.rect(marginX, y, 2.5, boxH, 'F');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.7);
+    doc.setTextColor(...textCol);
+    doc.text(title, marginX + 5, y + 4.5);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.2);
+    doc.setTextColor(...textCol);
+    doc.text(text, marginX + 5, y + 8.5, { align: 'justify', maxWidth: contentWidth - 9 });
+
+    y += boxH + 3.5;
+  }
+
+  function drawSignatures() {
+    const sigBoxHeight = 46;
+    checkPageBreak(sigBoxHeight + 15);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(...COLOR_MUTED);
+    const dateText = 'En constancia de aceptación, consentimiento libre y conformidad con todas y cada una de las cláusulas, se suscribe el presente acuerdo en dos (2) ejemplares de idéntico tenor y valor legal, en Cartagena y Fusagasugá, a los 13 días del mes de Octubre de 2026.';
+    const dimDate = doc.getTextDimensions(dateText, { maxWidth: contentWidth });
+    doc.text(dateText, marginX, y, { align: 'justify', maxWidth: contentWidth });
+    y += dimDate.h + 6;
+
+    const boxWidth = (contentWidth - 8) / 2;
+    const box1X = marginX;
+    const box2X = marginX + boxWidth + 8;
+
+    // Line 1 - Contratante
+    doc.setDrawColor(...COLOR_PRIMARY);
+    doc.setLineWidth(0.4);
+    doc.line(box1X, y + 16, box1X + boxWidth, y + 16);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.6);
+    doc.setTextColor(...COLOR_PRIMARY);
+    doc.text('POR EL CONTRATANTE:', box1X, y + 5);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.2);
+    doc.setTextColor(...COLOR_DARK);
+    doc.text('LEONARDO JOSÉ MIRA PERTUZ', box1X, y + 21);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.1);
+    doc.setTextColor(...COLOR_BODY);
+    doc.text('C.C. N° 1.047.395.329 de Cartagena (Exp. 25/04/2006)', box1X, y + 25.2);
+    doc.text('Representante Legal - M&M TECH HOUSE S.A.S.', box1X, y + 29.4);
+    doc.text('NIT: 901363776-2', box1X, y + 33.6);
+    doc.text('Dirección: Socorro, plan 554, MZ 101 LT 3, Cartagena', box1X, y + 37.8);
+    doc.text('info@mmtechhouse.co', box1X, y + 42.0);
+
+    // Line 2 - Contratista
+    doc.setDrawColor(...COLOR_ACCENT);
+    doc.setLineWidth(0.4);
+    doc.line(box2X, y + 16, box2X + boxWidth, y + 16);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.6);
+    doc.setTextColor(...COLOR_ACCENT);
+    doc.text('POR EL CONTRATISTA:', box2X, y + 5);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.2);
+    doc.setTextColor(...COLOR_DARK);
+    doc.text('ALVARO JORGE ACOSTA PEÑA', box2X, y + 21);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.1);
+    doc.setTextColor(...COLOR_BODY);
+    doc.text('C.C. N° 1.069.719.017 de Fusagasugá', box2X, y + 25.2);
+    doc.text('Líder Comercial / Consultor Independiente', box2X, y + 29.4);
+    doc.text('Calidad: Contratista Independiente', box2X, y + 33.6);
+    doc.text('Domicilio: Fusagasugá, Cundinamarca', box2X, y + 37.8);
+    doc.text('liderazgoconproposito30@gmail.com', box2X, y + 42.0);
+
+    y += sigBoxHeight + 6;
+  }
+
+  // BUILD DOCUMENT CONTENT
+  drawFirstPageHeader();
+
+  // PREAMBLE
+  addParagraph(
+    'Entre los suscritos, a saber: por una parte, M&M TECH HOUSE S.A.S. (sociedad legalmente constituida bajo las leyes de la República de Colombia, identificada con NIT 901363776-2), debidamente representada por su Representante Legal, LEONARDO JOSÉ MIRA PERTUZ, identificado con Cédula de Ciudadanía N° 1.047.395.329 de Cartagena; y por la otra parte, ALVARO JORGE ACOSTA PEÑA, mayor de edad, identificado con Cédula de Ciudadanía N° 1.069.719.017 de Fusagasugá (Cundinamarca), convienen celebrar el presente CONTRATO DE PRESTACIÓN DE SERVICIOS PROFESIONALES INDEPENDIENTES, sujeto a las siguientes cláusulas:'
+  );
+
+  // CLÁUSULA 1
+  addSectionHeader('CLÁUSULA PRIMERA. – OBJETO DEL CONTRATO');
+  addParagraph(
+    'El CONTRATISTA, obrando con plena autonomía técnica, administrativa y directiva, se compromete para con el CONTRATANTE a prestar sus servicios profesionales independientes de liderazgo, consultoría e implementación comercial, orientados al diseño, estructuración, puesta a punto, validación y entrega operativa del Embudo de Ventas (Sales Funnel) integral de M&M TECH HOUSE S.A.S., así como la estructuración, reclutamiento y capacitación del equipo de prospectadores (setters).'
+  );
+
+  // CLÁUSULA 2
+  addSectionHeader('CLÁUSULA SEGUNDA. – ALCANCE DE LOS SERVICIOS Y ENTREGABLES');
+  addParagraph('En desarrollo del objeto pactado, el CONTRATISTA ejecutará de manera integral las siguientes actividades y entregables:');
+  addBullet(
+    '1. Diseño y Montaje del Embudo de Ventas (Sales Funnel):',
+    'Definición de las etapas del ciclo comercial (prospección en frío, contacto inicial, calificación de leads, agendamiento de demostraciones técnicas y seguimiento comercial). Estandarización de criterios de calificación de clientes potenciales (ICP - Perfil de Cliente Ideal) aplicados al portafolio de soluciones tecnológicas y de software de M&M TECH HOUSE.'
+  );
+  addBullet(
+    '2. Protocolo de Comunicación y Sincronización con Marketing:',
+    'Establecimiento del flujo de traspaso de prospectos (lead handoff) y acuerdos de nivel de servicio (SLA) entre el área de mercadeo y el equipo comercial. Definición de canales, frecuencia y formatos de retroalimentación operativa sobre la calidad y conversión de los prospectos.'
+  );
+  addBullet(
+    '3. Reclutamiento, Selección y Capacitación de Setters:',
+    'Definición del perfil idóneo de los prospectadores comerciales (appointment setters). Conducción del proceso de convocatoria, entrevistas y selección de los candidatos. Diseño e impartición de un programa intensivo de capacitación teórica y práctica para los setters, asegurando su pleno entendimiento de la propuesta de valor y del portafolio técnico de la empresa.'
+  );
+  addBullet(
+    '4. Elaboración de Guiones y Scripts Comerciales:',
+    'Redacción y entrega de los guiones oficiales (scripts) para mensajería directa, prospección multicanal (LinkedIn, correo electrónico, llamadas y mensajería instantánea), resolución estructurada de objeciones y secuencias de seguimiento.'
+  );
+  addCalloutBox(
+    'PARÁGRAFO TÉCNICO (SOPORTE DE PROGRAMACIÓN M&M):',
+    'Las Partes acuerdan expresamente que la programación técnica, integración computacional, desarrollo o automatización de dichos scripts y flujos comerciales mediante herramientas de software o bots podrá ser apoyada y ejecutada por el equipo de ingeniería y desarrollo de M&M TECH HOUSE S.A.S.',
+    'highlight'
+  );
+  addBullet(
+    '5. Selección y Parametrización de Herramientas Tecnológicas:',
+    'Evaluación, recomendación y configuración de la suite de software comercial adecuada (CRM, software de mensajería, control de agenda y pipeline de ventas), dejando el entorno plenamente listo para la operación continua de la empresa.'
+  );
+
+  // CLÁUSULA 3
+  addSectionHeader('CLÁUSULA TERCERA. – PLAZO DE EJECUCIÓN');
+  addParagraph(
+    'El plazo para la ejecución completa y entrega a satisfacción del objeto contratado será de treinta (30) días calendario, contados a partir de la firma del presente contrato y del desembolso del anticipo pactado. Dicho plazo podrá prorrogarse únicamente mediante documento escrito suscrito de mutuo acuerdo entre las Partes.'
+  );
+
+  // CLÁUSULA 4
+  addSectionHeader('CLÁUSULA CUARTA. – HONORARIOS, TASA DE CAMBIO Y FORMA DE PAGO');
+  addParagraph(
+    'Como contraprestación total, fija e integral por la adecuada y oportuna ejecución de los servicios encomendados, el CONTRATANTE pagará al CONTRATISTA una remuneración única de UN MIL DÓLARES DE LOS ESTADOS UNIDOS DE AMÉRICA ($1.000 USD), liquidados y pagaderos en pesos colombianos (COP) a la tasa fija acordada de $3.181,91 COP por cada USD, para un valor total de TRES MILLONES CIENTO OCHENTA Y UN MIL NOVECIENTOS DIEZ PESOS M/CTE ($3.181.910 COP):'
+  );
+
+  drawFinancialTable();
+
+  addParagraph(
+    'Condición de Saldo: La suma de $300 USD ($954.573 COP) será desembolsada en la fecha o hito posterior que las Partes definan expresamente por mutuo acuerdo escrito.'
+  );
+  addCalloutBox(
+    'PARÁGRAFO PRIMERO – TARIFA ÚNICA INTEGRAL (SIN COMISIONES):',
+    'Las Partes dejan expresa constancia de que los honorarios pactados constituyen una remuneración integral fija por el servicio contratado. En consecuencia, el presente contrato no contempla comisiones sobre ventas cerradas, bonos por desempeño comercial ni porcentajes sobre ingresos de M&M TECH HOUSE S.A.S.',
+    'highlight'
+  );
+  addParagraph(
+    'PARÁGRAFO SEGUNDO (DESEMBOLSO): Los pagos se realizarán mediante transferencia electrónica bancaria a la cuenta en Colombia que para tal efecto informe el CONTRATISTA, contra presentación de la respectiva cuenta de cobro.'
+  );
+
+  // CLÁUSULA 5
+  addSectionHeader('CLÁUSULA QUINTA. – PROPIEDAD INTELECTUAL Y CESIÓN TOTAL DE DERECHOS');
+  addCalloutBox(
+    'PROPIEDAD EXCLUSIVA Y DERECHO DE USO PERPETUO DE M&M TECH HOUSE S.A.S.:',
+    'Todo el proceso comercial, metodologías, flujos de trabajo, diagramas de embudo, guiones (scripts), manuales operativos, bases de datos de prospección, secuencias de comunicación y configuraciones en software implementadas durante el contrato pertenecerán de manera exclusiva y definitiva a M&M TECH HOUSE S.A.S. El CONTRATISTA cede a título universal, total, exclusivo y perpetuo todos los derechos patrimoniales de autor sobre las obras creadas. M&M TECH HOUSE queda facultada para continuar utilizando, adaptando y operando el embudo y sus herramientas de manera indefinida sin generar pagos adicionales o regalías.',
+    'ip'
+  );
+
+  // CLÁUSULA 6
+  addSectionHeader('CLÁUSULA SEXTA. – CONFIDENCIALIDAD Y NO DIVULGACIÓN');
+  addParagraph(
+    'El CONTRATISTA se compromete a mantener estricta reserva y confidencialidad respecto de toda la información técnica, comercial, estratégica, financiera y listados de prospectos o clientes a los que tenga acceso. Las obligaciones de confidencialidad asumidas se rigen y complementan en su totalidad por el Acuerdo de Confidencialidad y No Divulgación (NDA) celebrado previamente entre las Partes.'
+  );
+
+  // CLÁUSULA 7
+  addSectionHeader('CLÁUSULA SÉPTIMA. – INDEPENDENCIA Y AUSENCIA DE RELACIÓN LABORAL');
+  addParagraph(
+    'El presente contrato es de naturaleza estrictamente civil y comercial. El CONTRATISTA actuará con plena autonomía técnica y directiva, sin subordinación laboral en los términos del Código Sustantivo del Trabajo. No se genera ningún tipo de relación de empleo, prestaciones sociales, vacaciones, cesantías ni indemnizaciones. El CONTRATISTA es el único responsable de su afiliación y aportes al Sistema de Seguridad Social Integral en Colombia.'
+  );
+
+  // CLÁUSULA 8
+  addSectionHeader('CLÁUSULA OCTAVA. – OBLIGACIONES DEL CONTRATANTE');
+  addParagraph(
+    'El CONTRATANTE se obliga a: (i) Pagar oportunamente los honorarios pactados; (ii) Suministrar oportunamente la información comercial del portafolio técnico; (iii) Facilitar el apoyo técnico del equipo de ingenieros para la automatización e integración de scripts; y (iv) Otorgar los accesos y licencias necesarias a las herramientas informáticas acordadas.'
+  );
+
+  // CLÁUSULA 9
+  addSectionHeader('CLÁUSULA NOVENA. – DOMICILIO CONTRACTUAL, LEY APLICABLE Y FIRMA ELECTRÓNICA');
+  addParagraph(
+    'Para todos los efectos legales, se fija como domicilio contractual la ciudad de Cartagena, Bolívar (Socorro, plan 554, MZ 101 LT 3). El contrato se rige íntegramente por las leyes de la República de Colombia. Las Partes otorgan plena validez jurídica y probatoria a la firma electrónica o digital conforme a la Ley 527 de 1999 y el Decreto 2364 de 2012.'
+  );
+
+  // SIGNATURES
+  drawSignatures();
+
+  // DRAW FOOTERS & NUMBERING ON ALL PAGES
+  const totalPages = doc.internal.getNumberOfPages();
+  for (let i = 1; i <= totalPages; i++) {
+    doc.setPage(i);
+
+    doc.setDrawColor(...COLOR_BORDER);
+    doc.setLineWidth(0.3);
+    doc.line(marginX, pageHeight - 14, pageWidth - marginX, pageHeight - 14);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(6.7);
+    doc.setTextColor(...COLOR_MUTED);
+    doc.text(
+      'M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • Socorro, plan 554, MZ 101 LT 3, Cartagena Bolivar • info@mmtechhouse.co',
+      marginX,
+      pageHeight - 9.5
+    );
+
+    doc.setFont('helvetica', 'bold');
+    doc.text(`Página ${i} de ${totalPages}`, pageWidth - marginX, pageHeight - 9.5, { align: 'right' });
+  }
+
+  // OUTPUT PATHS
+  const outputFileName = 'Contrato_Prestacion_Servicios_Lider_Ventas_MM_Alvaro_Acosta.pdf';
+  const outPathRoot = path.join(__dirname, outputFileName);
+  const outPathPublic = path.join(__dirname, 'public', outputFileName);
+
+  const pdfBytes = doc.output('arraybuffer');
+  const buffer = Buffer.from(pdfBytes);
+
+  fs.writeFileSync(outPathRoot, buffer);
+  fs.writeFileSync(outPathPublic, buffer);
+
+  console.log(`PDF generado exitosamente en:`);
+  console.log(`- ${outPathRoot} (${(buffer.length / 1024).toFixed(1)} KB)`);
+  console.log(`- ${outPathPublic} (${(buffer.length / 1024).toFixed(1)} KB)`);
+  console.log(`Total páginas generadas: ${totalPages}`);
+}
+
+generateSalesLeaderContractPDF();

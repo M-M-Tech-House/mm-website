@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contrato de Prestación de Servicios - M&M Tech House S.A.S. | Alvaro Jorge Acosta Peña</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #264164;
+      --accent: #457bb3;
+      --dark: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --card-bg: #f8fafc;
+      --highlight: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f1f5f9;
+      color: var(--body);
+      line-height: 1.6;
+      font-size: 11pt;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .no-print-bar {
+      background: var(--dark);
+      color: white;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .no-print-bar button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .no-print-bar button:hover {
+      background: #366494;
+    }
+
+    .page-container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      padding: 60px 70px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+
+    .header-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 20px;
+    }
+
+    .header-logo {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .header-logo span {
+      color: var(--accent);
+    }
+
+    .header-meta {
+      text-align: right;
+      font-size: 9.5pt;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .doc-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 17pt;
+      color: var(--primary);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .doc-subtitle {
+      font-size: 11.5pt;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .parties-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .party-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .party-card.contractor {
+      border-top-color: var(--accent);
+    }
+
+    .party-role {
+      font-size: 9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .party-name {
+      font-size: 12pt;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .party-details {
+      font-size: 9.5pt;
+      color: var(--body);
+      line-height: 1.5;
+    }
+
+    .party-details strong {
+      color: var(--dark);
+    }
+
+    .clause {
+      margin-bottom: 24px;
+      text-align: justify;
+    }
+
+    .clause-title {
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      border-left: 3px solid var(--accent);
+      padding-left: 10px;
+      text-transform: uppercase;
+    }
+
+    .clause p {
+      margin-bottom: 10px;
+      font-size: 10.5pt;
+    }
+
+    .clause ul, .clause ol {
+      margin-left: 24px;
+      margin-bottom: 10px;
+      font-size: 10.5pt;
+    }
+
+    .clause li {
+      margin-bottom: 6px;
+    }
+
+    .financial-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 15px 0;
+    }
+
+    .financial-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    .financial-table th {
+      background: #e2e8f0;
+      color: var(--primary);
+      font-size: 9.5pt;
+      font-weight: 700;
+      padding: 8px 12px;
+      text-align: left;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    .financial-table td {
+      padding: 10px 12px;
+      font-size: 9.5pt;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .financial-table tr:last-child td {
+      border-bottom: none;
+      font-weight: 700;
+      background: #f1f5f9;
+    }
+
+    .highlight-card {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #16a34a;
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin: 16px 0;
+      font-size: 10pt;
+      color: #166534;
+    }
+
+    .highlight-card strong {
+      color: #14532d;
+    }
+
+    .ip-box {
+      background: #fefce8;
+      border: 1px solid #fef08a;
+      border-left: 4px solid #ca8a04;
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin: 16px 0;
+      font-size: 10pt;
+      color: #854d0e;
+    }
+
+    .signatures-section {
+      margin-top: 45px;
+      page-break-inside: avoid;
+    }
+
+    .signatures-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .signature-box {
+      border-top: 1px solid #94a3b8;
+      padding-top: 12px;
+    }
+
+    .signature-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .signature-name {
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .signature-detail {
+      font-size: 9pt;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .footer-doc {
+      margin-top: 40px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 8.5pt;
+      color: var(--muted);
+    }
+
+    @media print {
+      body {
+        background: white;
+        font-size: 10pt;
+      }
+      .no-print-bar {
+        display: none;
+      }
+      .page-container {
+        box-shadow: none;
+        margin: 0;
+        padding: 20px 30px;
+        max-width: 100%;
+      }
+      .clause {
+        page-break-inside: avoid;
+      }
+      .signatures-section {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print-bar">
+    <div><strong>M&M TECH HOUSE S.A.S.</strong> • Documento Oficial de Contratación</div>
+    <button onclick="window.print()">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/>
+        <path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z"/>
+      </svg>
+      Imprimir / Guardar como PDF
+    </button>
+  </div>
+
+  <div class="page-container">
+    <table class="header-table">
+      <tr>
+        <td>
+          <div class="header-logo">M&M <span>TECH HOUSE</span></div>
+          <div style="font-size: 8.5pt; color: var(--muted); margin-top: 2px;">NIT: 901363776-2 • Cartagena, Colombia</div>
+        </td>
+        <td class="header-meta">
+          <div><strong>CONTRATO N°:</strong> MM-CPS-2026-004</div>
+          <div><strong>FECHA:</strong> 13 de Octubre de 2026</div>
+          <div><strong>LUGAR:</strong> Cartagena (Bolívar) / Fusagasugá</div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="doc-badge">Contrato de Prestación de Servicios Profesionales</div>
+    <h1>CONTRATO DE PRESTACIÓN DE SERVICIOS INDEPENDIENTES</h1>
+    <div class="doc-subtitle">Liderazgo Comercial, Montaje de Embudo de Ventas y Capacitación de Setters</div>
+
+    <div class="parties-grid">
+      <div class="party-card">
+        <div class="party-role">EL CONTRATANTE</div>
+        <div class="party-name">M&M TECH HOUSE S.A.S.</div>
+        <div class="party-details">
+          <strong>NIT:</strong> 901363776-2<br>
+          <strong>Representante Legal:</strong> Leonardo José Mira Pertuz<br>
+          <strong>C.C.:</strong> 1.047.395.329 de Cartagena<br>
+          <strong>Dirección:</strong> Socorro, plan 554, MZ 101 LT 3, Cartagena Bolivar<br>
+          <strong>Correo:</strong> info@mmtechhouse.co
+        </div>
+      </div>
+
+      <div class="party-card contractor">
+        <div class="party-role">EL CONTRATISTA</div>
+        <div class="party-name">ALVARO JORGE ACOSTA PEÑA</div>
+        <div class="party-details">
+          <strong>C.C. N°:</strong> 1.069.719.017 de Fusagasugá<br>
+          <strong>Calidad:</strong> Consultor / Líder Comercial Independiente<br>
+          <strong>Domicilio:</strong> Fusagasugá, Cundinamarca<br>
+          <strong>Correo:</strong> liderazgoconproposito30@gmail.com<br>
+          <strong>Teléfono:</strong> Contacto Registrado
+        </div>
+      </div>
+    </div>
+
+    <div class="clause">
+      <p>
+        Entre los suscritos, a saber: por una parte, <strong>M&M TECH HOUSE S.A.S.</strong>, sociedad legalmente constituida de conformidad con las leyes de la República de Colombia, identificada con NIT 901363776-2, debidamente representada por su Representante Legal, <strong>LEONARDO JOSÉ MIRA PERTUZ</strong>, mayor de edad, domiciliado en Cartagena (Bolívar), identificado con Cédula de Ciudadanía N° 1.047.395.329 de Cartagena, quien en adelante se denominará el <strong>"CONTRATANTE"</strong>; y por la otra parte, <strong>ALVARO JORGE ACOSTA PEÑA</strong>, persona natural, mayor de edad, con domicilio en el municipio de Fusagasugá (Cundinamarca), identificado con Cédula de Ciudadanía N° 1.069.719.017 de Fusagasugá, quien obra en nombre propio y en adelante se denominará el <strong>"CONTRATISTA"</strong>, hemos convenido celebrar el presente <strong>CONTRATO DE PRESTACIÓN DE SERVICIOS PROFESIONALES INDEPENDIENTES</strong>, sujeto a las siguientes cláusulas:
+      </p>
+    </div>
+
+    <div class="clause">
+      <div class="clause-title">CLÁUSULA PRIMERA. – OBJETO DEL CONTRATO</div>
+      <p>
+        El <strong>CONTRATISTA</strong>, actuando con plena independencia técnica, administrativa y operativa, se compromete a prestar sus servicios profesionales independientes de consultoría, liderazgo y estructuración comercial para el <strong>diseño, montaje, parametrización, prueba y entrega en marcha del Embudo de Ventas (Sales Funnel)</strong> integral de <strong>M&M TECH HOUSE S.A.S.</strong>, incluyendo la selección y capacitación integral del equipo de prospectadores comerciales (<em>setters</em>).
+      </p>
+    </div>
+
+    <div class="clause">
+      <div class="clause-title">CLÁUSULA SEGUNDA. – ALCANCE DE LOS SERVICIOS Y ENTREGABLES</div>
+      <p>El servicio encomendado abarcará con carácter obligatorio los siguientes componentes:</p>
+      <ul>
+        <li><strong>1. Diseño y Estructuración del Embudo de Ventas:</strong> Definición de las fases de prospección en frío, abordaje inicial, cualificación estratégica de prospectos bajo el perfil de cliente ideal (ICP), agendamiento de demostraciones técnicas y seguimiento comercial estandarizado.</li>
+        <li><strong>2. Protocolo de Sincronización y Comunicación con Marketing:</strong> Creación del procedimiento de traspaso de prospectos (<em>handoff</em>), acuerdos de nivel de servicio (SLA) y flujos sistemáticos de retroalimentación comercial para asegurar la máxima efectividad de las campañas.</li>
+        <li><strong>3. Convocatoria, Selección y Capacitación de Setters:</strong> Definición del perfil técnico de los prospectadores (<em>appointment setters</em>), evaluación y selección de aspirantes, e impartición de un programa completo de capacitación teórica y simulaciones prácticas de prospección.</li>
+        <li><strong>4. Redacción de Guiones y Scripts Comerciales:</strong> Elaboración de los guiones oficiales y secuencias de mensajes para prospección en frío (LinkedIn, llamadas, WhatsApp y correo), manejo efectivo de objeciones comerciales y seguimiento periódico.<br>
+        <em><strong>Parágrafo Técnico:</strong> Las Partes convienen que el soporte de programación, integración técnica o automatización computacional de dichos guiones y flujos en software o plataformas será apoyado y ejecutado por el equipo de ingeniería y desarrollo de M&M TECH HOUSE.</em></li>
+        <li><strong>5. Selección y Configuración de Herramientas Tecnológicas (CRM):</strong> Evaluación técnica, selección y parametrización de la plataforma de CRM y stack comercial idóneo para dejar el embudo completamente operable.</li>
+      </ul>
+    </div>
+
+    <div class="clause">
+      <div class="clause-title">CLÁUSULA TERCERA. – PLAZO DE EJECUCIÓN</div>
+      <p>
+        El plazo para la completa ejecución, entrega y puesta a punto de los servicios contratados será de <strong>treinta (30) días calendario</strong>, contados a partir de la firma del presente contrato y del desembolso del anticipo pactado.
+      </p>
+    </div>
+
+    <div class="clause">
+      <div class="clause-title">CLÁUSULA CUARTA. – HONORARIOS, TASA DE CAMBIO Y FORMA DE PAGO</div>
+      <p>
+        Como contraprestación total, fija e integral por la prestación de los servicios contratados, el <strong>CONTRATANTE</strong> pagará al <strong>CONTRATISTA</strong> la suma total de <strong>UN MIL DÓLARES DE LOS ESTADOS UNIDOS DE AMÉRICA ($1.000 USD)</strong>. Por expreso acuerdo entre las Partes, dicha suma se liquidará y cancelará en <strong>pesos colombianos (COP)</strong> aplicando la tasa fija pactada de <strong>$3.181,91 COP por cada USD</strong>, para un valor total contractual de <strong>TRES MILLONES CIENTO OCHENTA Y UN MIL NOVECIENTOS DIEZ PESOS M/CTE ($3.181.910 COP)</strong>, distribuidos así:
+      </p>
+
+      <div class="financial-box">
+        <table class="financial-table">
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Monto en USD</th>
+              <th>Tasa Pactada</th>
+              <th>Monto a Pagar en COP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Anticipo Inicial (A la Firma)</strong></td>
+              <td>$700,00 USD</td>
+              <td>$3.181,91</td>
+              <td><strong>$2.227.337 COP</strong></td>
+            </tr>
+            <tr>
+              <td><strong>2. Saldo Posterior (Por Mutuo Acuerdo)</strong></td>
+              <td>$300,00 USD</td>
+              <td>$3.181,91</td>
+              <td><strong>$954.573 COP</strong></td>
+            </tr>
+            <tr>
+              <td><strong>TOTAL HONORARIOS</strong></td>
+              <td><strong>$1.000,00 USD</strong></td>
+              <td><strong>$3.181,91</strong></td>
+              <td><strong>$3.181.910 COP</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <strong>Condición del Saldo ($300 USD / $954.573 COP):</strong> El pago del saldo restante será desembolsado en la fecha o hito posterior que las Partes determinen expresamente mediante <strong>mutuo acuerdo por escrito</strong>.
+      </p>
+      <div class="highlight-card">
+        <strong>PARÁGRAFO PRIMERO (TARIFA ÚNICA FIJA):</strong> La remuneración aquí prevista es fija e integral. No generará derecho a comisiones sobre ventas cerradas, bonos por desempeño ni porcentajes adicionales sobre la facturación de M&M TECH HOUSE.
+      </div>
+      <p>
+        <strong>PARÁGRAFO SEGUNDO (DESEMBOLSO):</strong> Los pagos se efectuarán mediante transferencia electrónica a la cuenta bancaria en Colombia que para tal fin certifique el CONTRATISTA, previa presentación de la respectiva cuenta de cobro.
+      </p>
+    </div>
+
+    <div class="clause">
+      <div class="clause-title">CLÁUSULA QUINTA. – PROPIEDAD INTELECTUAL Y CESIÓN TOTAL DE DERECHOS</div>
+      <div class="ip-box">
+        <strong>CESIÓN EXCLUSIVA Y PERPETUA A FAVOR DE M&M TECH HOUSE S.A.S.:</strong><br>
+        Todo el embudo de ventas montado, procesos comerciales, diagramas, manuales, guiones (<em>scripts</em>), bases de datos de prospección, secuencias de comunicación y configuraciones en herramientas informáticas resultantes de la ejecución de este contrato pertenecerán de manera exclusiva y definitiva a <strong>M&M TECH HOUSE S.A.S.</strong>
+      </div>
+      <p>
+        El <strong>CONTRATISTA</strong> cede a favor del <strong>CONTRATANTE</strong>, de manera total, definitiva, irrevocable y universal, la totalidad de los derechos patrimoniales de autor sobre las creaciones y entregables generados. En virtud de ello, <strong>M&M TECH HOUSE S.A.S.</strong> queda plenamente facultada para continuar utilizando, operando, modificando, explotando comercialmente y transfiriendo libremente dichos procesos y materiales en el tiempo, sin que el CONTRATISTA pueda exigir regalías, compensaciones posteriores ni restringir su aprovechamiento continuo.
+      </p>
+    </div>
+
+    <div class="clause">
+      <div class="clause-title">CLÁUSULA SEXTA. – CONFIDENCIALIDAD Y NO DIVULGACIÓN</div>
+      <p>
+        El <strong>CONTRATISTA</strong> asume el compromiso de preservar bajo la más estricta reserva toda la información técnica, financiera, operativa, de clientes o estratégica de la cual tenga conocimiento. Las obligaciones de confidencialidad se rigen en su totalidad por el <strong>Acuerdo de Confidencialidad y No Divulgación (NDA)</strong> previamente suscrito entre las Partes, el cual forma parte vinculante del presente contrato.
+      </p>
+    </div>
+
+    <div class="clause">
+      <div class="clause-title">CLÁUSULA SÉPTIMA. – NATURALEZA CIVIL Y EXCLUSIÓN DE RELACIÓN LABORAL</div>
+      <p>
+        El presente contrato es de naturaleza estrictamente <strong>civil y comercial</strong> de prestación de servicios independientes. No existe entre las Partes ningún vínculo laboral, relación de subordinación, ni derecho al reconocimiento de prestaciones sociales, vacaciones, primas ni indemnizaciones del Código Sustantivo del Trabajo. El CONTRATISTA asume de manera exclusiva la responsabilidad de afiliarse y cotizar al Sistema de Seguridad Social Integral en Colombia.
+      </p>
+    </div>
+
+    <div class="clause">
+      <div class="clause-title">CLÁUSULA OCTAVA. – OBLIGACIONES DEL CONTRATANTE</div>
+      <p>
+        El <strong>CONTRATANTE</strong> se compromete a: (i) pagar los honorarios acordados conforme a la Cláusula Cuarta; (ii) proveer la información requerida sobre el portafolio tecnológico; (iii) brindar el soporte de ingeniería y desarrollo técnico necesario para la programación e integración de scripts; y (iv) conceder las credenciales y accesos a las herramientas correspondientes.
+      </p>
+    </div>
+
+    <div class="clause">
+      <div class="clause-title">CLÁUSULA NOVENA. – DOMICILIO CONTRACTUAL Y VALIDEZ ELECTRÓNICA</div>
+      <p>
+        Para todos los efectos legales, se fija como domicilio contractual la ciudad de <strong>Cartagena, Bolívar</strong> (Socorro, plan 554, MZ 101 LT 3). Las Partes acuerdan expresamente otorgar plena validez jurídica, probatoria y vinculante a la suscripción del presente documento mediante firma electrónica o mensajes de datos cruzados conforme a la <strong>Ley 527 de 1999</strong> y el <strong>Decreto 2364 de 2012</strong>.
+      </p>
+    </div>
+
+    <div class="signatures-section">
+      <p style="font-size: 10pt; color: var(--muted); margin-bottom: 25px;">
+        En constancia de aceptación y mutua conformidad, se suscribe en dos (2) ejemplares de idéntico tenor y valor legal, a los trece (13) días del mes de Octubre de 2026.
+      </p>
+
+      <div class="signatures-grid">
+        <div class="signature-box">
+          <div class="signature-title">Por el Contratante:</div>
+          <div style="height: 60px;"></div>
+          <div class="signature-name">LEONARDO JOSÉ MIRA PERTUZ</div>
+          <div class="signature-detail">C.C. N° 1.047.395.329 de Cartagena (Exp. 25/04/2006)</div>
+          <div class="signature-detail">Representante Legal - <strong>M&M TECH HOUSE S.A.S.</strong></div>
+          <div class="signature-detail">NIT: 901363776-2</div>
+          <div class="signature-detail">Dirección: Socorro, plan 554, MZ 101 LT 3, Cartagena</div>
+          <div class="signature-detail">Correo: info@mmtechhouse.co</div>
+        </div>
+
+        <div class="signature-box">
+          <div class="signature-title">Por el Contratista:</div>
+          <div style="height: 60px;"></div>
+          <div class="signature-name">ALVARO JORGE ACOSTA PEÑA</div>
+          <div class="signature-detail">C.C. N° 1.069.719.017 de Fusagasugá</div>
+          <div class="signature-detail">Líder Comercial / Consultor Independiente</div>
+          <div class="signature-detail">Domicilio: Fusagasugá, Cundinamarca</div>
+          <div class="signature-detail">Correo: liderazgoconproposito30@gmail.com</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-doc">
+      M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • Socorro, plan 554, MZ 101 LT 3, Cartagena Bolivar • info@mmtechhouse.co
+    </div>
+  </div>
+
+</body>
+</html>
