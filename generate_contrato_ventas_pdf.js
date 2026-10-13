@@ -449,8 +449,8 @@ function generateSalesLeaderContractPDF() {
     'Definición del perfil idóneo de los prospectadores comerciales (appointment setters). Conducción del proceso de convocatoria, entrevistas y selección de los candidatos. Diseño e impartición de un programa intensivo de capacitación teórica y práctica para los setters, asegurando su pleno entendimiento de la propuesta de valor y del portafolio técnico de la empresa.'
   );
   addBullet(
-    '4. Elaboración de Guiones y Scripts Comerciales:',
-    'Redacción y entrega de los guiones oficiales (scripts) para mensajería directa, prospección multicanal (LinkedIn, correo electrónico, llamadas y mensajería instantánea), resolución estructurada de objeciones y secuencias de seguimiento.'
+    '4. Elaboración de Guiones y Scripts de Diálogo para Closers:',
+    'Redacción y entrega de los guiones oficiales (scripts) y playbooks de conversación dirigidos a los closers (cerradores de ventas), estableciendo cómo hablar con los prospectos, estructura de la llamada (diagnóstico, presentación de soluciones, resolución de objeciones y técnicas de cierre comercial).'
   );
   addCalloutBox(
     'PARÁGRAFO TÉCNICO (SOPORTE DE PROGRAMACIÓN M&M):',
@@ -496,14 +496,14 @@ function generateSalesLeaderContractPDF() {
     'ip'
   );
 
+  // SALTO DE PÁGINA: Iniciar Cláusulas 6, 7, 8, 9 y Firmas en la Página 3
+  newPage();
+
   // CLÁUSULA 6
   addSectionHeader('CLÁUSULA SEXTA. – CONFIDENCIALIDAD Y NO DIVULGACIÓN');
   addParagraph(
     'El CONTRATISTA se compromete a mantener estricta reserva y confidencialidad respecto de toda la información técnica, comercial, estratégica, financiera y listados de prospectos o clientes a los que tenga acceso. Las obligaciones de confidencialidad asumidas se rigen y complementan en su totalidad por el Acuerdo de Confidencialidad y No Divulgación (NDA) celebrado previamente entre las Partes.'
   );
-
-  // SALTO DE PÁGINA: Iniciar Cláusula Séptima y su párrafo juntos en la siguiente página
-  newPage();
 
   // CLÁUSULA 7
   addSectionHeader('CLÁUSULA SÉPTIMA. – INDEPENDENCIA Y AUSENCIA DE RELACIÓN LABORAL');

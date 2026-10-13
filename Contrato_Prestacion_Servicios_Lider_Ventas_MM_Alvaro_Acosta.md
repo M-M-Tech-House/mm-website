@@ -43,8 +43,8 @@ En desarrollo del objeto pactado, el **CONTRATISTA** ejecutará de manera integr
    - Conducción del proceso de convocatoria, entrevistas y selección de los candidatos.
    - Diseño e impartición de un programa intensivo de capacitación teórica y práctica para los *setters*, asegurando su pleno entendimiento de la propuesta de valor y del portafolio técnico de la empresa.
 
-4. **Elaboración de Guiones y Scripts Comerciales:**
-   - Redacción y entrega de los guiones oficiales (*scripts*) para mensajería directa, prospección multicanal (LinkedIn, correo electrónico, llamadas y mensajería instantánea), resolución estructurada de objeciones y secuencias de seguimiento.
+4. **Elaboración de Guiones y Scripts de Diálogo para Closers (Cerradores de Ventas):**
+   - Redacción, estructuración y entrega de los guiones oficiales (*scripts*) y metodologías de diálogo comercial dirigidos a los *closers* (cerradores de ventas), estableciendo las pautas sobre cómo hablar y conducir la conversación con los prospectos, estructura de la llamada comercial (diagnóstico de necesidades, presentación de la solución tecnológica, resolución metódica de objeciones y técnicas de cierre).
    - **Parágrafo Técnico:** Las Partes acuerdan expresamente que la programación, sistematización, desarrollo técnico de integraciones o automatización de dichos scripts y flujos mediante herramientas de software podrá ser apoyada y ejecutada por el equipo de ingeniería y desarrollo de M&M TECH HOUSE.
 
 5. **Selección y Parametrización de Herramientas Tecnológicas:**
