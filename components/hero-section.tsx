@@ -3,7 +3,7 @@
 import { useRef, useEffect, useState } from "react"
 import { motion } from "framer-motion"
 import Image from "next/image"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown, FileDown } from "lucide-react"
 
 export function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -186,30 +186,47 @@ export function HeroSection() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 1.4 }}
-            className="flex flex-col items-center gap-8 w-full"
+            className="flex flex-col items-center gap-6 w-full"
           >
-            <motion.button
-              onClick={handleScrollDown}
-              whileTap={{ scale: 0.96 }}
-              whileHover={{ scale: 1.05 }}
-              className="group relative inline-flex items-center gap-3 px-8 py-4 bg-[#264164] text-white font-bold text-lg rounded-2xl overflow-hidden transition-all duration-300 hover:bg-[#1f3552] shadow-lg shadow-[#264164]/15 hover:shadow-xl hover:shadow-[#264164]/25"
-            >
-              {/* Animated shimmer on hover */}
-              <motion.span
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full"
-                whileHover={{ translateX: "200%" }}
-                transition={{ duration: 0.55, ease: "easeInOut" }}
-              />
-              <span className="relative z-10 flex items-center gap-2">
-                Descubrir el camino fácil
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-lg">
+              <motion.button
+                onClick={handleScrollDown}
+                whileTap={{ scale: 0.96 }}
+                whileHover={{ scale: 1.03 }}
+                className="w-full sm:w-auto group relative inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#264164] text-white font-bold text-base md:text-lg rounded-2xl overflow-hidden transition-all duration-300 hover:bg-[#1f3552] shadow-lg shadow-[#264164]/15 hover:shadow-xl hover:shadow-[#264164]/25"
+              >
+                {/* Animated shimmer on hover */}
                 <motion.span
-                  animate={{ y: [0, 4, 0] }}
-                  transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  <ChevronDown className="w-5 h-5" />
-                </motion.span>
-              </span>
-            </motion.button>
+                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full"
+                  whileHover={{ translateX: "200%" }}
+                  transition={{ duration: 0.55, ease: "easeInOut" }}
+                />
+                <span className="relative z-10 flex items-center gap-2">
+                  Descubrir servicios
+                  <motion.span
+                    animate={{ y: [0, 4, 0] }}
+                    transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+                  >
+                    <ChevronDown className="w-5 h-5" />
+                  </motion.span>
+                </span>
+              </motion.button>
+
+              <motion.a
+                href="/Brochure_Servicios_MM_Tech_House.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileTap={{ scale: 0.96 }}
+                whileHover={{ scale: 1.03 }}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-white/90 hover:bg-white text-[#264164] font-bold text-base rounded-2xl border border-slate-200/80 shadow-md shadow-[#264164]/5 hover:shadow-lg transition-all duration-300 backdrop-blur-sm group"
+              >
+                <FileDown className="w-5 h-5 text-[#457bb3] group-hover:scale-110 transition-transform duration-200" />
+                <span>Brochure 2026</span>
+                <span className="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-[#264164]/5 text-[#457bb3] border border-[#457bb3]/20">
+                  PDF
+                </span>
+              </motion.a>
+            </div>
 
             {/* Benefits Badges Row */}
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-2 text-xs md:text-sm font-semibold text-slate-500">

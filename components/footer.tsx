@@ -60,6 +60,8 @@ export function Footer() {
                 <li key={link.name}>
                   <a
                     href={link.href}
+                    target={link.href.endsWith(".pdf") ? "_blank" : undefined}
+                    rel={link.href.endsWith(".pdf") ? "noopener noreferrer" : undefined}
                     className="text-slate-500 hover:text-[#457bb3] transition-colors text-sm font-medium"
                   >
                     {link.name}

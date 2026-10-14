@@ -3,7 +3,7 @@
 import { useRef, useEffect, useState } from "react"
 import { motion } from "framer-motion"
 import Image from "next/image"
-import { Code2, Globe, Smartphone, Sparkles, Cpu } from "lucide-react"
+import { Code2, Globe, Smartphone, Sparkles, Cpu, FileText, Download } from "lucide-react"
 import { SectionDecoration } from "@/components/section-decoration"
 
 const services = [
@@ -272,6 +272,46 @@ export function ServicesSection() {
             </motion.div>
           ))}
         </div>
+
+        {/* Strategic Brochure Download Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="relative bg-gradient-to-br from-[#264164] via-[#1f3552] to-[#264164] text-white rounded-3xl p-8 md:p-10 mb-24 overflow-hidden shadow-xl shadow-[#264164]/10 border border-white/10"
+        >
+          {/* Subtle background glow */}
+          <div className="absolute top-0 right-0 w-80 h-80 bg-[#457bb3]/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#68c6d7]/10 rounded-full blur-2xl pointer-events-none" />
+
+          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-xs font-bold uppercase tracking-wider mb-3 border border-white/10">
+                <FileText className="w-3.5 h-3.5 text-[#68c6d7]" />
+                Dossier Comercial Oficial • Formato PDF
+              </div>
+              <h3 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+                ¿Deseas compartir nuestro portafolio de servicios con tu equipo o socios?
+              </h3>
+              <p className="text-slate-300 text-sm md:text-base mt-2.5 leading-relaxed">
+                Descarga nuestro brochure corporativo oficial (4 páginas) con el desglose de alcance técnico, entregables incluidos por servicio, metodología de trabajo y compromisos de garantía.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+              <a
+                href="/Brochure_Servicios_MM_Tech_House.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-7 py-4 bg-white text-[#264164] hover:bg-slate-100 font-extrabold text-base rounded-2xl shadow-xl shadow-black/10 transition-all duration-300 hover:scale-105 group"
+              >
+                <Download className="w-5 h-5 text-[#457bb3] group-hover:-translate-y-0.5 transition-transform" />
+                Descargar Brochure (PDF)
+              </a>
+            </div>
+          </div>
+        </motion.div>
 
         {/* Tech stack grid (New Modern Ecosystem) */}
         <motion.div

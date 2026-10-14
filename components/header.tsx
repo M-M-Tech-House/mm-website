@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
-import { Menu, X, Send, ChevronDown } from "lucide-react"
+import { Menu, X, Send, ChevronDown, FileText } from "lucide-react"
 import { ContactModal } from "./contact-modal"
 import { usePathname, useRouter } from "next/navigation"
 
@@ -42,6 +42,11 @@ const navItems = [
         name: "Ver Todos", 
         href: "/#servicios", 
         description: "Explorar todas nuestras especialidades" 
+      },
+      { 
+        name: "Brochure Oficial (PDF)", 
+        href: "/Brochure_Servicios_MM_Tech_House.pdf", 
+        description: "Descargar dossier corporativo de 4 páginas" 
       }
     ]
   },
@@ -206,7 +211,17 @@ export function Header() {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-3">
+            <a
+              href="/Brochure_Servicios_MM_Tech_House.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 hover:text-[#264164] font-bold text-xs rounded-xl transition-all duration-200 border border-slate-200/70 shadow-sm"
+              title="Descargar Brochure Oficial en PDF (4 páginas)"
+            >
+              <FileText className="w-3.5 h-3.5 text-[#457bb3]" />
+              <span>Brochure PDF</span>
+            </a>
             <button
               onClick={() => {
                 if (typeof window !== "undefined" && (window as any).gtag_report_conversion) {
@@ -286,6 +301,18 @@ export function Header() {
                     </a>
                   )
                 })}
+                <div className="pt-2 mt-1">
+                  <a
+                    href="/Brochure_Servicios_MM_Tech_House.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="flex items-center justify-center gap-2 px-4 py-3 bg-slate-100 hover:bg-slate-200/80 text-[#264164] font-bold text-sm rounded-xl border border-slate-200 transition-colors shadow-sm"
+                  >
+                    <FileText className="w-4 h-4 text-[#457bb3]" />
+                    Descargar Brochure Oficial (PDF)
+                  </a>
+                </div>
               </div>
             </motion.div>
           )}

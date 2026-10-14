@@ -19,7 +19,8 @@ import {
   ShieldCheck, 
   Zap, 
   Bot, 
-  Send 
+  Send,
+  FileText 
 } from "lucide-react"
 
 // Definición de tipo para los detalles de los servicios
@@ -594,6 +595,15 @@ export default function ServiceDetailPage({ params }: PageProps) {
               >
                 Mandar SOS <Send className="w-4.5 h-4.5" />
               </button>
+              <a
+                href="/Brochure_Servicios_MM_Tech_House.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-7 py-4 bg-white/10 hover:bg-white/20 border border-white/20 hover:border-white/40 text-white font-bold text-base rounded-2xl transition-all duration-300 flex items-center justify-center gap-2"
+              >
+                <FileText className="w-4.5 h-4.5 text-[#68c6d7]" />
+                Brochure Oficial (PDF)
+              </a>
               <Link
                 href="/#servicios"
                 className="w-full sm:w-auto px-8 py-4 bg-transparent border border-white/20 hover:border-white/50 text-white font-bold text-base rounded-2xl hover:bg-white/5 transition-all duration-300 flex items-center justify-center"
