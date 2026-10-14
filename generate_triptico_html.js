@@ -5,32 +5,38 @@ const path = require('path');
  * GENERADOR DE BROCHURE TRÍPTICO INTERACTIVO & IMPRIMIBLE (HTML)
  * M&M TECH HOUSE S.A.S.
  * 
- * Slogan: "Tecnología simple y a tu medida"
- * Formato: Tríptico de 3 Paneles (A4 Horizontal - 297 mm x 210 mm)
- * 
- * Inspirado en:
- * 1. Layout con cortes diagonales, marcos romboidales y sellos de oferta
- * 2. Banner de marca M&M (Lema, bloques modulares y 5 insignias de servicio)
- * 3. Carrusel institucional (Paleta Azul Marino + Verde Lima, fotos humanas y soluciones reales)
+ * Modelo fiel a la referencia gráfica:
+ * - Diseño limpio, minimalista, espacioso y elegante
+ * - Fotos 100% proporcionales (aspect ratio 1:1 estricto, sin deformación)
+ * - Marco romboidal (diamante con esquinas redondeadas y borde blanco)
+ * - Cortes geométricos diagonales en Azul Marino y Cyan
+ * - Insignia flotante en diamante: "DIAGNÓSTICO 100% GRATIS"
+ * - Slogan oficial: "Tecnología simple y a tu medida"
  */
 function generateTripticoHTML() {
   const logoPath = path.join(__dirname, 'public/images/logo.png');
-  const personPath = path.join(__dirname, 'public/images/brochure-cover-person.jpg');
-  const laptopPath = path.join(__dirname, 'public/images/brochure-laptop-dash.jpg');
+  const diamondPersonPath = path.join(__dirname, 'public/images/brochure-person-diamond.png');
+  const diamondBadgePath = path.join(__dirname, 'public/images/brochure-diamond-badge.png');
+  const insideWavePath = path.join(__dirname, 'public/images/brochure-inside-wave.png');
 
   let logoBase64 = '';
   if (fs.existsSync(logoPath)) {
     logoBase64 = 'data:image/png;base64,' + fs.readFileSync(logoPath).toString('base64');
   }
 
-  let personBase64 = '';
-  if (fs.existsSync(personPath)) {
-    personBase64 = 'data:image/jpeg;base64,' + fs.readFileSync(personPath).toString('base64');
+  let personDiamondBase64 = '';
+  if (fs.existsSync(diamondPersonPath)) {
+    personDiamondBase64 = 'data:image/png;base64,' + fs.readFileSync(diamondPersonPath).toString('base64');
   }
 
-  let laptopBase64 = '';
-  if (fs.existsSync(laptopPath)) {
-    laptopBase64 = 'data:image/jpeg;base64,' + fs.readFileSync(laptopPath).toString('base64');
+  let badgeDiamondBase64 = '';
+  if (fs.existsSync(diamondBadgePath)) {
+    badgeDiamondBase64 = 'data:image/png;base64,' + fs.readFileSync(diamondBadgePath).toString('base64');
+  }
+
+  let insideWaveBase64 = '';
+  if (fs.existsSync(insideWavePath)) {
+    insideWaveBase64 = 'data:image/png;base64,' + fs.readFileSync(insideWavePath).toString('base64');
   }
 
   const html = `<!DOCTYPE html>
@@ -46,20 +52,14 @@ function generateTripticoHTML() {
     :root {
       --navy: #1e3a8a;
       --navy-dark: #0f172a;
-      --tech-blue: #2563eb;
+      --tech-blue: #0284c7;
+      --tech-royal: #2563eb;
       --lime: #9cc73d;
       --lime-bright: #a3e635;
-      --lime-dark: #65a30d;
-      --lime-soft: #f4fce3;
-      --ice-bg: #f0f7ff;
-      --card-border: #dbeafe;
-      --dark: #0f172a;
-      --body: #334155;
-      --muted: #64748b;
+      --text-head: #0f172a;
+      --text-body: #475569;
+      --border: #e2e8f0;
       --white: #ffffff;
-      --gold: #f59e0b;
-      --red: #ef4444;
-      --red-bg: #fef2f2;
     }
 
     * {
@@ -70,16 +70,16 @@ function generateTripticoHTML() {
 
     body {
       font-family: 'Montserrat', sans-serif;
-      background: #090d16;
-      color: var(--body);
-      line-height: 1.35;
+      background: #0b1120;
+      color: var(--text-body);
+      line-height: 1.4;
       padding: 24px;
       -webkit-font-smoothing: antialiased;
     }
 
     /* Top control bar */
     .controls {
-      max-width: 1240px;
+      max-width: 1200px;
       margin: 0 auto 24px auto;
       display: flex;
       flex-wrap: wrap;
@@ -87,8 +87,8 @@ function generateTripticoHTML() {
       justify-content: space-between;
       gap: 14px;
       padding: 16px 24px;
-      background: #111827;
-      border: 1px solid #1f2937;
+      background: #1e293b;
+      border: 1px solid #334155;
       border-radius: 16px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
@@ -100,7 +100,7 @@ function generateTripticoHTML() {
     }
 
     .controls-left img {
-      height: 44px;
+      height: 40px;
       object-fit: contain;
     }
 
@@ -114,8 +114,8 @@ function generateTripticoHTML() {
     }
 
     .controls h1 span {
-      background: var(--lime);
-      color: var(--navy-dark);
+      background: var(--tech-blue);
+      color: white;
       font-size: 7.5pt;
       padding: 2px 8px;
       border-radius: 6px;
@@ -123,9 +123,9 @@ function generateTripticoHTML() {
     }
 
     .controls-desc {
-      color: #9ca3af;
+      color: #94a3b8;
       font-size: 8.5pt;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .btn-group {
@@ -147,35 +147,35 @@ function generateTripticoHTML() {
     }
 
     .btn-primary {
-      background: var(--lime);
-      color: var(--navy-dark);
+      background: var(--tech-blue);
+      color: white;
       border: 1px solid transparent;
-      box-shadow: 0 4px 12px rgba(156, 199, 61, 0.35);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
     }
 
     .btn-primary:hover {
-      background: var(--lime-bright);
+      background: #0369a1;
       transform: translateY(-1px);
     }
 
     .btn-outline {
       background: transparent;
       color: white;
-      border: 1px solid #374151;
+      border: 1px solid #475569;
     }
 
     .btn-outline:hover {
-      background: #1f2937;
+      background: #334155;
     }
 
     /* Trifold sheet container */
     .sheet-wrapper {
-      max-width: 1240px;
+      max-width: 1200px;
       margin: 0 auto 36px auto;
     }
 
     .sheet-title {
-      color: #e5e7eb;
+      color: #cbd5e1;
       font-size: 11pt;
       font-weight: 700;
       margin-bottom: 12px;
@@ -198,37 +198,26 @@ function generateTripticoHTML() {
     .sheet {
       width: 100%;
       aspect-ratio: 297 / 210;
-      background: #fdfeff;
-      border-radius: 14px;
+      background: #ffffff;
+      border-radius: 12px;
       box-shadow: 0 25px 60px rgba(0,0,0,0.6);
       position: relative;
       display: grid;
       grid-template-columns: 32.66% 33.67% 33.67%; /* 97mm - 100mm - 100mm */
       overflow: hidden;
-      border: 1px solid #1f2937;
-    }
-
-    /* Bottom accent stripes */
-    .sheet::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--navy) 0%, var(--lime) 100%);
-      z-index: 30;
+      border: 1px solid #1e293b;
     }
 
     /* Fold Guide Shadows */
     .panel {
-      padding: 20px 18px 24px 18px;
+      padding: 32px 28px;
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
       height: 100%;
       overflow: hidden;
+      background: #ffffff;
     }
 
     .panel:not(:last-child)::after {
@@ -238,326 +227,286 @@ function generateTripticoHTML() {
       bottom: 0;
       right: 0;
       width: 1px;
-      background: repeating-linear-gradient(to bottom, #cbd5e1, #cbd5e1 4px, transparent 4px, transparent 8px);
-      box-shadow: 2px 0 6px rgba(0,0,0,0.06);
+      background: repeating-linear-gradient(to bottom, #e2e8f0, #e2e8f0 4px, transparent 4px, transparent 8px);
       z-index: 10;
     }
 
-    /* Angled Geometric Cuts (from Brochure Reference 1) */
-    .cover-diagonal-bg {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 100%;
-      height: 105px;
-      background: linear-gradient(135deg, var(--navy) 0%, #172554 100%);
-      clip-path: polygon(0 0, 100% 0, 100% 65%, 0 100%);
-      z-index: 1;
-    }
-
-    .cover-diagonal-stripe {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 100%;
-      height: 110px;
-      background: var(--lime);
-      clip-path: polygon(0 98%, 100% 63%, 100% 68%, 0 103%);
-      z-index: 2;
-    }
-
-    .cover-content {
-      position: relative;
-      z-index: 5;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    /* Typography */
-    .panel-title {
+    /* Typography & Layout Elements (from Reference Image) */
+    .section-title {
       font-size: 13pt;
-      font-weight: 900;
-      color: var(--navy);
-      margin-bottom: 3px;
-      line-height: 1.2;
-    }
-
-    .panel-subtitle {
-      font-size: 8pt;
-      font-weight: 700;
-      color: var(--tech-blue);
-      margin-bottom: 9px;
-      line-height: 1.3;
-    }
-
-    /* Badges */
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 6.5pt;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-      width: fit-content;
-    }
-
-    .badge-navy { background: var(--navy); color: white; }
-    .badge-blue { background: var(--tech-blue); color: white; }
-    .badge-lime { background: var(--lime); color: var(--navy-dark); }
-    .badge-red { background: var(--red); color: white; }
-
-    /* Cards */
-    .card {
-      background: var(--ice-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: 9px 11px;
-      margin-bottom: 7px;
+      color: var(--navy);
+      margin-bottom: 4px;
       position: relative;
     }
 
-    .card-lime-pill {
-      position: absolute;
-      left: 3px;
-      top: 6px;
-      bottom: 6px;
-      width: 3.5px;
-      background: var(--lime);
-      border-radius: 4px;
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--navy);
+      margin-top: 5px;
+      margin-bottom: 14px;
     }
 
-    .card-red-pill {
-      position: absolute;
-      left: 3px;
-      top: 6px;
-      bottom: 6px;
-      width: 3.5px;
-      background: var(--red);
-      border-radius: 4px;
+    .intro-text {
+      font-size: 8pt;
+      color: var(--text-body);
+      line-height: 1.45;
+      margin-bottom: 18px;
     }
 
-    .card-blue-pill {
-      position: absolute;
-      left: 3px;
-      top: 6px;
-      bottom: 6px;
-      width: 3.5px;
-      background: var(--tech-blue);
-      border-radius: 4px;
-    }
-
-    .card-content {
-      padding-left: 8px;
-    }
-
-    .card-header-flex {
+    /* Bullet item with blue square */
+    .bullet-item {
       display: flex;
-      align-items: center;
-      gap: 6px;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .bullet-box {
+      width: 7px;
+      height: 7px;
+      background: var(--tech-blue);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .bullet-body h4 {
+      font-size: 8.2pt;
+      font-weight: 800;
+      color: var(--text-head);
       margin-bottom: 2px;
     }
 
-    .card-num {
-      font-size: 7.5pt;
-      font-weight: 900;
-      color: var(--tech-blue);
-    }
-
-    .card-title {
-      font-size: 8.5pt;
-      font-weight: 800;
-      color: var(--navy-dark);
-    }
-
-    .card-desc {
-      font-size: 7.2pt;
-      color: var(--body);
+    .bullet-body p {
+      font-size: 7.4pt;
+      color: var(--text-body);
       line-height: 1.35;
     }
 
-    /* 5 Service Badges (Image 2 style) */
-    .service-card {
-      background: var(--ice-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: 7px 9px;
-      margin-bottom: 6px;
+    /* Contact rows */
+    .contact-row {
       display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      transition: transform 0.2s ease;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .service-icon-badge {
-      width: 26px;
-      height: 26px;
-      background: var(--lime);
-      color: var(--navy-dark);
-      border-radius: 6px;
+    .contact-icon-box {
+      width: 22px;
+      height: 22px;
+      background: var(--tech-blue);
+      color: white;
+      border-radius: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 9pt;
-      font-weight: 900;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(156, 199, 61, 0.4);
     }
 
-    .service-body h4 {
-      font-size: 8pt;
+    .contact-info .main {
+      font-size: 7.8pt;
       font-weight: 800;
-      color: var(--navy-dark);
-      margin-bottom: 1px;
+      color: var(--text-head);
     }
 
-    .service-body p {
-      font-size: 7pt;
-      color: var(--body);
-      line-height: 1.3;
+    .contact-info .sub {
+      font-size: 6.8pt;
+      color: var(--text-body);
     }
 
-    /* Stylized Photo Framing (from Brochure Reference 1) */
-    .photo-frame-wrap {
+    /* Angled Shapes for Panels 1 & 2 */
+    .bottom-angled-shape-p1 {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 110px;
+      background: var(--navy);
+      clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .bottom-angled-shape-p1::after {
+      content: '';
+      position: absolute;
+      top: -12px;
+      right: 25px;
+      width: 24px;
+      height: 24px;
+      background: var(--tech-blue);
+      border-radius: 50%;
+    }
+
+    .bottom-angled-shape-p2 {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60%;
+      height: 90px;
+      background: var(--navy);
+      clip-path: polygon(0 0, 100% 60%, 100% 100%, 0 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Front Cover (Panel 3) styling */
+    .cover-top-angle {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100px;
+      background: linear-gradient(135deg, var(--tech-blue) 0%, var(--navy) 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 55%, 0 0);
+      z-index: 2;
+    }
+
+    .cover-side-angle {
+      position: absolute;
+      top: 60px;
+      right: 0;
+      width: 50px;
+      height: 130px;
+      background: var(--navy);
+      clip-path: polygon(100% 0, 0 50%, 100% 100%);
+      z-index: 2;
+    }
+
+    .cover-logo-wrap {
       position: relative;
-      margin: 8px 0;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.18);
-      border: 2px solid white;
-      height: 145px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
     }
 
-    .photo-frame-wrap img {
+    .cover-logo-wrap img {
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .cover-diamond-wrap {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      justify-content: center;
+      margin: 10px 0 16px 0;
+    }
+
+    .cover-diamond-wrap img {
+      width: 175px;
+      height: 175px;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 25px rgba(0,0,0,0.18));
+      display: block;
+    }
+
+    .cover-headline {
+      margin-top: 10px;
+    }
+
+    .cover-headline .script-accent {
+      font-size: 13pt;
+      font-weight: 500;
+      color: var(--tech-blue);
+      font-style: italic;
+      line-height: 1.2;
+    }
+
+    .cover-headline .sub-bold {
+      font-size: 11pt;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .cover-headline .main-bold {
+      font-size: 18pt;
+      font-weight: 900;
+      color: var(--text-head);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    .cover-headline .service-bold {
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: var(--tech-blue);
+      margin-top: 2px;
+    }
+
+    .cover-headline::after {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 2.5px;
+      background: var(--tech-blue);
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cover-desc {
+      font-size: 7.8pt;
+      color: var(--text-body);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .slogan-pill {
+      background: var(--navy);
+      color: white;
+      font-size: 7.6pt;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-left: 3px solid var(--lime);
+    }
+
+    /* Inside Spread Graphics */
+    .inside-top-wave {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 67%;
+      height: 48%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .inside-top-wave img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
       display: block;
     }
 
-    .photo-corner-badge {
+    .inside-diamond-badge {
       position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: var(--navy);
-      color: var(--lime-bright);
-      font-size: 6.8pt;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.2);
+      top: 28%;
+      left: 64%;
+      transform: translate(-50%, -50%);
+      width: 82px;
+      height: 82px;
+      aspect-ratio: 1 / 1;
+      z-index: 10;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.25));
     }
 
-    /* Slogan Banner */
-    .slogan-box {
-      background: var(--navy);
-      color: white;
-      border-radius: 8px;
-      padding: 9px 12px;
-      margin: 8px 0;
-      border-top: 2.5px solid var(--lime);
-      box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2);
-    }
-
-    .slogan-tag {
-      font-size: 6.5pt;
-      font-weight: 800;
-      color: var(--lime-bright);
-      text-transform: uppercase;
-      margin-bottom: 2px;
-      letter-spacing: 0.5px;
-    }
-
-    .slogan-text {
-      font-size: 10pt;
-      font-weight: 900;
-      color: white;
-      line-height: 1.25;
-    }
-
-    /* Offer Diamond Badge (from Brochure Reference 1) */
-    .diamond-badge-card {
-      background: var(--navy);
-      border-radius: 10px;
-      padding: 11px 13px;
-      color: white;
-      position: relative;
-      overflow: hidden;
-      border-top: 3px solid var(--lime);
-    }
-
-    .diamond-badge-pill {
-      display: inline-block;
-      background: var(--lime);
-      color: var(--navy-dark);
-      font-size: 6.8pt;
-      font-weight: 900;
-      padding: 2px 7px;
-      border-radius: 4px;
-      margin-bottom: 5px;
-    }
-
-    .diamond-badge-card h4 {
-      font-size: 9pt;
-      font-weight: 900;
-      color: white;
-      margin-bottom: 4px;
-    }
-
-    .diamond-badge-card p {
-      font-size: 7.2pt;
-      color: #e2e8f0;
-      line-height: 1.35;
-      margin-bottom: 6px;
-    }
-
-    .diamond-badge-card .guarantee {
-      font-size: 7.2pt;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    /* CTA Pill */
-    .open-indicator-btn {
-      background: var(--lime);
-      color: var(--navy-dark);
-      font-size: 7.5pt;
-      font-weight: 900;
-      padding: 7px 10px;
-      border-radius: 6px;
-      text-align: center;
-      margin-top: auto;
-      letter-spacing: 0.3px;
-      box-shadow: 0 4px 10px rgba(156, 199, 61, 0.3);
-    }
-
-    /* Laptop photo card inside Panel 5 */
-    .laptop-preview-card {
-      background: white;
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: 4px;
-      margin-top: auto;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-    }
-
-    .laptop-preview-card img {
+    .inside-diamond-badge img {
       width: 100%;
-      height: 98px;
-      object-fit: cover;
-      border-radius: 6px;
+      height: 100%;
+      object-fit: contain;
       display: block;
-    }
-
-    .laptop-caption {
-      text-align: center;
-      font-size: 6.5pt;
-      font-weight: 800;
-      color: var(--tech-blue);
-      margin-top: 4px;
     }
 
     /* Print media query */
@@ -597,8 +546,8 @@ function generateTripticoHTML() {
     <div class="controls-left">
       ${logoBase64 ? `<img src="${logoBase64}" alt="M&M Tech House Logo">` : ''}
       <div>
-        <h1>M&M TECH HOUSE <span>OFICIAL 2026</span></h1>
-        <div class="controls-desc">Brochure Tríptico Comercial Plegable (A4 Horizontal). Slogan: «Tecnología simple y a tu medida»</div>
+        <h1>M&M TECH HOUSE <span>BROCHURE OFICIAL</span></h1>
+        <div class="controls-desc">Formato Tríptico Plegable (A4 Horizontal). Slogan: «Tecnología simple y a tu medida»</div>
       </div>
     </div>
     <div class="btn-group">
@@ -614,177 +563,126 @@ function generateTripticoHTML() {
   <!-- ================= CARA EXTERIOR ================= -->
   <div class="sheet-wrapper">
     <div class="sheet-title">
-      <span>CARA EXTERIOR</span> Cuando el tríptico está plegado o recién se entrega al cliente
+      <span>CARA EXTERIOR</span> Cara externa del folleto (Solapa, Contraportada y Portada Principal)
     </div>
 
     <div class="sheet">
       <!-- PANEL 1: Solapa Interior (Izquierda - 97mm) -->
-      <div class="panel">
-        <span class="badge badge-navy">NUESTRA PROMESA</span>
-        <h2 class="panel-title">¿Por Qué M&M?</h2>
-        <div class="panel-subtitle">La diferencia entre sufrir con software y ver crecer tu negocio:</div>
+      <div class="panel" style="z-index: 2;">
+        <h2 class="section-title">Sobre Nosotros</h2>
+        <p class="intro-text">
+          En M&M Tech House diseñamos y construimos software exclusivo que optimiza operaciones, automatiza tareas repetitivas y acelera el crecimiento de tu empresa.
+        </p>
 
-        <div class="card">
-          <div class="card-lime-pill"></div>
-          <div class="card-content">
-            <div class="card-header-flex">
-              <span class="card-num">01</span>
-              <span class="card-title">Cero Dolores de Cabeza</span>
-            </div>
-            <p class="card-desc">Hablamos en tu idioma de negocio. Sin jerga técnica indescifrable ni procesos burocráticos.</p>
+        <div class="bullet-item">
+          <div class="bullet-box"></div>
+          <div class="bullet-body">
+            <h4>Software a la Medida</h4>
+            <p>Sistemas y ERPs creados exactamente para tus procesos.</p>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-lime-pill"></div>
-          <div class="card-content">
-            <div class="card-header-flex">
-              <span class="card-num">02</span>
-              <span class="card-title">Presupuesto 100% Cerrado</span>
-            </div>
-            <p class="card-desc">Lo que cotizamos es lo que pagas. Sin costos ocultos, sin sorpresas ni sobrecostos al final de mes.</p>
+        <div class="bullet-item">
+          <div class="bullet-box"></div>
+          <div class="bullet-body">
+            <h4>Consultoría Senior</h4>
+            <p>Acompañamiento cercano y práctico, sin jerga técnica.</p>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-lime-pill"></div>
-          <div class="card-content">
-            <div class="card-header-flex">
-              <span class="card-num">03</span>
-              <span class="card-title">Código 100% Tuyo</span>
-            </div>
-            <p class="card-desc">Eres dueño absoluto del software, repositorios y servidores cloud. Cero licencias cautivas.</p>
+        <div class="bullet-item">
+          <div class="bullet-box"></div>
+          <div class="bullet-body">
+            <h4>Soporte Continuo</h4>
+            <p>Código 100% de tu propiedad y garantía de estabilidad.</p>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-lime-pill"></div>
-          <div class="card-content">
-            <div class="card-header-flex">
-              <span class="card-num">04</span>
-              <span class="card-title">Trato Directo Senior</span>
-            </div>
-            <p class="card-desc">Atención directa y cercana con los ingenieros que programan tu solución. Soporte vía WhatsApp.</p>
-          </div>
-        </div>
-
-        <!-- Manifesto Quote Card -->
-        <div style="background: var(--navy); color: white; border-radius: 8px; padding: 10px 12px; margin-top: auto; border-left: 3px solid var(--lime);">
-          <div style="font-size: 7.6pt; font-weight: 800; color: var(--lime-bright);">«No vendemos horas de programación;</div>
-          <div style="font-size: 7.6pt; font-weight: 800; color: white;">resolvemos cuellos de botella reales.»</div>
-          <div style="font-size: 6.8pt; color: #cbd5e1; margin-top: 3px;">Equipo de Ingeniería • M&M Tech House</div>
-        </div>
+        <div class="bottom-angled-shape-p1"></div>
       </div>
 
       <!-- PANEL 2: Contraportada (Centro - 100mm) -->
-      <div class="panel">
-        <span class="badge badge-blue">CONTACTO & CONFIANZA</span>
-        <h2 class="panel-title">Hablemos de tu Proyecto</h2>
-        <div class="panel-subtitle">Sin trámites burocráticos. A un mensaje de distancia:</div>
+      <div class="panel" style="z-index: 2;">
+        <h2 class="section-title">Contáctanos</h2>
+        <p class="intro-text">
+          Estamos listos para escuchar tu idea y analizar tu operación:
+        </p>
 
-        <!-- Box Diagnóstico -->
-        <div class="diamond-badge-card" style="margin-bottom: 9px;">
-          <span class="diamond-badge-pill">DIAGNÓSTICO 100% GRATIS</span>
-          <h4>Sesión Estratégica (30 Min)</h4>
-          <p>
-            Agenda una videollamada de 30 min con nuestros ingenieros senior. Diagnosticamos tu proceso y en 48 horas recibes tu cotización fija y hoja de ruta técnica sin compromiso.
-          </p>
-          <div class="guarantee">✓ Cero riesgo • Cotización garantizada</div>
-        </div>
-
-        <!-- Canales Card -->
-        <div class="card" style="margin-bottom: 8px;">
-          <div class="card-blue-pill"></div>
-          <div class="card-content">
-            <div style="font-size: 8.2pt; font-weight: 800; color: var(--navy); margin-bottom: 5px;">CANALES DE ATENCIÓN DIRECTA</div>
-            <div style="font-size: 7.2pt; display: flex; justify-content: space-between; margin-bottom: 3px;">
-              <strong>WhatsApp / Móvil:</strong> <span style="color: var(--tech-blue); font-weight: 700;">+57 (Atención Inmediata)</span>
-            </div>
-            <div style="font-size: 7.2pt; display: flex; justify-content: space-between; margin-bottom: 3px;">
-              <strong>Correo Oficial:</strong> <span style="color: var(--tech-blue); font-weight: 700;">info@mmtechhouse.co</span>
-            </div>
-            <div style="font-size: 7.2pt; display: flex; justify-content: space-between; margin-bottom: 3px;">
-              <strong>Sitio Web:</strong> <span style="color: var(--tech-blue); font-weight: 700;">mmtechhouse.co</span>
-            </div>
-            <div style="font-size: 7.2pt; display: flex; justify-content: space-between; margin-bottom: 3px;">
-              <strong>LinkedIn:</strong> <span style="color: var(--tech-blue); font-weight: 700;">company/111298213</span>
-            </div>
-            <div style="font-size: 7.2pt; display: flex; justify-content: space-between;">
-              <strong>GitHub:</strong> <span style="color: var(--tech-blue); font-weight: 700;">M-M-Tech-House</span>
-            </div>
+        <div class="contact-row">
+          <div class="contact-icon-box">📞</div>
+          <div class="contact-info">
+            <div class="main">+57 (Atención Inmediata)</div>
+            <div class="sub">WhatsApp y Llamadas Directas</div>
           </div>
         </div>
 
-        <!-- Legal Card -->
-        <div class="card" style="margin-top: auto;">
-          <div style="font-size: 8pt; font-weight: 800; color: var(--navy); margin-bottom: 3px;">DATOS DE LA COMPAÑÍA</div>
-          <div style="font-size: 6.9pt; color: var(--body); line-height: 1.38;">
-            <div><strong>Razón Social:</strong> M&M TECH HOUSE S.A.S.</div>
-            <div><strong>NIT:</strong> 901363776-2</div>
-            <div><strong>Sede Principal:</strong> Cartagena de Indias, Colombia</div>
-            <div><strong>Dirección:</strong> Socorro, plan 554, MZ 101 LT 3</div>
-            <div style="color: var(--lime-dark); font-weight: 700; margin-top: 2px;">✓ Cifrado TLS/SSL & Acuerdos NDA</div>
+        <div class="contact-row">
+          <div class="contact-icon-box">🌐</div>
+          <div class="contact-info">
+            <div class="main">mmtechhouse.co</div>
+            <div class="sub">Visita Nuestro Sitio Web</div>
           </div>
         </div>
+
+        <div class="contact-row">
+          <div class="contact-icon-box">📍</div>
+          <div class="contact-info">
+            <div class="main">Cartagena de Indias, Col.</div>
+            <div class="sub">Sede Principal de Operaciones</div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-icon-box">✉️</div>
+          <div class="contact-info">
+            <div class="main">info@mmtechhouse.co</div>
+            <div class="sub">Correo Oficial de Contacto</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px; font-size: 7.2pt; color: var(--text-body);">
+          <div style="font-weight: 800; color: var(--navy); margin-bottom: 2px;">M&M TECH HOUSE S.A.S.</div>
+          <div>NIT: 901363776-2 • Cartagena, Colombia</div>
+          <div style="color: var(--tech-blue); font-weight: 700; margin-top: 6px;">«Tecnología simple y a tu medida»</div>
+        </div>
+
+        <div class="bottom-angled-shape-p2"></div>
       </div>
 
       <!-- PANEL 3: Portada Principal (Derecha - 100mm) -->
-      <div class="panel" style="background: white;">
-        <div class="cover-diagonal-bg"></div>
-        <div class="cover-diagonal-stripe"></div>
+      <div class="panel">
+        <div class="cover-top-angle"></div>
+        <div class="cover-side-angle"></div>
 
-        <div class="cover-content">
-          <!-- Top Header inside Diagonal Navy -->
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-              ${logoBase64 ? `<img src="${logoBase64}" alt="Logo" style="height: 32px; object-fit: contain;">` : ''}
-              <div>
-                <div style="font-size: 9.8pt; font-weight: 900; color: white; line-height: 1;">M&M TECH HOUSE</div>
-                <div style="font-size: 6.8pt; font-weight: 800; color: var(--lime-bright); letter-spacing: 0.5px;">INGENIERÍA & SOFTWARE</div>
-              </div>
-            </div>
-            <span style="background: rgba(255,255,255,0.15); color: white; font-size: 6.2pt; padding: 2px 6px; border-radius: 4px; font-weight: 700;">2026</span>
+        <!-- Logo en la cabecera -->
+        <div class="cover-logo-wrap">
+          ${logoBase64 ? `<img src="${logoBase64}" alt="Logo M&M Tech House">` : ''}
+          <div>
+            <div style="font-size: 10.5pt; font-weight: 900; color: var(--navy-dark); line-height: 1;">M&M TECH HOUSE</div>
+            <div style="font-size: 7pt; font-weight: 800; color: var(--tech-blue); letter-spacing: 0.5px;">INGENIERÍA & SOFTWARE</div>
           </div>
+        </div>
 
-          <!-- Main Impact Headline (from Image 3) -->
-          <div style="margin-top: 10px; margin-bottom: 4px;">
-            <div style="font-size: 10.5pt; font-weight: 700; color: var(--tech-blue); font-style: italic;">Tecnología que</div>
-            <div style="font-size: 15.5pt; font-weight: 900; color: var(--navy); line-height: 1.1;">RESUELVE DE VERDAD</div>
-          </div>
+        <!-- Foto del profesional en diamante (1:1 estricto, sin deformación) -->
+        <div class="cover-diamond-wrap">
+          ${personDiamondBase64 ? `<img src="${personDiamondBase64}" alt="Profesional M&M Tech House">` : ''}
+        </div>
 
-          <p style="font-size: 7.6pt; color: var(--body); line-height: 1.35; margin-bottom: 6px;">
-            Soluciones simples, cercanas y a tu medida para hacer crecer tu negocio.
-          </p>
+        <!-- Titular comercial de la portada (Exacto al modelo) -->
+        <div class="cover-headline">
+          <div class="script-accent">Descubre</div>
+          <div class="sub-bold">El Potencial de</div>
+          <div class="main-bold">TU NEGOCIO</div>
+          <div class="service-bold">CON SOFTWARE A MEDIDA</div>
+        </div>
 
-          <!-- HERO PHOTO FRAME (Engineer with glasses & laptop) -->
-          <div class="photo-frame-wrap">
-            ${personBase64 ? `<img src="${personBase64}" alt="Ingeniero M&M Tech House">` : ''}
-            <div class="photo-corner-badge">✓ Soluciones Reales</div>
-          </div>
+        <p class="cover-desc">
+          Soluciones tecnológicas simples, cercanas y a tu medida para hacer crecer tu empresa sin complicaciones técnicas.
+        </p>
 
-          <!-- SLOGAN DESTACADO OFICIAL -->
-          <div class="slogan-box">
-            <div class="slogan-tag">NUESTRO LEMA & COMPROMISO</div>
-            <div class="slogan-text">«Tecnología simple y a tu medida»</div>
-          </div>
-
-          <!-- 3 Service Badges from Image 3 -->
-          <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px;">
-            <div style="background: var(--ice-bg); border: 1px solid var(--card-border); border-radius: 6px; padding: 4px 8px; font-size: 7pt; font-weight: 700; color: var(--navy-dark); display: flex; align-items: center; gap: 6px;">
-              <span style="color: var(--lime-dark); font-weight: 900;">&lt;/&gt;</span> Desarrollo de Software a la Medida
-            </div>
-            <div style="background: var(--ice-bg); border: 1px solid var(--card-border); border-radius: 6px; padding: 4px 8px; font-size: 7pt; font-weight: 700; color: var(--navy-dark); display: flex; align-items: center; gap: 6px;">
-              <span style="color: var(--tech-blue); font-weight: 900;">💬</span> Consultoría Tecnológica Senior
-            </div>
-            <div style="background: var(--ice-bg); border: 1px solid var(--card-border); border-radius: 6px; padding: 4px 8px; font-size: 7pt; font-weight: 700; color: var(--navy-dark); display: flex; align-items: center; gap: 6px;">
-              <span style="color: var(--gold); font-weight: 900;">⚙️</span> Mantenimiento y Soporte IT Continuo
-            </div>
-          </div>
-
-          <!-- Bottom Fold Indicator -->
-          <div class="open-indicator-btn">
-            DESPLIEGA PARA DESCUBRIR TU SOLUCIÓN ➔
-          </div>
+        <!-- Slogan destacado -->
+        <div class="slogan-pill">
+          «Tecnología simple y a tu medida»
         </div>
       </div>
     </div>
@@ -794,177 +692,103 @@ function generateTripticoHTML() {
   <!-- ================= CARA INTERIOR ================= -->
   <div class="sheet-wrapper">
     <div class="sheet-title">
-      <span>CARA INTERIOR</span> Desplegable completo continuo (visión panorámica de la propuesta de valor)
+      <span>CARA INTERIOR</span> Desplegable completo panorámico (visión continua al abrir el tríptico)
     </div>
 
     <div class="sheet">
-      <!-- Top continuous accent line -->
-      <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--navy); z-index: 25;"></div>
-      <div style="position: absolute; top: 4px; left: 0; right: 0; height: 1.5px; background: var(--lime); z-index: 25;"></div>
-
-      <!-- PANEL 4: El Problema Común (Izquierda - 100mm) -->
-      <div class="panel">
-        <span class="badge badge-red">EL DOLOR COMÚN</span>
-        <h2 class="panel-title">¿Te Suena Familiar?</h2>
-        <div class="panel-subtitle">Problemas típicos que frenan a negocios rentables cada semana:</div>
-
-        <div class="card" style="background: var(--red-bg); border-color: #fecaca;">
-          <div class="card-red-pill"></div>
-          <div class="card-content">
-            <div style="font-size: 6.5pt; font-weight: 800; color: var(--red); text-transform: uppercase;">EL INFIERNO DE EXCEL</div>
-            <div style="font-size: 8.2pt; font-weight: 800; color: var(--navy-dark); margin-bottom: 2px;">Hojas de Cálculo Infinitas</div>
-            <p class="card-desc">Procesos críticos atados a archivos que se dañan, desincronizan y dependen de que una persona no falte.</p>
-          </div>
-        </div>
-
-        <div class="card" style="background: var(--red-bg); border-color: #fecaca;">
-          <div class="card-red-pill"></div>
-          <div class="card-content">
-            <div style="font-size: 6.5pt; font-weight: 800; color: var(--red); text-transform: uppercase;">PÉRDIDA DE CLIENTES 24/7</div>
-            <div style="font-size: 8.2pt; font-weight: 800; color: var(--navy-dark); margin-bottom: 2px;">Atención Lenta en WhatsApp</div>
-            <p class="card-desc">Prospectos que escriben fuera de horario y se van a la competencia por no recibir respuesta inmediata.</p>
-          </div>
-        </div>
-
-        <div class="card" style="background: var(--red-bg); border-color: #fecaca;">
-          <div class="card-red-pill"></div>
-          <div class="card-content">
-            <div style="font-size: 6.5pt; font-weight: 800; color: var(--red); text-transform: uppercase;">HERRAMIENTAS GENÉRICAS</div>
-            <div style="font-size: 8.2pt; font-weight: 800; color: var(--navy-dark); margin-bottom: 2px;">Software Rígido en Dólares</div>
-            <p class="card-desc">Pagas mensualidades por plataformas complejas de las que solo usas el 10% y no se adaptan a tu operación.</p>
-          </div>
-        </div>
-
-        <div class="card" style="background: var(--red-bg); border-color: #fecaca;">
-          <div class="card-red-pill"></div>
-          <div class="card-content">
-            <div style="font-size: 6.5pt; font-weight: 800; color: var(--red); text-transform: uppercase;">FALTA DE CONTROL</div>
-            <div style="font-size: 8.2pt; font-weight: 800; color: var(--navy-dark); margin-bottom: 2px;">Ceguera de Operación Real</div>
-            <p class="card-desc">No saber con certeza cuánto inventario queda, qué pedidos salieron o cuánto dinero ganaste en el día.</p>
-          </div>
-        </div>
-
-        <!-- Reassurance card -->
-        <div style="background: var(--navy); color: white; border-radius: 8px; padding: 10px 12px; margin-top: auto; border-left: 3px solid var(--lime);">
-          <div style="font-size: 7.8pt; font-weight: 800; color: var(--lime-bright); margin-bottom: 2px;">¿La buena noticia?</div>
-          <p style="font-size: 7.2pt; color: #e2e8f0; line-height: 1.35;">
-            Cualquiera de estos problemas se puede solucionar en semanas con software a tu medida. Sin enredos.
-          </p>
-        </div>
+      <!-- Gráfico panorámico superior en paneles 5 y 6 -->
+      <div class="inside-top-wave">
+        ${insideWaveBase64 ? `<img src="${insideWaveBase64}" alt="Wave Skyline">` : ''}
       </div>
 
-      <!-- PANEL 5: La Solución / 5 Líneas de Servicio Oficiales (Image 2 Banner) -->
-      <div class="panel">
-        <span class="badge badge-lime">TECNOLOGÍA A TU MEDIDA</span>
-        <h2 class="panel-title">Lo Que Hacemos Por Ti</h2>
-        <div class="panel-subtitle">5 líneas de solución oficiales (Banner M&M):</div>
+      <!-- Insignia en Diamante sobre el pliegue: "DIAGNÓSTICO 100% GRATIS" -->
+      <div class="inside-diamond-badge">
+        ${badgeDiamondBase64 ? `<img src="${badgeDiamondBase64}" alt="Diagnóstico 100% Gratis">` : ''}
+      </div>
 
-        <!-- Service 1 -->
-        <div class="service-card">
-          <div class="service-icon-badge">&lt;/&gt;</div>
-          <div class="service-body">
+      <!-- PANEL 4: Nuestras Soluciones (Izquierda - 100mm) -->
+      <div class="panel" style="z-index: 2;">
+        <h2 class="section-title">Nuestras Soluciones</h2>
+        <p class="intro-text">
+          Herramientas digitales diseñadas para resolver cuellos de botella y potenciar tu operación diaria:
+        </p>
+
+        <div class="bullet-item">
+          <div class="bullet-box"></div>
+          <div class="bullet-body">
             <h4>Software a la Medida & ERPs</h4>
-            <p>Sistemas que controlan inventarios, órdenes y facturación adaptados con precisión a tu operación.</p>
+            <p>Control integral de inventarios, pedidos y facturación adaptado con precisión milimétrica.</p>
           </div>
         </div>
 
-        <!-- Service 2 -->
-        <div class="service-card">
-          <div class="service-icon-badge">📱</div>
-          <div class="service-body">
-            <h4>Aplicativos Móviles (iOS & Android)</h4>
-            <p>Apps nativas y fluidas para que tus clientes compren o tu equipo de campo opere desde cualquier lugar.</p>
+        <div class="bullet-item">
+          <div class="bullet-box"></div>
+          <div class="bullet-body">
+            <h4>Aplicativos Móviles & Web</h4>
+            <p>Plataformas intuitivas y fluidas que conectan con tus clientes y convierten visitantes en ventas.</p>
           </div>
         </div>
 
-        <!-- Service 3 -->
-        <div class="service-card">
-          <div class="service-icon-badge">🛡️</div>
-          <div class="service-body">
-            <h4>Sitios Web Profesionales & E-Comm</h4>
-            <p>Plataformas ultrarrápidas con pasarelas de pago que convierten visitantes en clientes recurrentes.</p>
+        <div class="bullet-item">
+          <div class="bullet-box"></div>
+          <div class="bullet-body">
+            <h4>Automatización & WhatsApp AI</h4>
+            <p>Atención 24/7 y lectura automática de órdenes para eliminar tareas manuales repetitivas.</p>
           </div>
         </div>
 
-        <!-- Service 4 -->
-        <div class="service-card">
-          <div class="service-icon-badge">🧠</div>
-          <div class="service-body">
-            <h4>Inteligencia Artificial & WhatsApp</h4>
-            <p>Agentes 24/7 que cierran ventas, atienden consultas y automatizan cotizaciones sin descanso.</p>
-          </div>
-        </div>
+        <div class="bottom-angled-shape-p1"></div>
+      </div>
 
-        <!-- Service 5 -->
-        <div class="service-card">
-          <div class="service-icon-badge">🏠</div>
-          <div class="service-body">
-            <h4>Domótica & Internet de las Cosas</h4>
-            <p>Telemetría y control remoto de sensores y maquinaria física conectados directamente a tu software.</p>
-          </div>
-        </div>
+      <!-- PANEL 5: ¿Por Qué Elegirnos? (Centro - 100mm) -->
+      <div class="panel" style="z-index: 2; justify-content: flex-end;">
+        <div style="margin-top: auto; padding-top: 140px;">
+          <h2 class="section-title">¿Por Qué Elegirnos?</h2>
 
-        <!-- Laptop Dashboard Preview -->
-        <div class="laptop-preview-card">
-          ${laptopBase64 ? `<img src="${laptopBase64}" alt="Dashboard Analytics M&M">` : ''}
-          <div class="laptop-caption">Dashboards intuitivos diseñados para tomar decisiones en tiempo real</div>
+          <div class="bullet-item">
+            <div class="bullet-box"></div>
+            <div class="bullet-body">
+              <p style="font-size: 8pt; font-weight: 600; color: var(--text-head);">
+                Presupuesto 100% cerrado y sin sobrecostos ocultos.
+              </p>
+            </div>
+          </div>
+
+          <div class="bullet-item">
+            <div class="bullet-box"></div>
+            <div class="bullet-body">
+              <p style="font-size: 8pt; font-weight: 600; color: var(--text-head);">
+                Entregables funcionales cada 15 días con pruebas reales.
+              </p>
+            </div>
+          </div>
+
+          <div class="bullet-item">
+            <div class="bullet-box"></div>
+            <div class="bullet-body">
+              <p style="font-size: 8pt; font-weight: 600; color: var(--text-head);">
+                Código 100% propio y trato directo con ingenieros senior.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- PANEL 6: El Siguiente Paso / Gran Llamado a la Acción (Derecha - 97mm) -->
-      <div class="panel">
-        <span class="badge badge-blue">EL SIGUIENTE PASO</span>
-        <h2 class="panel-title">¿Y Si Empezamos Hoy?</h2>
-        <div class="panel-subtitle">Un proceso transparente en 3 pasos sencillos:</div>
-
-        <!-- Step 1 -->
-        <div class="card">
-          <div class="card-lime-pill"></div>
-          <div class="card-content">
-            <div class="card-header-flex">
-              <span class="card-num">PASO 1</span>
-              <span class="card-title">Café Diagnóstico (30 Min)</span>
-            </div>
-            <p class="card-desc">Nos cuentas tu problema o idea sin palabras raras. Queremos entender tu negocio.</p>
-          </div>
-        </div>
-
-        <!-- Step 2 -->
-        <div class="card">
-          <div class="card-lime-pill"></div>
-          <div class="card-content">
-            <div class="card-header-flex">
-              <span class="card-num">PASO 2</span>
-              <span class="card-title">Hoja de Ruta en 48 Horas</span>
-            </div>
-            <p class="card-desc">Recibes el plan exacto de cómo construirlo y una cotización cerrada en pesos colombianos.</p>
-          </div>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="card">
-          <div class="card-lime-pill"></div>
-          <div class="card-content">
-            <div class="card-header-flex">
-              <span class="card-num">PASO 3</span>
-              <span class="card-title">Entregas Cada 15 Días</span>
-            </div>
-            <p class="card-desc">Ves y pruebas avances funcionales cada dos semanas con visibilidad y control total.</p>
-          </div>
-        </div>
-
-        <!-- Gran CTA Box (from Brochure Reference 1) -->
-        <div style="background: var(--navy); border-radius: 10px; padding: 12px; color: white; margin-top: auto; border-top: 3px solid var(--lime); text-align: center;">
-          <span class="diamond-badge-pill" style="margin-bottom: 6px;">DIAGNÓSTICO 100% GRATIS</span>
-          <h4 style="font-size: 10pt; font-weight: 900; color: white; margin-bottom: 4px;">¿HABLAMOS HOY?</h4>
-          <p style="font-size: 7.2pt; color: #e2e8f0; line-height: 1.35; margin-bottom: 8px;">
-            No te quedes con la duda de si tu problema tiene solución. Escríbenos directamente por WhatsApp o correo. Te asesoramos con total cercanía.
+      <!-- PANEL 6: Hablemos Hoy (Derecha - 97mm) -->
+      <div class="panel" style="z-index: 2; justify-content: flex-end;">
+        <div style="margin-top: auto; padding-top: 140px;">
+          <h2 class="section-title">Hablemos Hoy</h2>
+          <p class="intro-text" style="margin-bottom: 14px;">
+            ¿Tienes una idea o un proceso que quieres mejorar? Agenda una sesión diagnóstica de 30 minutos sin costo. Te entregamos tu hoja de ruta técnica y cotización fija en 48 horas.
           </p>
-          <a href="mailto:info@mmtechhouse.co" style="display: block; background: var(--lime); color: var(--navy-dark); font-size: 7.4pt; font-weight: 900; padding: 7px 10px; border-radius: 6px; text-decoration: none; margin-bottom: 6px;">
+
+          <a href="mailto:info@mmtechhouse.co" style="display: block; background: var(--navy); color: white; text-align: center; text-decoration: none; font-size: 7.5pt; font-weight: 800; padding: 9px 12px; border-radius: 6px; margin-bottom: 12px;">
             ✉ info@mmtechhouse.co • mmtechhouse.co
           </a>
-          <div style="font-size: 6.8pt; color: #94a3b8; font-weight: 700;">
-            M&M TECH HOUSE S.A.S. • «Tecnología simple y a tu medida»
+
+          <div style="font-size: 7.2pt; color: var(--text-body); text-align: center;">
+            <strong style="color: var(--navy);">M&M TECH HOUSE S.A.S.</strong><br>
+            <span style="color: var(--tech-blue); font-weight: 700;">«Tecnología simple y a tu medida»</span>
           </div>
         </div>
       </div>
