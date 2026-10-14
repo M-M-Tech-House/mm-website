@@ -19,7 +19,8 @@ const socialLinks = [
 const quickLinks = [
   { name: "Nuestra Casa", href: "#" },
   { name: "Proyectos", href: "#proceso" },
-  { name: "Brochure de Servicios (PDF)", href: "/Brochure_Servicios_MM_Tech_House.pdf" },
+  { name: "Brochure Tríptico Comercial (PDF)", href: "/Triptico_Brochure_MM_Tech_House.pdf" },
+  { name: "Dossier de Servicios Completo (PDF)", href: "/Brochure_Servicios_MM_Tech_House.pdf" },
   { name: "Mentoría PoC Gratuita", href: "/mentoria" },
   { name: "Descargar Programa PoC (PDF)", href: "/Programa_Mentoria_PoC_MM_Tech_House.pdf" },
   { name: "Contacto", href: "#contacto" },
