@@ -595,7 +595,7 @@ function generateCorporateBrochurePDF() {
 
     y += scH + 6.0;
 
-    // Security & Quality Banner (Generous height 14.5mm, beautifully centered vertically!)
+    // Security & Quality Banner (Generous height 14.5mm, perfectly padded and bounded!)
     const secH = 14.5;
     doc.setFillColor(...COLOR_CARD_BG);
     doc.setDrawColor(...COLOR_PRIMARY);
@@ -604,17 +604,19 @@ function generateCorporateBrochurePDF() {
 
     // Inner left accent pill
     doc.setFillColor(...COLOR_PRIMARY);
-    doc.roundedRect(marginX + 1.2, y + 2.0, 2.8, secH - 4.0, 1.4, 1.4, 'F');
+    doc.roundedRect(marginX + 1.2, y + 2.2, 2.6, secH - 4.4, 1.3, 1.3, 'F');
 
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(8.4);
+    doc.setFontSize(8.3);
     doc.setTextColor(...COLOR_PRIMARY);
-    doc.text('COMPROMISO DE SEGURIDAD & ESTÁNDARES INTERNACIONALES:', marginX + 8, y + 5.2);
+    doc.text('COMPROMISO DE SEGURIDAD & ESTÁNDARES INTERNACIONALES:', marginX + 7.5, y + 5.3);
 
     doc.setFont(FONT_NAME, 'normal');
-    doc.setFontSize(8.0);
+    doc.setFontSize(7.7);
     doc.setTextColor(...COLOR_BODY);
-    doc.text('Auditoría continua de código, cifrado TLS/SSL en tránsito y reposo, y cumplimiento estricto de la Ley 1581 de Protección de Datos Personales.', marginX + 8, y + 10.2);
+    const secText = 'Auditoría continua de código, cifrado TLS/SSL en tránsito y reposo, y cumplimiento de la Ley 1581 de Protección de Datos.';
+    const secLines = doc.splitTextToSize(secText, contentWidth - 15);
+    doc.text(secLines, marginX + 7.5, y + 10.1);
   }
 
   // ==========================================
