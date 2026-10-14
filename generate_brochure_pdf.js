@@ -31,25 +31,23 @@ function generateCorporateBrochurePDF() {
   }
 
   const FONT_NAME = hasMontserrat ? 'Montserrat' : 'helvetica';
-  doc.setLineHeightFactor(1.32);
+  
+  // Line height factor 1.38 for maximum clarity, generous breathing room and zero overlaps
+  doc.setLineHeightFactor(1.38);
 
   const pageWidth = 215.9;
   const pageHeight = 279.4;
-  const marginX = 16;
-  const marginTop = 18;
-  const marginBottom = 18;
-  const contentWidth = pageWidth - (marginX * 2); // 183.9 mm
+  const marginX = 18;
+  const contentWidth = pageWidth - (marginX * 2); // 179.9 mm
 
   // Corporate Brand Colors (M&M TECH HOUSE)
   const COLOR_PRIMARY = [38, 65, 100];       // #264164 Deep Navy
   const COLOR_ACCENT = [69, 123, 179];       // #457bb3 Tech Blue
-  const COLOR_CYAN = [42, 161, 187];         // #2aa1bb Vibrant Cyan/Teal
-  const COLOR_DARK = [15, 23, 42];           // #0f172a Headings
-  const COLOR_BODY = [51, 65, 85];           // #334155 Slate Text
+  const COLOR_DARK = [15, 23, 42];           // #0f172a Deep Slate Headings
+  const COLOR_BODY = [51, 65, 85];           // #334155 Clear Dark Slate Text
   const COLOR_MUTED = [100, 116, 139];       // #64748b Muted Gray
   const COLOR_BORDER = [226, 232, 240];      // #e2e8f0 Card Border
-  const COLOR_CARD_BG = [248, 250, 252];     // #f8fafc Light Card
-  const COLOR_CARD_HOVER = [241, 245, 249];  // #f1f5f9
+  const COLOR_CARD_BG = [248, 250, 252];     // #f8fafc Soft Light Card
   const COLOR_SUCCESS = [16, 185, 129];      // #10b981 Emerald
   const COLOR_WHITE = [255, 255, 255];
 
@@ -60,66 +58,65 @@ function generateCorporateBrochurePDF() {
     logoBase64 = 'data:image/png;base64,' + fs.readFileSync(logoPath).toString('base64');
   }
 
-  // Helper function to draw running header on pages 2-4
-  function drawRunningHeader(pageIndex, sectionTitle) {
+  // Running Header on Pages 2, 3 and 4
+  function drawRunningHeader(sectionTitle) {
     // Top colored brand bars
     doc.setFillColor(...COLOR_PRIMARY);
-    doc.rect(0, 0, pageWidth, 4, 'F');
+    doc.rect(0, 0, pageWidth, 4.5, 'F');
     doc.setFillColor(...COLOR_ACCENT);
-    doc.rect(0, 4, pageWidth, 1.2, 'F');
+    doc.rect(0, 4.5, pageWidth, 1.2, 'F');
 
-    // Header container
     const hY = 9.5;
     if (logoBase64) {
-      const imgW = 12;
-      const imgH = 12 / 1.37;
+      const imgW = 14;
+      const imgH = 14 / 1.37; // ~10.2 mm
       doc.addImage(logoBase64, 'PNG', marginX, hY, imgW, imgH, undefined, 'FAST');
     }
 
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(9.5);
+    doc.setFontSize(10.5);
     doc.setTextColor(...COLOR_PRIMARY);
-    doc.text('M&M TECH HOUSE S.A.S.', marginX + 15, hY + 4.2);
+    doc.text('M&M TECH HOUSE S.A.S.', marginX + 17, hY + 4.8);
 
     doc.setFont(FONT_NAME, 'normal');
-    doc.setFontSize(6.8);
+    doc.setFontSize(7.8);
     doc.setTextColor(...COLOR_MUTED);
-    doc.text('NIT: 901363776-2 • Portafolio de Servicios Tecnológicos', marginX + 15, hY + 8);
+    doc.text('NIT: 901363776-2 • Portafolio Corporativo de Servicios', marginX + 17, hY + 9.2);
 
     // Section Pill on right
     doc.setFillColor(...COLOR_CARD_BG);
     doc.setDrawColor(...COLOR_BORDER);
-    doc.setLineWidth(0.3);
+    doc.setLineWidth(0.35);
     const pillText = sectionTitle.toUpperCase();
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(6.5);
-    const pillW = doc.getTextWidth(pillText) + 8;
+    doc.setFontSize(7.5);
+    const pillW = doc.getTextWidth(pillText) + 9;
     const pillX = pageWidth - marginX - pillW;
-    doc.roundedRect(pillX, hY + 1.2, pillW, 6.2, 1.5, 1.5, 'FD');
+    doc.roundedRect(pillX, hY + 1.2, pillW, 7.2, 1.5, 1.5, 'FD');
 
     doc.setTextColor(...COLOR_ACCENT);
-    doc.text(pillText, pillX + 4, hY + 5.3);
+    doc.text(pillText, pillX + 4.5, hY + 6.0);
 
     // Separator line
     doc.setDrawColor(...COLOR_BORDER);
-    doc.setLineWidth(0.3);
-    doc.line(marginX, hY + 11.5, pageWidth - marginX, hY + 11.5);
+    doc.setLineWidth(0.35);
+    doc.line(marginX, hY + 13, pageWidth - marginX, hY + 13);
   }
 
-  // Helper function to draw running footer on all pages
+  // Running Footer on all pages
   function drawRunningFooter(pageIndex, totalPages) {
     const footerY = pageHeight - 11;
 
     doc.setDrawColor(...COLOR_BORDER);
-    doc.setLineWidth(0.3);
+    doc.setLineWidth(0.35);
     doc.line(marginX, footerY - 3, pageWidth - marginX, footerY - 3);
 
-    // Decorative colored bar at bottom
+    // Bottom brand bar
     doc.setFillColor(...COLOR_PRIMARY);
     doc.rect(0, pageHeight - 2.5, pageWidth, 2.5, 'F');
 
     doc.setFont(FONT_NAME, 'normal');
-    doc.setFontSize(6.5);
+    doc.setFontSize(7.8);
     doc.setTextColor(...COLOR_MUTED);
     doc.text(
       'M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • Socorro, plan 554, MZ 101 LT 3, Cartagena Bolivar • info@mmtechhouse.co • mmtechhouse.co',
@@ -128,7 +125,7 @@ function generateCorporateBrochurePDF() {
     );
 
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(7);
+    doc.setFontSize(8.0);
     doc.setTextColor(...COLOR_PRIMARY);
     doc.text(`Página ${pageIndex} de ${totalPages}`, pageWidth - marginX, footerY + 1.5, { align: 'right' });
   }
@@ -139,148 +136,148 @@ function generateCorporateBrochurePDF() {
   function renderPage1() {
     let y = 0;
 
-    // Top Brand Bars
+    // Top Brand Accent Bars
     doc.setFillColor(...COLOR_PRIMARY);
     doc.rect(0, 0, pageWidth, 5.5, 'F');
     doc.setFillColor(...COLOR_ACCENT);
     doc.rect(0, 5.5, pageWidth, 1.5, 'F');
 
     // Header
-    const headY = 12;
+    const headY = 11;
     if (logoBase64) {
-      const imgW = 19;
-      const imgH = 19 / 1.37; // ~13.8 mm
+      const imgW = 20;
+      const imgH = 20 / 1.37; // ~14.6 mm
       doc.addImage(logoBase64, 'PNG', marginX, headY, imgW, imgH, undefined, 'FAST');
     }
 
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(13);
+    doc.setFontSize(13.5);
     doc.setTextColor(...COLOR_PRIMARY);
-    doc.text('M&M TECH HOUSE S.A.S.', marginX + 23, headY + 5);
+    doc.text('M&M TECH HOUSE S.A.S.', marginX + 24, headY + 5.5);
 
     doc.setFont(FONT_NAME, 'normal');
-    doc.setFontSize(7.5);
+    doc.setFontSize(8.0);
     doc.setTextColor(...COLOR_MUTED);
-    doc.text('NIT: 901363776-2 • Domicilio: Cartagena de Indias, Bolívar, Colombia', marginX + 23, headY + 9.5);
-    doc.text('Desarrollo de Software, Inteligencia Artificial & Transformación Digital', marginX + 23, headY + 13.5);
+    doc.text('NIT: 901363776-2 • Sede Principal: Cartagena de Indias, Bolívar, Colombia', marginX + 24, headY + 10.5);
+    doc.text('Ingeniería de Software, Inteligencia Artificial & Transformación Digital', marginX + 24, headY + 14.8);
 
-    // Badge Right
+    // Reference Code Badge on the right
     doc.setFillColor(...COLOR_CARD_BG);
     doc.setDrawColor(...COLOR_BORDER);
-    doc.setLineWidth(0.3);
-    doc.roundedRect(pageWidth - marginX - 52, headY + 1, 52, 13, 2, 2, 'FD');
+    doc.setLineWidth(0.35);
+    doc.roundedRect(pageWidth - marginX - 52, headY + 1.5, 52, 14, 2, 2, 'FD');
 
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(6.5);
+    doc.setFontSize(7.5);
     doc.setTextColor(...COLOR_ACCENT);
-    doc.text('DOSSIER COMERCIAL', pageWidth - marginX - 48, headY + 5.5);
+    doc.text('DOSSIER COMERCIAL', pageWidth - marginX - 48, headY + 6.5);
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(8.0);
+    doc.setFontSize(8.8);
     doc.setTextColor(...COLOR_DARK);
-    doc.text('BROCHURE-CORP-2026', pageWidth - marginX - 48, headY + 10.5);
+    doc.text('BROCHURE-CORP-2026', pageWidth - marginX - 48, headY + 12.0);
 
     // Separator line
     doc.setDrawColor(...COLOR_BORDER);
-    doc.setLineWidth(0.35);
-    doc.line(marginX, headY + 17, pageWidth - marginX, headY + 17);
+    doc.setLineWidth(0.4);
+    doc.line(marginX, headY + 18.5, pageWidth - marginX, headY + 18.5);
 
-    y = headY + 23;
+    y = headY + 25.5;
 
     // Eyebrow Tag Pill
-    const tagText = 'SOLUCIONES DIGITALES DE ALTO RENDIMIENTO';
+    const tagText = 'SOLUCIONES DIGITALES DE ALTO IMPACTO';
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(7);
-    const tagW = doc.getTextWidth(tagText) + 10;
+    doc.setFontSize(7.8);
+    const tagW = doc.getTextWidth(tagText) + 12;
     doc.setFillColor(...COLOR_PRIMARY);
-    doc.roundedRect((pageWidth - tagW) / 2, y, tagW, 5.5, 1.2, 1.2, 'F');
+    doc.roundedRect((pageWidth - tagW) / 2, y, tagW, 6.2, 1.5, 1.5, 'F');
     doc.setTextColor(...COLOR_WHITE);
-    doc.text(tagText, pageWidth / 2, y + 3.8, { align: 'center' });
+    doc.text(tagText, pageWidth / 2, y + 4.3, { align: 'center' });
 
-    y += 9.5;
+    y += 11.5;
 
     // Big Main Title
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(19);
+    doc.setFontSize(19.0);
     doc.setTextColor(...COLOR_PRIMARY);
     doc.text('PORTAFOLIO INTEGRAL DE SERVICIOS', pageWidth / 2, y, { align: 'center' });
 
-    y += 6.5;
-    doc.setFontSize(11);
+    y += 6.8;
+    doc.setFontSize(11.5);
     doc.setTextColor(...COLOR_ACCENT);
     doc.text('Tecnología simple, escalable y a la medida de tu empresa', pageWidth / 2, y, { align: 'center' });
 
-    y += 6.0;
+    y += 6.5;
 
-    // Subtitle / Mission statement paragraph
+    // Hero Mission Statement Paragraph (9.0pt, comfortable line height)
     doc.setFont(FONT_NAME, 'normal');
-    doc.setFontSize(8.2);
+    doc.setFontSize(9.0);
     doc.setTextColor(...COLOR_BODY);
-    const heroDesc = 'En M&M Tech House transformamos la complejidad técnica en herramientas de software transparentes, rápidas y rentables. No imponemos licencias rígidas ni plantillas genéricas: diseñamos y construimos sistemas propietarios adaptados con precisión al flujo operacional de tu organización.';
-    const heroLines = doc.splitTextToSize(heroDesc, contentWidth - 10);
+    const heroDesc = 'En M&M Tech House transformamos la complejidad técnica en herramientas de software transparentes, rápidas y rentables. Diseñamos y construimos sistemas propietarios adaptados con precisión al flujo operacional de tu organización, sin licencias rígidas ni ataduras tecnológicas.';
+    const heroLines = doc.splitTextToSize(heroDesc, contentWidth - 8);
     doc.text(heroLines, pageWidth / 2, y, { align: 'center' });
 
-    y += (heroLines.length * 4.2) + 6.0;
+    y += (heroLines.length * 4.6) + 6.0;
 
     // Quiénes Somos Card
-    const qsH = 43;
+    const qsH = 47;
     doc.setFillColor(...COLOR_CARD_BG);
     doc.setDrawColor(...COLOR_PRIMARY);
-    doc.setLineWidth(0.4);
+    doc.setLineWidth(0.45);
     doc.roundedRect(marginX, y, contentWidth, qsH, 2.5, 2.5, 'FD');
 
-    // Left Accent Bar
+    // Left Accent Pillar
     doc.setFillColor(...COLOR_PRIMARY);
-    doc.rect(marginX, y, 3.2, qsH, 'F');
+    doc.rect(marginX, y, 3.5, qsH, 'F');
 
     // Inside Quiénes Somos
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(9.5);
+    doc.setFontSize(10.5);
     doc.setTextColor(...COLOR_PRIMARY);
-    doc.text('¿QUIÉNES SOMOS & CUÁL ES NUESTRO ENFOQUE?', marginX + 8, y + 6.5);
+    doc.text('¿QUIÉNES SOMOS & CUÁL ES NUESTRO ENFOQUE?', marginX + 8, y + 7.5);
 
     doc.setFont(FONT_NAME, 'normal');
-    doc.setFontSize(7.6);
+    doc.setFontSize(8.6);
     doc.setTextColor(...COLOR_BODY);
     const qsText1 = 'Somos una compañía colombiana de ingeniería de software con sede principal en Cartagena de Indias, especializada en el desarrollo de software a medida, inteligencia artificial aplicada, aplicaciones móviles y modernización de procesos empresariales.';
     const qsLines1 = doc.splitTextToSize(qsText1, contentWidth - 14);
-    doc.text(qsLines1, marginX + 8, y + 12);
+    doc.text(qsLines1, marginX + 8, y + 13.5);
 
-    const qsText2 = 'Nuestra filosofía es clara: "Tecnología sin dolores de cabeza". Asumimos toda la carga de arquitectura, seguridad y despliegue para que los líderes empresariales puedan enfocarse enteramente en vender, crecer y atender a sus clientes con la tranquilidad de contar con un aliado tecnológico leal y resolutivo.';
+    const qsText2 = 'Nuestra filosofía es "Tecnología sin dolores de cabeza". Asumimos toda la carga de arquitectura, seguridad y despliegue para que los líderes empresariales puedan enfocarse enteramente en vender, crecer y atender a sus clientes con la tranquilidad de contar con un aliado tecnológico senior y resolutivo.';
     const qsLines2 = doc.splitTextToSize(qsText2, contentWidth - 14);
-    doc.text(qsLines2, marginX + 8, y + 25);
+    doc.text(qsLines2, marginX + 8, y + 27.5);
 
     // Fast Stats inside card bottom
-    const statBoxY = y + qsH - 9;
+    const statBoxY = y + qsH - 5.5;
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(6.8);
+    doc.setFontSize(7.8);
     doc.setTextColor(...COLOR_ACCENT);
-    doc.text('EXPERIENCIA TÉCNICA SENIOR', marginX + 8, statBoxY);
-    doc.text('ENTREGAS EN SPRINTS DE 2 SEMANAS', marginX + 68, statBoxY);
-    doc.text('CÓDIGO 100% PROPIEDAD DEL CLIENTE', marginX + 130, statBoxY);
+    doc.text('• CÓDIGO 100% PROPIEDAD DEL CLIENTE', marginX + 8, statBoxY);
+    doc.text('• SPRINTS QUINCENALES FUNCIONALES', marginX + 75, statBoxY);
+    doc.text('• SOPORTE TÉCNICO DIRECTO', marginX + 136, statBoxY);
 
-    y += qsH + 7;
+    y += qsH + 8.5;
 
     // Section Headline: 4 Pilares de Valor
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(10.5);
+    doc.setFontSize(11.0);
     doc.setTextColor(...COLOR_PRIMARY);
     doc.text('NUESTROS 4 PILARES DE CONFIANZA & VALOR EMPRESARIAL', marginX, y);
 
     doc.setDrawColor(...COLOR_ACCENT);
     doc.setLineWidth(0.8);
-    doc.line(marginX, y + 2, marginX + 38, y + 2);
+    doc.line(marginX, y + 2.2, marginX + 42, y + 2.2);
 
-    y += 7;
+    y += 7.5;
 
-    // 4 Value Pillars in a 2x2 Grid
-    const cardW = (contentWidth - 6) / 2; // ~88.9 mm
-    const cardH = 34;
+    // 4 Value Pillars in a 2x2 Grid (8.5pt text, generous cards)
+    const cardW = (contentWidth - 6) / 2; // ~86.9 mm
+    const cardH = 37;
 
     const pillars = [
       {
         num: '01',
         title: 'Propiedad Intelectual 100% Tuya',
-        desc: 'El cliente es el propietario absoluto de la base de código, repositorios y accesos a servidores cloud. Cero ataduras contractuales ni secuestro tecnológico.',
+        desc: 'El cliente es el propietario absoluto del código fuente, repositorios y accesos a servidores cloud. Cero ataduras contractuales ni retención tecnológica.',
       },
       {
         num: '02',
@@ -295,7 +292,7 @@ function generateCorporateBrochurePDF() {
       {
         num: '04',
         title: 'Garantía Técnica & Metodología Ágil',
-        desc: 'Entregables funcionales cada dos semanas para que pruebes los avances reales. Garantía de estabilidad y soporte continuo tras el lanzamiento.',
+        desc: 'Entregables funcionales cada dos semanas para validar avances reales. Garantía de estabilidad operativa y soporte continuo tras el lanzamiento.',
       },
     ];
 
@@ -303,531 +300,466 @@ function generateCorporateBrochurePDF() {
       const col = idx % 2;
       const row = Math.floor(idx / 2);
       const px = marginX + (col * (cardW + 6));
-      const py = y + (row * (cardH + 5));
+      const py = y + (row * (cardH + 5.5));
 
       doc.setFillColor(...COLOR_CARD_BG);
       doc.setDrawColor(...COLOR_BORDER);
-      doc.setLineWidth(0.3);
+      doc.setLineWidth(0.35);
       doc.roundedRect(px, py, cardW, cardH, 2, 2, 'FD');
 
       // Top colored highlight inside small card
       doc.setFillColor(...(idx === 0 || idx === 3 ? COLOR_PRIMARY : COLOR_ACCENT));
-      doc.rect(px, py, cardW, 1.8, 'F');
+      doc.rect(px, py, cardW, 2.0, 'F');
 
       // Number badge
       doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(8);
+      doc.setFontSize(9.0);
       doc.setTextColor(...COLOR_ACCENT);
-      doc.text(p.num, px + 5, py + 7.5);
+      doc.text(p.num, px + 5, py + 8.5);
 
       // Title
       doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(8);
+      doc.setFontSize(8.8);
       doc.setTextColor(...COLOR_DARK);
-      doc.text(p.title, px + 14, py + 7.5);
+      doc.text(p.title, px + 15, py + 8.5);
 
-      // Desc
+      // Desc (8.4pt, clean line height)
       doc.setFont(FONT_NAME, 'normal');
-      doc.setFontSize(6.8);
+      doc.setFontSize(8.4);
       doc.setTextColor(...COLOR_BODY);
       const pLines = doc.splitTextToSize(p.desc, cardW - 10);
-      doc.text(pLines, px + 5, py + 12.5);
+      doc.text(pLines, px + 5, py + 14.5);
     });
 
-    y += (cardH * 2) + 12;
+    y += (cardH * 2) + 12.5;
 
-    // Bottom Quick Banner
+    // Bottom Quick Banner (8.0pt)
     doc.setFillColor(...COLOR_PRIMARY);
-    doc.roundedRect(marginX, y, contentWidth, 11, 2, 2, 'F');
+    doc.roundedRect(marginX, y, contentWidth, 12, 2, 2, 'F');
 
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(7.2);
+    doc.setFontSize(8.0);
     doc.setTextColor(...COLOR_WHITE);
-    doc.text('SERVICIOS INTEGRALES DISPONIBLES EN ESTE DOSSIER:', marginX + 6, y + 4.5);
+    doc.text('SERVICIOS INTEGRALES DISPONIBLES EN ESTE DOSSIER:', marginX + 6, y + 4.8);
 
     doc.setFont(FONT_NAME, 'normal');
-    doc.setFontSize(6.8);
+    doc.setFontSize(7.8);
     doc.setTextColor(220, 235, 250);
-    doc.text('• Software a la Medida  • Sitios Web & E-Commerce  • Apps Móviles (iOS/Android)  • Inteligencia Artificial  • IoT & Domótica  • Mentoría PoC', marginX + 6, y + 8.5);
+    doc.text('• Software a la Medida  • Sitios Web & E-Commerce  • Apps Móviles (iOS/Android)  • Inteligencia Artificial  • IoT & Domótica  • Mentoría PoC', marginX + 6, y + 9.2);
+  }
+
+  // ==========================================
+  // SHARED SERVICE CARD DRAWER (PAGES 2 & 3)
+  // Large, spacious, fully legible (8.5pt body, 8.2pt deliverables)
+  // ==========================================
+  const scH = 65;
+  function drawSpaciousServiceCard(startY, num, title, subtitle, problemSolution, deliverables, techList) {
+    doc.setFillColor(...COLOR_CARD_BG);
+    doc.setDrawColor(...COLOR_BORDER);
+    doc.setLineWidth(0.4);
+    doc.roundedRect(marginX, startY, contentWidth, scH, 2.5, 2.5, 'FD');
+
+    // Left Accent Pillar
+    doc.setFillColor(...COLOR_PRIMARY);
+    doc.rect(marginX, startY, 3.5, scH, 'F');
+
+    // Number badge & Title
+    doc.setFillColor(...COLOR_PRIMARY);
+    doc.roundedRect(marginX + 7, startY + 5.5, 13, 6.8, 1, 1, 'F');
+    doc.setFont(FONT_NAME, 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(...COLOR_WHITE);
+    doc.text(num, marginX + 13.5, startY + 10.3, { align: 'center' });
+
+    doc.setFont(FONT_NAME, 'bold');
+    doc.setFontSize(11.5);
+    doc.setTextColor(...COLOR_DARK);
+    doc.text(title, marginX + 23, startY + 10.5);
+
+    // Subtitle Tag
+    doc.setFont(FONT_NAME, 'bold');
+    doc.setFontSize(8.0);
+    doc.setTextColor(...COLOR_ACCENT);
+    doc.text(subtitle.toUpperCase(), marginX + 23, startY + 15.2);
+
+    // Left Column: Propuesta de Valor & Solución (Width: 104 mm)
+    const col1W = 104;
+    doc.setFont(FONT_NAME, 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(...COLOR_PRIMARY);
+    doc.text('Propuesta de Valor & Solución:', marginX + 7, startY + 22.0);
+
+    doc.setFont(FONT_NAME, 'normal');
+    doc.setFontSize(8.5);
+    doc.setTextColor(...COLOR_BODY);
+    const probLines = doc.splitTextToSize(problemSolution, col1W);
+    doc.text(probLines, marginX + 7, startY + 27.2);
+
+    // Vertical subtle separator
+    doc.setDrawColor(...COLOR_BORDER);
+    doc.setLineWidth(0.35);
+    doc.line(marginX + col1W + 11, startY + 18, marginX + col1W + 11, startY + scH - 6);
+
+    // Right Column: Entregables Clave Incluidos (Width: 55 mm)
+    const col2X = marginX + col1W + 15;
+    const col2W = contentWidth - col1W - 20;
+
+    doc.setFont(FONT_NAME, 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(...COLOR_PRIMARY);
+    doc.text('Entregables Clave Incluidos:', col2X, startY + 22.0);
+
+    let entY = startY + 27.2;
+    deliverables.forEach((item) => {
+      doc.setFillColor(...COLOR_SUCCESS);
+      doc.circle(col2X + 1.8, entY - 1.1, 1.0, 'F');
+      doc.setFont(FONT_NAME, 'normal');
+      doc.setFontSize(8.2);
+      doc.setTextColor(...COLOR_DARK);
+      const itemLines = doc.splitTextToSize(item, col2W - 5);
+      doc.text(itemLines, col2X + 5.5, entY);
+      entY += (itemLines.length * 3.8) + 1.6;
+    });
+
+    // Bottom Tech Stack Bar inside Card
+    const techY = startY + scH - 5.5;
+    doc.setFont(FONT_NAME, 'bold');
+    doc.setFontSize(8.0);
+    doc.setTextColor(...COLOR_MUTED);
+    doc.text('TECNOLOGÍAS:', marginX + 7, techY);
+
+    doc.setFont(FONT_NAME, 'bold');
+    doc.setFontSize(8.2);
+    doc.setTextColor(...COLOR_ACCENT);
+    doc.text(techList, marginX + 35, techY);
   }
 
   // ==========================================
   // PAGE 2: SERVICIOS CORE (SOFTWARE, WEB, APPS)
   // ==========================================
   function renderPage2() {
-    let y = 26;
+    let y = 25;
 
     // Section Headline
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(13);
+    doc.setFontSize(13.0);
     doc.setTextColor(...COLOR_PRIMARY);
     doc.text('SERVICIOS CORE: INGENIERÍA & DESARROLLO DIGITAL', marginX, y);
 
     doc.setFont(FONT_NAME, 'normal');
-    doc.setFontSize(7.6);
+    doc.setFontSize(8.5);
     doc.setTextColor(...COLOR_MUTED);
-    doc.text('Soluciones diseñadas desde cero para optimizar operaciones reales, vender más y garantizar control total.', marginX, y + 4.5);
+    doc.text('Soluciones diseñadas desde cero para optimizar operaciones reales, vender más y garantizar control total.', marginX, y + 5.2);
 
-    y += 9;
-
-    // Service Card 1: Software a la Medida
-    const scH = 61;
-    function drawDetailedServiceCard(startY, num, title, subtitle, problem, solution, deliverables, techList) {
-      doc.setFillColor(...COLOR_CARD_BG);
-      doc.setDrawColor(...COLOR_BORDER);
-      doc.setLineWidth(0.35);
-      doc.roundedRect(marginX, startY, contentWidth, scH, 2.5, 2.5, 'FD');
-
-      // Left Accent Pillar
-      doc.setFillColor(...COLOR_PRIMARY);
-      doc.rect(marginX, startY, 3, scH, 'F');
-
-      // Number badge & Title
-      doc.setFillColor(...COLOR_PRIMARY);
-      doc.roundedRect(marginX + 7, startY + 5, 12, 6, 1, 1, 'F');
-      doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(7.5);
-      doc.setTextColor(...COLOR_WHITE);
-      doc.text(num, marginX + 13, startY + 9.2, { align: 'center' });
-
-      doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(10.5);
-      doc.setTextColor(...COLOR_DARK);
-      doc.text(title, marginX + 22, startY + 9.5);
-
-      // Subtitle
-      doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(7);
-      doc.setTextColor(...COLOR_ACCENT);
-      doc.text(subtitle.toUpperCase(), marginX + 22, startY + 13.8);
-
-      // Left Column: Desafío & Solución (Width: 96mm)
-      const col1W = 100;
-      doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(7.2);
-      doc.setTextColor(...COLOR_PRIMARY);
-      doc.text('¿Qué problema de negocio resuelve?', marginX + 7, startY + 20);
-
-      doc.setFont(FONT_NAME, 'normal');
-      doc.setFontSize(6.8);
-      doc.setTextColor(...COLOR_BODY);
-      const probLines = doc.splitTextToSize(problem, col1W);
-      doc.text(probLines, marginX + 7, startY + 24.5);
-
-      const solY = startY + 24.5 + (probLines.length * 3.4) + 2.5;
-      doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(7.2);
-      doc.setTextColor(...COLOR_PRIMARY);
-      doc.text('Nuestra solución técnica:', marginX + 7, solY);
-
-      doc.setFont(FONT_NAME, 'normal');
-      doc.setFontSize(6.8);
-      doc.setTextColor(...COLOR_BODY);
-      const solLines = doc.splitTextToSize(solution, col1W);
-      doc.text(solLines, marginX + 7, solY + 4.5);
-
-      // Vertical subtle separator
-      doc.setDrawColor(...COLOR_BORDER);
-      doc.setLineWidth(0.3);
-      doc.line(marginX + col1W + 11, startY + 17, marginX + col1W + 11, startY + scH - 5);
-
-      // Right Column: Entregables Clave & Tecnologías (Width: 64mm)
-      const col2X = marginX + col1W + 15;
-      const col2W = contentWidth - col1W - 20;
-
-      doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(7.2);
-      doc.setTextColor(...COLOR_PRIMARY);
-      doc.text('Entregables clave incluidos:', col2X, startY + 20);
-
-      let entY = startY + 24.5;
-      deliverables.forEach((item) => {
-        doc.setFillColor(...COLOR_SUCCESS);
-        doc.circle(col2X + 1.5, entY - 1, 0.9, 'F');
-        doc.setFont(FONT_NAME, 'normal');
-        doc.setFontSize(6.7);
-        doc.setTextColor(...COLOR_DARK);
-        const itemLines = doc.splitTextToSize(item, col2W - 4);
-        doc.text(itemLines, col2X + 4.5, entY);
-        entY += (itemLines.length * 3.3) + 1.2;
-      });
-
-      // Bottom Tech Stack Pill inside Card
-      const techY = startY + scH - 6.5;
-      doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(6.2);
-      doc.setTextColor(...COLOR_MUTED);
-      doc.text('TECNOLOGÍAS CLAVE:', marginX + 7, techY);
-
-      doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(6.4);
-      doc.setTextColor(...COLOR_ACCENT);
-      doc.text(techList, marginX + 38, techY);
-    }
+    y += 10.5;
 
     // SERVICE 01
-    drawDetailedServiceCard(
+    drawSpaciousServiceCard(
       y,
       '01',
       'Desarrollo de Software a la Medida',
       'Sistemas Únicos • Sin Licencias Rígidas • Control Total',
-      'Sistemas estándar inflexibles que cobran por usuario, procesos manuales en hojas de Excel con errores de cálculo, pérdida de trazabilidad de compras, inventarios o cobros de cartera.',
-      'Construimos plataformas empresariales exclusivas diseñadas con base en el flujo real de tu equipo. Automatizamos la facturación, reportería gerencial, inventarios y cuentas por cobrar en un único panel centralizado.',
+      'Construimos plataformas empresariales exclusivas (ERP, CRM, sistemas de gestión comercial) adaptadas al flujo exacto de tu equipo. Automatizamos facturación, inventarios Kardex y cartera en un único panel centralizado, eliminando las hojas de cálculo y los sistemas rígidos.',
       [
-        'Panel administrativo web (Backoffice) responsive y rápido.',
-        'Base de datos PostgreSQL relacional blindada y encriptada.',
-        'Módulos modulares a prueba de futuro (escalan con tu demanda).',
-        'Manual de usuario y capacitación técnica a tu equipo.',
+        'Panel administrativo web responsive.',
+        'Base de datos PostgreSQL encriptada.',
+        'Módulos escalables a prueba de futuro.',
+        'Capacitación técnica y manual de uso.',
       ],
-      'Node.js • TypeScript • Python • PostgreSQL • Docker • Redis • APIs REST'
+      'TypeScript • Node.js • Python • PostgreSQL • Docker • Redis • APIs REST'
     );
 
-    y += scH + 6;
+    y += scH + 6.5;
 
     // SERVICE 02
-    drawDetailedServiceCard(
+    drawSpaciousServiceCard(
       y,
       '02',
       'Sitios Web Profesionales & E-Commerce',
       'Alta Conversión • Velocidad Extrema • SEO Técnico',
-      'Páginas web lentas que no cargan en celulares, carritos de compra complejos que provocan pérdidas de clientes, y baja visibilidad orgánica en los motores de búsqueda de Google.',
-      'Diseñamos y desarrollamos sitios web transaccionales ultrarrápidos y tiendas en línea con pasarelas de pago colombianas e internacionales. Construidas para cautivar al usuario y maximizar la tasa de conversión comercial.',
+      'Diseñamos y desarrollamos tiendas en línea transaccionales ultrarrápidas y portales web de estándar internacional. Integramos pasarelas de pago colombianas e internacionales, optimización para motores de búsqueda (SEO) y diseño responsive para cautivar y convertir visitas en clientes.',
       [
-        'Tienda virtual transaccional con pasarelas (Wompi, PSE, Stripe).',
-        'Diseño UI/UX de clase mundial adaptado a teléfonos móviles.',
-        'Optimización técnica de velocidad (Core Web Vitals) y SEO.',
-        'Integración a WhatsApp comercial y analítica de ventas.',
+        'Tienda virtual con pasarelas (Wompi/PSE).',
+        'Diseño UI/UX optimizado para móviles.',
+        'Velocidad extrema y SEO técnico en Google.',
+        'Enlace a WhatsApp comercial y analítica.',
       ],
       'Next.js • React • Tailwind CSS • APIs de Pago • Headless CMS • Vercel/Cloud'
     );
 
-    y += scH + 6;
+    y += scH + 6.5;
 
     // SERVICE 03
-    drawDetailedServiceCard(
+    drawSpaciousServiceCard(
       y,
       '03',
       'Aplicativos Móviles (iOS & Android)',
-      'Experiencia Nativa • Modo Offline-First • Publicación en Stores',
-      'Personal en campo sin acceso a datos en tiempo real, procesos de pedidos o cobranzas en papel, y desconexión entre la fuerza de ventas externa y la sede administrativa.',
-      'Creamos aplicaciones móviles robustas para Android e iOS que tus clientes y colaboradores adorarán usar. Cuentan con soporte offline para operar en zonas sin señal y sincronizar datos al recuperar internet.',
+      'Experiencia Nativa • Modo Offline-First • Stores',
+      'Creamos aplicaciones móviles fluidas para clientes finales y herramientas operativas para personal en campo. Cuentan con soporte Offline-First para registrar ventas o datos sin señal y sincronizar automáticamente con el servidor central al recuperar conexión a internet.',
       [
-        'App compilada para Google Play Store y Apple App Store.',
-        'Arquitectura Offline-First con sincronización en segundo plano.',
-        'Notificaciones push automáticas para ofertas o alertas.',
-        'Acceso seguro con biometría (huella / FaceID).',
+        'App compilada para Google Play y App Store.',
+        'Modo Offline-First con sincronización.',
+        'Notificaciones push automáticas de ventas.',
+        'Autenticación biométrica segura (FaceID).',
       ],
       'React Native • Kotlin • Swift • SQLite Local • Firebase • Cloud Functions'
     );
 
-    y += scH + 6;
+    y += scH + 6.5;
 
-    // Bottom Tech Ecosystem Box
+    // Bottom Tech Ecosystem Box (8.0pt)
     doc.setFillColor(...COLOR_PRIMARY);
-    doc.roundedRect(marginX, y, contentWidth, 10, 2, 2, 'F');
+    doc.roundedRect(marginX, y, contentWidth, 11, 2, 2, 'F');
 
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(6.8);
+    doc.setFontSize(8.0);
     doc.setTextColor(...COLOR_WHITE);
-    doc.text('STACK TECNOLÓGICO EMPRESARIAL:', marginX + 6, y + 4.2);
+    doc.text('STACK TECNOLÓGICO EMPRESARIAL:', marginX + 6, y + 4.8);
 
     doc.setFont(FONT_NAME, 'normal');
-    doc.setFontSize(6.6);
-    doc.setTextColor(210, 230, 250);
-    doc.text('React • Next.js • TypeScript • Node.js • Python • PostgreSQL • Docker • Redis • AWS • Linux • Google Cloud', marginX + 6, y + 8);
+    doc.setFontSize(7.8);
+    doc.setTextColor(215, 235, 255);
+    doc.text('React • Next.js • TypeScript • Node.js • Python • PostgreSQL • Docker • Redis • AWS • Linux • Google Cloud', marginX + 6, y + 9.0);
   }
 
   // ==========================================
   // PAGE 3: INNOVACIÓN, IA & PROGRAMA POC
   // ==========================================
   function renderPage3() {
-    let y = 26;
+    let y = 25;
 
     // Section Headline
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(13);
+    doc.setFontSize(13.0);
     doc.setTextColor(...COLOR_PRIMARY);
     doc.text('INNOVACIÓN AVANZADA, AUTOMATIZACIÓN & VALIDACIÓN', marginX, y);
 
     doc.setFont(FONT_NAME, 'normal');
-    doc.setFontSize(7.6);
+    doc.setFontSize(8.5);
     doc.setTextColor(...COLOR_MUTED);
-    doc.text('Inteligencia artificial, automatización de espacios físicos y pruebas de concepto para reducir el riesgo financiero.', marginX, y + 4.5);
+    doc.text('Inteligencia artificial, espacios conectados y pruebas de concepto para reducir el riesgo financiero.', marginX, y + 5.2);
 
-    y += 9;
-
-    // Reuse Detailed Service Card function
-    const scH = 61;
-    function drawDetailedServiceCard(startY, num, title, subtitle, problem, solution, deliverables, techList) {
-      doc.setFillColor(...COLOR_CARD_BG);
-      doc.setDrawColor(...COLOR_BORDER);
-      doc.setLineWidth(0.35);
-      doc.roundedRect(marginX, startY, contentWidth, scH, 2.5, 2.5, 'FD');
-
-      doc.setFillColor(...COLOR_PRIMARY);
-      doc.rect(marginX, startY, 3, scH, 'F');
-
-      doc.setFillColor(...COLOR_PRIMARY);
-      doc.roundedRect(marginX + 7, startY + 5, 12, 6, 1, 1, 'F');
-      doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(7.5);
-      doc.setTextColor(...COLOR_WHITE);
-      doc.text(num, marginX + 13, startY + 9.2, { align: 'center' });
-
-      doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(10.5);
-      doc.setTextColor(...COLOR_DARK);
-      doc.text(title, marginX + 22, startY + 9.5);
-
-      doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(7);
-      doc.setTextColor(...COLOR_ACCENT);
-      doc.text(subtitle.toUpperCase(), marginX + 22, startY + 13.8);
-
-      const col1W = 100;
-      doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(7.2);
-      doc.setTextColor(...COLOR_PRIMARY);
-      doc.text('¿Qué problema de negocio resuelve?', marginX + 7, startY + 20);
-
-      doc.setFont(FONT_NAME, 'normal');
-      doc.setFontSize(6.8);
-      doc.setTextColor(...COLOR_BODY);
-      const probLines = doc.splitTextToSize(problem, col1W);
-      doc.text(probLines, marginX + 7, startY + 24.5);
-
-      const solY = startY + 24.5 + (probLines.length * 3.4) + 2.5;
-      doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(7.2);
-      doc.setTextColor(...COLOR_PRIMARY);
-      doc.text('Nuestra solución técnica:', marginX + 7, solY);
-
-      doc.setFont(FONT_NAME, 'normal');
-      doc.setFontSize(6.8);
-      doc.setTextColor(...COLOR_BODY);
-      const solLines = doc.splitTextToSize(solution, col1W);
-      doc.text(solLines, marginX + 7, solY + 4.5);
-
-      doc.setDrawColor(...COLOR_BORDER);
-      doc.setLineWidth(0.3);
-      doc.line(marginX + col1W + 11, startY + 17, marginX + col1W + 11, startY + scH - 5);
-
-      const col2X = marginX + col1W + 15;
-      const col2W = contentWidth - col1W - 20;
-
-      doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(7.2);
-      doc.setTextColor(...COLOR_PRIMARY);
-      doc.text('Entregables clave incluidos:', col2X, startY + 20);
-
-      let entY = startY + 24.5;
-      deliverables.forEach((item) => {
-        doc.setFillColor(...COLOR_SUCCESS);
-        doc.circle(col2X + 1.5, entY - 1, 0.9, 'F');
-        doc.setFont(FONT_NAME, 'normal');
-        doc.setFontSize(6.7);
-        doc.setTextColor(...COLOR_DARK);
-        const itemLines = doc.splitTextToSize(item, col2W - 4);
-        doc.text(itemLines, col2X + 4.5, entY);
-        entY += (itemLines.length * 3.3) + 1.2;
-      });
-
-      const techY = startY + scH - 6.5;
-      doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(6.2);
-      doc.setTextColor(...COLOR_MUTED);
-      doc.text('TECNOLOGÍAS CLAVE:', marginX + 7, techY);
-
-      doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(6.4);
-      doc.setTextColor(...COLOR_ACCENT);
-      doc.text(techList, marginX + 38, techY);
-    }
+    y += 10.5;
 
     // SERVICE 04: Inteligencia Artificial
-    drawDetailedServiceCard(
+    drawSpaciousServiceCard(
       y,
       '04',
       'Inteligencia Artificial & Automatización',
-      'Agentes Cognitivos • OCR Inteligente • Modelos LLM Privados',
-      'Horas de personal digitando facturas y documentos PDF manualmente, demoras de horas o días para responder prospectos comerciales en WhatsApp y pérdida de oportunidades de venta.',
-      'Desarrollamos agentes inteligentes de IA conversacional y procesamiento de datos que atienden clientes 24/7, extraen automáticamente datos de facturas y documentos (OCR) y se integran con tu software de gestión.',
+      'Agentes Cognitivos • OCR Inteligente • LLMs Privados',
+      'Desarrollamos agentes inteligentes de IA conversacional para WhatsApp que atienden consultas comerciales y pedidos 24/7 con memoria contextual. Implementamos lectura automatizada de facturas y documentos (OCR inteligente) para alimentar tu software sin digitación manual.',
       [
-        'Agentes comerciales IA para WhatsApp con memoria contextual.',
-        'Lectura y extracción inteligente de datos en facturas/PDFs.',
-        'Modelos de lenguaje locales o en nube con privacidad total.',
-        'Tablero de control con historial de conversaciones y métricas.',
+        'Agentes comerciales IA para WhatsApp 24/7.',
+        'Extracción inteligente de facturas (OCR).',
+        'Modelos LLM con total privacidad de datos.',
+        'Panel gerencial de historial y métricas.',
       ],
-      'OpenAI • LangChain • Python • FastAPI • Modelos LLaMA / Claude • OCR Tesseract'
+      'OpenAI API • LangChain • Python • FastAPI • Modelos LLaMA / Claude • OCR Tesseract'
     );
 
-    y += scH + 6;
+    y += scH + 6.5;
 
     // SERVICE 05: Domótica & IoT
-    drawDetailedServiceCard(
+    drawSpaciousServiceCard(
       y,
       '05',
       'Domótica & Internet de las Cosas (IoT)',
-      'Espacios Conectados • Telemetría en Tiempo Real • Sensores',
-      'Desconexión total entre las instalaciones físicas (bodegas, locales, oficinas) y el sistema administrativo, con consumos energéticos descontrolados o fallas mecánicas no detectadas.',
-      'Automatizamos espacios físicos integrando sensores, actuadores y hardware inteligente que transmiten información en tiempo real directamente al software de gestión para encendidos automáticos, seguridad y monitoreo.',
+      'Espacios Conectados • Telemetría en Tiempo Real',
+      'Automatizamos instalaciones físicas (bodegas, plantas, oficinas) conectando sensores, actuadores y hardware inteligente que transmiten telemetría en tiempo real a tu software de gestión para encendidos inteligentes, monitoreo de maquinaria y alertas de seguridad.',
       [
-        'Control y monitoreo de accesos, iluminación y sensores.',
-        'Transmisión de telemetría en tiempo real mediante MQTT.',
-        'Alertas inmediatas a teléfonos móviles ante anomalías físicas.',
-        'Integración nativa con el software de facturación e inventarios.',
+        'Monitoreo de accesos, luces y sensores.',
+        'Telemetría en tiempo real mediante MQTT.',
+        'Alertas inmediatas al celular ante fallas.',
+        'Conexión nativa con inventarios y ERP.',
       ],
       'Microcontroladores ESP32 • MQTT • WebSockets • Protocolos IoT • Python • AWS IoT'
     );
 
-    y += scH + 6;
+    y += scH + 6.5;
 
     // SERVICE 06: Mentoría & PoC Sin Riesgo
-    drawDetailedServiceCard(
+    drawSpaciousServiceCard(
       y,
       '06',
       'Programa de Mentoría & Prueba de Concepto (PoC)',
-      'Validación en 3 Semanas • Prototipo Funcional en Vivo • Cero Riesgo',
-      'El miedo legítimo de las empresas a desembolsar grandes sumas de capital en software sin saber si resolverá el problema de fondo o si el proveedor tecnológico sabrá cumplir con los plazos.',
-      'Acompañamos a tu empresa durante 3 semanas para diagnosticar un cuello de botella crítico y entregamos una Prueba de Concepto (PoC) funcional y desplegada en vivo para que pruebes los resultados antes de contratar.',
+      'Validación en 3 Semanas • Prototipo en Vivo • Cero Riesgo',
+      'Acompañamos a tu empresa durante 3 semanas para diagnosticar un cuello de botella crítico y entregamos una Prueba de Concepto (PoC) funcional y desplegada en vivo. De esta forma pruebas la solución con datos reales antes de comprometer grandes inversiones en desarrollo.',
       [
-        'Sesión diagnóstica de arquitectura y análisis de procesos.',
-        'Prototipo funcional en vivo probado con datos reales.',
-        'Hoja de ruta técnica con cronograma y presupuesto cerrado.',
-        'Cupo para empresas seleccionadas con garantía de satisfacción.',
+        'Diagnóstico ágil de arquitectura y procesos.',
+        'Prototipo funcional probado con datos reales.',
+        'Hoja de ruta con cotización cerrada.',
+        'Cupos seleccionados con garantía total.',
       ],
       'Diagnóstico Ágil • Prototipado Rápido • Arquitectura Cloud • Despliegue en Vivo'
     );
 
-    y += scH + 6;
+    y += scH + 6.5;
 
-    // Security & Quality Banner
+    // Security & Quality Banner (8.5pt title, 8.2pt body)
     doc.setFillColor(...COLOR_CARD_BG);
     doc.setDrawColor(...COLOR_PRIMARY);
-    doc.setLineWidth(0.4);
-    doc.roundedRect(marginX, y, contentWidth, 11, 2, 2, 'FD');
+    doc.setLineWidth(0.45);
+    doc.roundedRect(marginX, y, contentWidth, 12, 2, 2, 'FD');
 
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(7.2);
+    doc.setFontSize(8.5);
     doc.setTextColor(...COLOR_PRIMARY);
-    doc.text('COMPROMISO DE SEGURIDAD & ESTÁNDARES INTERNACIONALES:', marginX + 6, y + 4.5);
+    doc.text('COMPROMISO DE SEGURIDAD & ESTÁNDARES INTERNACIONALES:', marginX + 6, y + 4.8);
 
     doc.setFont(FONT_NAME, 'normal');
-    doc.setFontSize(6.8);
+    doc.setFontSize(8.0);
     doc.setTextColor(...COLOR_BODY);
-    doc.text('Auditoría continua de código, encriptación de datos en reposo y en tránsito (TLS/SSL), y cumplimiento estricto de la Ley 1581 de Protección de Datos Personales.', marginX + 6, y + 8.5);
+    doc.text('Auditoría continua de código, cifrado TLS/SSL en tránsito y reposo, y cumplimiento de la Ley 1581 de Protección de Datos Personales.', marginX + 6, y + 9.2);
   }
 
   // ==========================================
   // PAGE 4: METODOLOGÍA, CASOS & CONTACTO
+  // Clean, spacious layout without narrow columns or tiny text
   // ==========================================
   function renderPage4() {
-    let y = 26;
+    let y = 25;
 
     // Header Section
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(13);
+    doc.setFontSize(13.0);
     doc.setTextColor(...COLOR_PRIMARY);
     doc.text('NUESTRA METODOLOGÍA DE TRABAJO EN 5 PASOS', marginX, y);
 
     doc.setFont(FONT_NAME, 'normal');
-    doc.setFontSize(7.6);
+    doc.setFontSize(8.5);
     doc.setTextColor(...COLOR_MUTED);
-    doc.text('Un proceso probado, transparente y sin tecnicismos complejos para transformar tu idea en un producto rentable.', marginX, y + 4.5);
+    doc.text('Un proceso probado, transparente y sin tecnicismos complejos para transformar tu idea en software rentable.', marginX, y + 5.2);
 
-    y += 9;
+    y += 10.0;
 
-    // 5 Steps Grid (Horizontal Cards)
-    const stepW = (contentWidth - (4 * 3.5)) / 5; // ~34 mm
-    const stepH = 34;
+    // 5 Steps Grid: 2 Spacious Rows (Row 1: 3 cards of ~57mm, Row 2: 2 cards of ~87mm)
+    // Row 1 (Steps 1, 2, 3)
+    const r1W = (contentWidth - 6) / 3; // ~57.3 mm
+    const r1H = 26;
 
-    const steps = [
+    const stepsRow1 = [
       {
-        num: 'Paso 1',
+        num: 'Paso 01',
         title: 'Café & Diagnóstico',
         desc: 'Charlamos de tu negocio sin tecnicismos ni palabras raras. Queremos entender tus metas.',
       },
       {
-        num: 'Paso 2',
-        title: 'Hoja de Ruta en 48h',
+        num: 'Paso 02',
+        title: 'Hoja de Ruta 48h',
         desc: 'Plan visual, alcance cerrado y presupuesto transparente en 2 días hábiles sin sorpresas.',
       },
       {
-        num: 'Paso 3',
+        num: 'Paso 03',
         title: 'Sprints Quincenales',
-        desc: 'Entregamos avances funcionales cada 2 semanas para que toques y valides el software real.',
-      },
-      {
-        num: 'Paso 4',
-        title: 'Lanzamiento & Stores',
-        desc: 'Nos encargamos de servidores, dominios, SSL y publicación en Google Play y App Store.',
-      },
-      {
-        num: 'Paso 5',
-        title: 'Soporte Continuo',
-        desc: 'Estamos a un WhatsApp de distancia para acompañar el crecimiento y evolución de tu sistema.',
+        desc: 'Entregamos avances funcionales cada 2 semanas para que toques y valides software real.',
       },
     ];
 
-    steps.forEach((s, idx) => {
-      const sx = marginX + (idx * (stepW + 3.5));
+    stepsRow1.forEach((s, idx) => {
+      const sx = marginX + (idx * (r1W + 3));
       doc.setFillColor(...COLOR_CARD_BG);
       doc.setDrawColor(...COLOR_BORDER);
-      doc.setLineWidth(0.3);
-      doc.roundedRect(sx, y, stepW, stepH, 2, 2, 'FD');
+      doc.setLineWidth(0.35);
+      doc.roundedRect(sx, y, r1W, r1H, 2, 2, 'FD');
 
       // Top pill
       doc.setFillColor(...(idx % 2 === 0 ? COLOR_PRIMARY : COLOR_ACCENT));
-      doc.rect(sx, y, stepW, 1.8, 'F');
+      doc.rect(sx, y, r1W, 1.8, 'F');
 
       doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(6.8);
+      doc.setFontSize(7.8);
       doc.setTextColor(...COLOR_ACCENT);
-      doc.text(s.num.toUpperCase(), sx + 3.5, y + 6.5);
+      doc.text(s.num.toUpperCase(), sx + 4, y + 6.5);
 
       doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(7.0);
+      doc.setFontSize(8.5);
       doc.setTextColor(...COLOR_DARK);
-      const titleLines = doc.splitTextToSize(s.title, stepW - 6);
-      doc.text(titleLines, sx + 3.5, y + 10.5);
+      doc.text(s.title, sx + 4, y + 11.0);
 
       doc.setFont(FONT_NAME, 'normal');
-      doc.setFontSize(6.0);
+      doc.setFontSize(8.0);
       doc.setTextColor(...COLOR_BODY);
-      const descLines = doc.splitTextToSize(s.desc, stepW - 6);
-      doc.text(descLines, sx + 3.5, y + 18);
+      const descLines = doc.splitTextToSize(s.desc, r1W - 8);
+      doc.text(descLines, sx + 4, y + 16.5);
     });
 
-    y += stepH + 8;
+    y += r1H + 4.5;
+
+    // Row 2 (Steps 4 and 5) - Wider cards (~87 mm each)
+    const r2W = (contentWidth - 4) / 2; // ~87.9 mm
+    const r2H = 24;
+
+    const stepsRow2 = [
+      {
+        num: 'Paso 04',
+        title: 'Despliegue con un Clic & Publicación en Stores',
+        desc: 'Nos encargamos de toda la infraestructura técnica: servidores en la nube, dominios, certificados SSL y publicación en Google Play y Apple App Store.',
+      },
+      {
+        num: 'Paso 05',
+        title: 'Soporte Continuo & Evolución Tecnológica',
+        desc: 'No desaparecemos tras la entrega. Estamos a la distancia de un mensaje de WhatsApp para resolver cualquier duda, ajuste o mejora que requieras.',
+      },
+    ];
+
+    stepsRow2.forEach((s, idx) => {
+      const sx = marginX + (idx * (r2W + 4));
+      doc.setFillColor(...COLOR_CARD_BG);
+      doc.setDrawColor(...COLOR_BORDER);
+      doc.setLineWidth(0.35);
+      doc.roundedRect(sx, y, r2W, r2H, 2, 2, 'FD');
+
+      // Top pill
+      doc.setFillColor(...(idx === 0 ? COLOR_PRIMARY : COLOR_ACCENT));
+      doc.rect(sx, y, r2W, 1.8, 'F');
+
+      doc.setFont(FONT_NAME, 'bold');
+      doc.setFontSize(7.8);
+      doc.setTextColor(...COLOR_ACCENT);
+      doc.text(s.num.toUpperCase(), sx + 4.5, y + 6.5);
+
+      doc.setFont(FONT_NAME, 'bold');
+      doc.setFontSize(8.5);
+      doc.setTextColor(...COLOR_DARK);
+      doc.text(s.title, sx + 4.5, y + 11.0);
+
+      doc.setFont(FONT_NAME, 'normal');
+      doc.setFontSize(8.0);
+      doc.setTextColor(...COLOR_BODY);
+      const descLines = doc.splitTextToSize(s.desc, r2W - 9);
+      doc.text(descLines, sx + 4.5, y + 16.2);
+    });
+
+    y += r2H + 8.5;
 
     // Casos de Éxito & Soluciones Probadas
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(11);
+    doc.setFontSize(11.0);
     doc.setTextColor(...COLOR_PRIMARY);
-    doc.text('CASOS DE REFERENCIA & PLATAFORMAS DESARROLLADAS', marginX, y);
+    doc.text('CASOS DE REFERENCIA & PLATAFORMAS EN PRODUCCIÓN', marginX, y);
 
     doc.setDrawColor(...COLOR_ACCENT);
     doc.setLineWidth(0.8);
-    doc.line(marginX, y + 2, marginX + 35, y + 2);
+    doc.line(marginX, y + 2.2, marginX + 38, y + 2.2);
 
-    y += 6.5;
+    y += 7.0;
 
-    // 2 Case Study Cards (Side by side)
+    // 2 Case Study Cards (Width ~87 mm each, 8.2pt font)
     const csW = (contentWidth - 6) / 2;
-    const csH = 34;
+    const csH = 36;
 
     const cases = [
       {
         name: 'JotaM Autopartes',
-        tag: 'E-Commerce & Logística Automotriz',
+        tag: 'E-COMMERCE & LOGÍSTICA AUTOMOTRIZ',
         desc: 'Plataforma completa de comercio electrónico especializada en repuestos con pasarela de pagos integrada, control automático de inventario multialmacén y analítica de compras.',
-        impact: 'Resultado: Reducción del 70% en el tiempo de procesamiento manual de pedidos y aumento de ventas a nivel nacional.',
+        impact: '✓ Resultado: Reducción del 70% en tiempo de procesamiento y ventas a nivel nacional.',
       },
       {
         name: 'El Charco del Ingeniero & EnCaja POS',
-        tag: 'Sistemas POS & Gestión Comercial Integral',
-        desc: 'Sistema de punto de venta (POS) y control de inventarios físicos para facturación inmediata, gestión de compras a proveedores, control de caja y reportería de márgenes de utilidad en vivo.',
-        impact: 'Resultado: Cero pérdidas por descontrol de inventario y facturación expedita en caja sin caídas de sistema.',
+        tag: 'SISTEMAS POS & GESTIÓN INTEGRAL',
+        desc: 'Sistema de punto de venta (POS) y control de inventarios físicos para facturación inmediata, gestión de compras a proveedores, control de caja y reportería de márgenes en vivo.',
+        impact: '✓ Resultado: Cero pérdidas por descontrol de existencias y facturación continua en caja.',
       },
     ];
 
@@ -838,37 +770,37 @@ function generateCorporateBrochurePDF() {
       doc.setLineWidth(0.35);
       doc.roundedRect(cx, y, csW, csH, 2, 2, 'FD');
 
-      // Left bar
+      // Left accent bar
       doc.setFillColor(...COLOR_PRIMARY);
-      doc.rect(cx, y, 2.5, csH, 'F');
+      doc.rect(cx, y, 3.0, csH, 'F');
 
       doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(8.5);
+      doc.setFontSize(9.5);
       doc.setTextColor(...COLOR_DARK);
-      doc.text(c.name, cx + 6, y + 6);
+      doc.text(c.name, cx + 6.5, y + 7.0);
 
       doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(6.2);
+      doc.setFontSize(7.5);
       doc.setTextColor(...COLOR_ACCENT);
-      doc.text(c.tag.toUpperCase(), cx + 6, y + 9.8);
+      doc.text(c.tag, cx + 6.5, y + 11.2);
 
       doc.setFont(FONT_NAME, 'normal');
-      doc.setFontSize(6.5);
+      doc.setFontSize(8.2);
       doc.setTextColor(...COLOR_BODY);
-      const cLines = doc.splitTextToSize(c.desc, csW - 10);
-      doc.text(cLines, cx + 6, y + 14);
+      const cLines = doc.splitTextToSize(c.desc, csW - 12);
+      doc.text(cLines, cx + 6.5, y + 16.5);
 
       doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(6.2);
+      doc.setFontSize(8.0);
       doc.setTextColor(...COLOR_SUCCESS);
-      const impLines = doc.splitTextToSize(c.impact, csW - 10);
-      doc.text(impLines, cx + 6, y + 26);
+      const impLines = doc.splitTextToSize(c.impact, csW - 12);
+      doc.text(impLines, cx + 6.5, y + 29.5);
     });
 
-    y += csH + 8;
+    y += csH + 8.5;
 
     // FICHA CORPORATIVA & CANALES OFICIALES DE CONTACTO
-    const contactH = 65;
+    const contactH = 68;
     doc.setFillColor(...COLOR_CARD_BG);
     doc.setDrawColor(...COLOR_PRIMARY);
     doc.setLineWidth(0.5);
@@ -876,64 +808,64 @@ function generateCorporateBrochurePDF() {
 
     // Left Accent Bar
     doc.setFillColor(...COLOR_PRIMARY);
-    doc.rect(marginX, y, 3.5, contactH, 'F');
+    doc.rect(marginX, y, 4.0, contactH, 'F');
 
     // Inside Contact Box
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(10.5);
+    doc.setFontSize(11.5);
     doc.setTextColor(...COLOR_PRIMARY);
-    doc.text('INFORMACIÓN CORPORATIVA & CANALES DE CONTACTO OFICIAL', marginX + 8, y + 7.5);
+    doc.text('INFORMACIÓN CORPORATIVA & CANALES DE CONTACTO OFICIAL', marginX + 9, y + 8.5);
 
     doc.setFont(FONT_NAME, 'normal');
-    doc.setFontSize(7.2);
+    doc.setFontSize(8.5);
     doc.setTextColor(...COLOR_MUTED);
-    doc.text('Estamos listos para escuchar tu proyecto y construir la solución que impulse tu negocio.', marginX + 8, y + 11.5);
+    doc.text('Estamos listos para escuchar tu proyecto y construir la solución que impulse tu negocio.', marginX + 9, y + 13.5);
 
-    // Left Column: Legal Data
-    const cCol1X = marginX + 8;
-    const cCol1W = 92;
+    // Left Column: Legal Data (Width: 84 mm)
+    const cCol1X = marginX + 9;
+    const cCol1W = 84;
 
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(7.2);
+    doc.setFontSize(8.5);
     doc.setTextColor(...COLOR_PRIMARY);
-    doc.text('DATOS DE LA COMPAÑÍA:', cCol1X, y + 18);
-
-    doc.setFont(FONT_NAME, 'normal');
-    doc.setFontSize(7.0);
-    doc.setTextColor(...COLOR_BODY);
+    doc.text('DATOS DE LA COMPAÑÍA:', cCol1X, y + 20.5);
 
     const legalItems = [
       ['Razón Social:', 'M&M TECH HOUSE S.A.S.'],
       ['NIT:', '901363776-2'],
-      ['Sede Principal:', 'Socorro, plan 554, MZ 101 LT 3, Cartagena Bolivar'],
-      ['País de Operación:', 'Colombia (Atención Nacional e Internacional)'],
+      ['Sede Principal:', 'Socorro, plan 554, MZ 101 LT 3'],
+      ['Ciudad:', 'Cartagena de Indias, Bolívar, Colombia'],
+      ['País:', 'Colombia (Atención Nacional e Internacional)'],
       ['Actividad:', 'Ingeniería de Software & Servicios Tecnológicos'],
     ];
 
-    let legY = y + 23;
+    let legY = y + 26.5;
     legalItems.forEach(([k, v]) => {
       doc.setFont(FONT_NAME, 'bold');
+      doc.setFontSize(8.2);
       doc.setTextColor(...COLOR_DARK);
       doc.text(k, cCol1X, legY);
+
       doc.setFont(FONT_NAME, 'normal');
+      doc.setFontSize(8.2);
       doc.setTextColor(...COLOR_BODY);
       doc.text(v, cCol1X + 26, legY);
-      legY += 4.5;
+      legY += 5.2;
     });
 
-    // Vertical line
+    // Vertical divider line
     doc.setDrawColor(...COLOR_BORDER);
-    doc.setLineWidth(0.3);
-    doc.line(marginX + cCol1W + 4, y + 16, marginX + cCol1W + 4, y + contactH - 6);
+    doc.setLineWidth(0.35);
+    doc.line(marginX + cCol1W + 6, y + 18, marginX + cCol1W + 6, y + contactH - 6);
 
     // Right Column: Direct Channels & CTA Box
-    const cCol2X = marginX + cCol1W + 9;
-    const cCol2W = contentWidth - cCol1W - 14;
+    const cCol2X = marginX + cCol1W + 11;
+    const cCol2W = contentWidth - cCol1W - 16;
 
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(7.2);
+    doc.setFontSize(8.5);
     doc.setTextColor(...COLOR_PRIMARY);
-    doc.text('CANALES DE ATENCIÓN DIRECTA:', cCol2X, y + 18);
+    doc.text('CANALES DE ATENCIÓN DIRECTA:', cCol2X, y + 20.5);
 
     const contactItems = [
       ['Correo Oficial:', 'info@mmtechhouse.co'],
@@ -942,34 +874,37 @@ function generateCorporateBrochurePDF() {
       ['GitHub Oficial:', 'github.com/M-M-Tech-House'],
     ];
 
-    let conY = y + 23;
+    let conY = y + 26.5;
     contactItems.forEach(([k, v]) => {
       doc.setFont(FONT_NAME, 'bold');
+      doc.setFontSize(8.2);
       doc.setTextColor(...COLOR_DARK);
       doc.text(k, cCol2X, conY);
+
       doc.setFont(FONT_NAME, 'normal');
+      doc.setFontSize(8.2);
       doc.setTextColor(...COLOR_ACCENT);
-      doc.text(v, cCol2X + 22, conY);
-      conY += 4.5;
+      doc.text(v, cCol2X + 24, conY);
+      conY += 5.2;
     });
 
-    // Blue CTA Box inside Contact Box
-    const ctaY = y + 43;
-    const ctaH = 17;
+    // Blue CTA Box inside Contact Box (8.5pt bold title, 8.2pt description)
+    const ctaY = y + 47.5;
+    const ctaH = 17.5;
     doc.setFillColor(...COLOR_PRIMARY);
     doc.roundedRect(cCol2X, ctaY, cCol2W, ctaH, 2, 2, 'F');
 
     doc.setFont(FONT_NAME, 'bold');
-    doc.setFontSize(7.5);
+    doc.setFontSize(8.5);
     doc.setTextColor(...COLOR_WHITE);
-    doc.text('¿TIENES UN PROYECTO O UNA IDEA EN MENTE?', cCol2X + 5, ctaY + 5.5);
+    doc.text('¿TIENES UN PROYECTO O UNA IDEA EN MENTE?', cCol2X + 5, ctaY + 5.8);
 
     doc.setFont(FONT_NAME, 'normal');
-    doc.setFontSize(6.6);
-    doc.setTextColor(220, 235, 250);
+    doc.setFontSize(8.0);
+    doc.setTextColor(225, 238, 252);
     const ctaText = 'Agenda hoy una sesión diagnóstica gratuita de 30 minutos con nuestros arquitectos y recibe tu plan técnico y presupuesto en 48 horas.';
     const ctaLines = doc.splitTextToSize(ctaText, cCol2W - 10);
-    doc.text(ctaLines, cCol2X + 5, ctaY + 9.5);
+    doc.text(ctaLines, cCol2X + 5, ctaY + 10.5);
   }
 
   // BUILD 4 PAGES
@@ -979,19 +914,19 @@ function generateCorporateBrochurePDF() {
 
   // Page 2
   doc.addPage();
-  drawRunningHeader(2, 'Servicios Core: Software & Apps');
+  drawRunningHeader('Servicios Core: Software & Apps');
   renderPage2();
   drawRunningFooter(2, 4);
 
   // Page 3
   doc.addPage();
-  drawRunningHeader(3, 'Innovación, IA & Programa PoC');
+  drawRunningHeader('Innovación, IA & Programa PoC');
   renderPage3();
   drawRunningFooter(3, 4);
 
   // Page 4
   doc.addPage();
-  drawRunningHeader(4, 'Metodología, Casos & Contacto');
+  drawRunningHeader('Metodología, Casos & Contacto');
   renderPage4();
   drawRunningFooter(4, 4);
 
@@ -1006,7 +941,7 @@ function generateCorporateBrochurePDF() {
   fs.writeFileSync(outPathRoot, buffer);
   fs.writeFileSync(outPathPublic, buffer);
 
-  console.log('Brochure PDF generado exitosamente:');
+  console.log('Brochure PDF generado con legibilidad mejorada y sin textos comprimidos:');
   console.log(`- ${outPathRoot} (${(buffer.length / 1024).toFixed(1)} KB)`);
   console.log(`- ${outPathPublic} (${(buffer.length / 1024).toFixed(1)} KB)`);
 }
