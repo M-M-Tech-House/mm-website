@@ -838,7 +838,7 @@ function generateBrochureHTML() {
       <!-- Bottom Banner -->
       <div class="banner-bar">
         <strong>Servicios Integrales Disponibles en este Dossier:</strong>
-        • Software a la Medida • Sitios Web & E-Commerce • Apps Móviles (iOS/Android) • Inteligencia Artificial • IoT & Domótica • Mentoría PoC
+        • Software a la Medida • Web & E-Commerce • Apps Móviles • Inteligencia Artificial • IoT & Domótica • Mentoría PoC
       </div>
 
       <div class="page-footer">

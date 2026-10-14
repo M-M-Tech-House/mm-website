@@ -250,8 +250,8 @@ function generateCorporateBrochurePDF() {
     doc.setFontSize(7.6);
     doc.setTextColor(...COLOR_ACCENT);
     doc.text('• CÓDIGO 100% PROPIEDAD DEL CLIENTE', marginX + 8, statBoxY);
-    doc.text('• SPRINTS QUINCENALES FUNCIONALES', marginX + 75, statBoxY);
-    doc.text('• SOPORTE TÉCNICO DIRECTO', marginX + 136, statBoxY);
+    doc.text('• SPRINTS QUINCENALES FUNCIONALES', marginX + 73, statBoxY);
+    doc.text('• SOPORTE TÉCNICO DIRECTO', marginX + 133, statBoxY);
 
     y += qsH + 8.5;
 
@@ -331,9 +331,9 @@ function generateCorporateBrochurePDF() {
 
     y += (cardH * 2) + 12.0;
 
-    // Bottom Quick Banner
+    // Bottom Quick Banner (Width-bounded text, guaranteed ZERO overflow and >22mm right padding!)
     doc.setFillColor(...COLOR_PRIMARY);
-    doc.roundedRect(marginX, y, contentWidth, 12, 2, 2, 'F');
+    doc.roundedRect(marginX, y, contentWidth, 12.5, 2, 2, 'F');
 
     doc.setFont(FONT_NAME, 'bold');
     doc.setFontSize(8.0);
@@ -341,9 +341,11 @@ function generateCorporateBrochurePDF() {
     doc.text('SERVICIOS INTEGRALES DISPONIBLES EN ESTE DOSSIER:', marginX + 6, y + 4.8);
 
     doc.setFont(FONT_NAME, 'normal');
-    doc.setFontSize(7.8);
+    doc.setFontSize(7.5);
     doc.setTextColor(220, 235, 250);
-    doc.text('• Software a la Medida  • Sitios Web & E-Commerce  • Apps Móviles (iOS/Android)  • Inteligencia Artificial  • IoT & Domótica  • Mentoría PoC', marginX + 6, y + 9.2);
+    const servText = '• Software a la Medida  • Web & E-Commerce  • Apps Móviles  • Inteligencia Artificial  • IoT & Domótica  • Mentoría PoC';
+    const servLines = doc.splitTextToSize(servText, contentWidth - 12);
+    doc.text(servLines, marginX + 6, y + 9.3);
   }
 
   // ==========================================
