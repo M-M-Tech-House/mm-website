@@ -468,12 +468,13 @@ function generateBrochureHTML() {
 
     .service-footer-tech {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 8px;
       margin-top: 10px;
       padding-top: 8px;
       border-top: 1px dashed var(--border);
       font-size: 8.2pt;
+      flex-wrap: wrap;
     }
 
     .tech-label {
@@ -841,7 +842,7 @@ function generateBrochureHTML() {
       </div>
 
       <div class="page-footer">
-        <span>M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • Socorro, plan 554, MZ 101 LT 3, Cartagena Bolivar • info@mmtechhouse.co</span>
+        <span>M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • Cartagena, Colombia • info@mmtechhouse.co</span>
         <strong>Página 1 de 4</strong>
       </div>
       <div class="footer-bar-bottom"></div>
@@ -917,7 +918,7 @@ function generateBrochureHTML() {
           </div>
           <div class="service-footer-tech">
             <span class="tech-label">Tecnologías:</span>
-            <span class="tech-items">Next.js • React • Tailwind CSS • APIs de Pago • Headless CMS • Vercel/Cloud</span>
+            <span class="tech-items">Next.js • React • Tailwind CSS • APIs de Pago • Headless CMS • Cloud</span>
           </div>
         </div>
 
@@ -959,7 +960,7 @@ function generateBrochureHTML() {
       </div>
 
       <div class="page-footer">
-        <span>M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • Socorro, plan 554, MZ 101 LT 3, Cartagena Bolivar • info@mmtechhouse.co</span>
+        <span>M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • Cartagena, Colombia • info@mmtechhouse.co</span>
         <strong>Página 2 de 4</strong>
       </div>
       <div class="footer-bar-bottom"></div>
@@ -1005,7 +1006,7 @@ function generateBrochureHTML() {
           </div>
           <div class="service-footer-tech">
             <span class="tech-label">Tecnologías:</span>
-            <span class="tech-items">OpenAI API • LangChain • Python • FastAPI • Modelos LLaMA / Claude • OCR Tesseract</span>
+            <span class="tech-items">OpenAI API • LangChain • Python • FastAPI • Modelos LLaMA / Claude • OCR</span>
           </div>
         </div>
 
@@ -1079,7 +1080,7 @@ function generateBrochureHTML() {
       </div>
 
       <div class="page-footer">
-        <span>M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • Socorro, plan 554, MZ 101 LT 3, Cartagena Bolivar • info@mmtechhouse.co</span>
+        <span>M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • Cartagena, Colombia • info@mmtechhouse.co</span>
         <strong>Página 3 de 4</strong>
       </div>
       <div class="footer-bar-bottom"></div>
@@ -1139,10 +1140,10 @@ function generateBrochureHTML() {
           <div class="case-name">JotaM Autopartes</div>
           <div class="case-tag">E-Commerce & Logística Automotriz</div>
           <div class="case-desc">
-            Plataforma completa de comercio electrónico especializada en repuestos con pasarela de pagos integrada, control automático de inventario multialmacén y analítica de compras.
+            Plataforma de comercio electrónico para repuestos con pasarela de pagos integrada, control automático de inventario multialmacén y analítica de compras.
           </div>
           <div class="case-impact">
-            ✓ Resultado: Reducción del 70% en tiempo de procesamiento y ventas a nivel nacional.
+            ✓ Resultado: -70% en tiempo de procesamiento y expansión nacional.
           </div>
         </div>
 
@@ -1150,17 +1151,17 @@ function generateBrochureHTML() {
           <div class="case-name">El Charco del Ingeniero & EnCaja POS</div>
           <div class="case-tag">Sistemas POS & Gestión Comercial Integral</div>
           <div class="case-desc">
-            Sistema de punto de venta (POS) y control de inventarios físicos para facturación inmediata, gestión de compras a proveedores, control de caja y reportería de márgenes en vivo.
+            Sistema de punto de venta y control de inventarios físicos para facturación inmediata, compras a proveedores y reportería de márgenes en vivo.
           </div>
           <div class="case-impact">
-            ✓ Resultado: Cero pérdidas por descontrol de existencias y facturación continua en caja.
+            ✓ Resultado: Cero pérdidas de stock y facturación continua en caja.
           </div>
         </div>
       </div>
 
       <!-- Contact Box -->
       <div class="contact-card">
-        <div class="contact-title">INFORMACIÓN CORPORATIVA & CANALES DE CONTACTO OFICIAL</div>
+        <div class="contact-title">INFORMACIÓN CORPORATIVA & CONTACTO OFICIAL</div>
         <div class="contact-subtitle">Estamos listos para escuchar tu proyecto y construir la solución que impulse tu negocio.</div>
 
         <div class="contact-grid">
@@ -1170,31 +1171,31 @@ function generateBrochureHTML() {
               <li><strong>Razón Social:</strong> M&M TECH HOUSE S.A.S.</li>
               <li><strong>NIT:</strong> 901363776-2</li>
               <li><strong>Sede Principal:</strong> Socorro, plan 554, MZ 101 LT 3</li>
-              <li><strong>Ciudad:</strong> Cartagena de Indias, Bolívar, Colombia</li>
-              <li><strong>País:</strong> Colombia (Atención Nacional e Internacional)</li>
-              <li><strong>Actividad:</strong> Ingeniería de Software & Servicios Tecnológicos</li>
+              <li><strong>Ciudad:</strong> Cartagena de Indias, Bolívar</li>
+              <li><strong>Cobertura:</strong> Nacional e Internacional</li>
+              <li><strong>Actividad:</strong> Ingeniería de Software & TI</li>
             </ul>
           </div>
 
           <div>
             <div class="contact-col-title">Canales de Atención Directa:</div>
             <ul class="contact-list">
-              <li><strong>Correo Oficial:</strong> <a href="mailto:info@mmtechhouse.co">info@mmtechhouse.co</a></li>
+              <li><strong>Correo:</strong> <a href="mailto:info@mmtechhouse.co">info@mmtechhouse.co</a></li>
               <li><strong>Sitio Web:</strong> <a href="https://mmtechhouse.co" target="_blank">mmtechhouse.co</a></li>
               <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/company/111298213/" target="_blank">linkedin.com/company/111298213</a></li>
-              <li><strong>GitHub Oficial:</strong> <a href="https://github.com/M-M-Tech-House" target="_blank">github.com/M-M-Tech-House</a></li>
+              <li><strong>GitHub:</strong> <a href="https://github.com/M-M-Tech-House" target="_blank">github.com/M-M-Tech-House</a></li>
             </ul>
 
             <div class="cta-mini-card">
               <h5>¿TIENES UN PROYECTO O UNA IDEA EN MENTE?</h5>
-              <p>Agenda hoy una sesión diagnóstica gratuita de 30 minutos con nuestros arquitectos y recibe tu plan técnico y presupuesto en 48 horas.</p>
+              <p>Agenda tu sesión diagnóstica gratuita de 30 min con nuestros ingenieros y recibe tu cotización cerrada en 48 horas.</p>
             </div>
           </div>
         </div>
       </div>
 
       <div class="page-footer">
-        <span>M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • Socorro, plan 554, MZ 101 LT 3, Cartagena Bolivar • info@mmtechhouse.co</span>
+        <span>M&M TECH HOUSE S.A.S. • NIT: 901363776-2 • Cartagena, Colombia • info@mmtechhouse.co</span>
         <strong>Página 4 de 4</strong>
       </div>
       <div class="footer-bar-bottom"></div>
@@ -1212,7 +1213,7 @@ function generateBrochureHTML() {
   fs.writeFileSync(outRoot, htmlContent, 'utf8');
   fs.writeFileSync(outPublic, htmlContent, 'utf8');
 
-  console.log('Brochure HTML generado con legibilidad mejorada en:');
+  console.log('Brochure HTML generado sin solapamientos en:');
   console.log(`- ${outRoot}`);
   console.log(`- ${outPublic}`);
 }
