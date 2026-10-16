@@ -192,9 +192,9 @@ const servicesData: Record<string, ServiceDetail> = {
     useCasesTitle: "Aplicaciones que desarrollamos",
     useCases: [
       {
-        title: "Apps de Delivery y Logística",
-        description: "Seguimiento satelital en tiempo real, asignación de tareas a operarios y mensajeros con sincronización centralizada.",
-        badge: "Logística"
+        title: "Marketplace & Delivery Móvil (Caso Merkhanto)",
+        description: "Ecosistemas integrales como Merkhanto con catálogo por cobertura postal, pagos en línea (Wompi), rastreo de pedidos y panel para proveedores.",
+        badge: "Marketplace"
       },
       {
         title: "Sistemas de Fidelización",

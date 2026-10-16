@@ -137,8 +137,9 @@ Nuestra filosofía de trabajo se sintetiza en: **"Tecnología sin dolores de cab
   Sistema integral de punto de venta y control de inventarios físicos para facturación expedita en caja, control de compras a proveedores y reportería de márgenes en tiempo real.
   *Impacto:* Cero pérdidas por descontrol de existencias y facturación continua sin caídas de servicio.
 
-- **Merkanto (Ecosistema Omnicanal):**
-  Plataforma integral de comercio y distribución que conecta aplicaciones móviles Android, iOS y panel web de administración con arquitectura de alta disponibilidad.
+- **Merkhanto (Marketplace & Delivery Móvil):**
+  Ecosistema integral de marketplace multivendedor con aplicaciones móviles nativas Android (Jetpack Compose) e iOS (Swift), panel administrativo Django, procesamiento de pagos con Wompi y sistema de cobertura y despacho por código postal.
+  *Impacto:* Plataforma transaccional activa con cobertura multizona y automatización total de cobros.
 
 ---
 

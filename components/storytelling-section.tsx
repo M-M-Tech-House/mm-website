@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react"
 import { motion, useScroll, useSpring, useTransform } from "framer-motion"
-import { Coffee, Map, Smile, Rocket, MessageSquare, ShoppingCart, BarChart3, ChevronRight } from "lucide-react"
+import { Coffee, Map, Smile, Rocket, MessageSquare, ShoppingCart, BarChart3, ChevronRight, Store } from "lucide-react"
 import { ContactModal } from "@/components/contact-modal"
 import { SectionDecoration } from "@/components/section-decoration"
 
@@ -41,16 +41,28 @@ const steps = [
 
 const caseStudies = [
   {
+    name: "Merkhanto",
+    type: "Marketplace & Delivery",
+    tag: "Android • iOS • Backend Wompi",
+    icon: Store,
+    accentColor: "#493FF5",
+    description: "Ecosistema multivendedor integral con aplicaciones nativas Android e iOS, panel administrativo en tiempo real, integración de pagos Wompi y sistema de cobertura logística por zonas postales.",
+  },
+  {
     name: "JotaM Autopartes",
-    type: "E-commerce",
+    type: "E-commerce & Repuestos",
+    tag: "Web • Inventario • Pasarela",
     icon: ShoppingCart,
-    description: "Plataforma de comercio electrónico completa con gestión de inventario, pasarela de pagos y control de ventas.",
+    accentColor: "#2563eb",
+    description: "Plataforma de comercio electrónico con gestión de catálogo masivo, sincronización automática de stock multialmacén, pasarela de pagos y control integral de ventas.",
   },
   {
     name: "El Charco del Ingeniero",
-    type: "POS & Gestión",
+    type: "POS & Gestión Comercial",
+    tag: "Sistemas POS • Facturación",
     icon: BarChart3,
-    description: "Sistema de punto de venta y gestión empresarial integral para facturación y control de inventarios físicos.",
+    accentColor: "#0284c7",
+    description: "Sistema de punto de venta y gestión empresarial para facturación inmediata, compras a proveedores y reportería de márgenes en vivo con operación local offline.",
   },
 ]
 
@@ -239,6 +251,39 @@ export function StorytellingSection() {
           </div>
         </div>
 
+        {/* Client Trust Logos Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-20 pt-8 pb-10 border-y border-slate-100 max-w-5xl mx-auto text-center"
+        >
+          <p className="text-xs font-bold tracking-wider uppercase text-slate-400 mb-6">
+            Empresas y ecosistemas construidos por nuestra ingeniería
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 md:gap-16">
+            <div className="flex items-center gap-2.5 font-extrabold text-slate-800 text-base md:text-lg group cursor-default">
+              <div className="w-9 h-9 rounded-xl bg-[#493FF5]/10 flex items-center justify-center text-[#493FF5] group-hover:scale-110 transition-transform">
+                <Store className="w-5 h-5" />
+              </div>
+              <span className="group-hover:text-[#493FF5] transition-colors">Merkhanto</span>
+            </div>
+            <div className="flex items-center gap-2.5 font-extrabold text-slate-800 text-base md:text-lg group cursor-default">
+              <div className="w-9 h-9 rounded-xl bg-[#264164]/10 flex items-center justify-center text-[#264164] group-hover:scale-110 transition-transform">
+                <ShoppingCart className="w-5 h-5" />
+              </div>
+              <span className="group-hover:text-[#264164] transition-colors">JotaM Autopartes</span>
+            </div>
+            <div className="flex items-center gap-2.5 font-extrabold text-slate-800 text-base md:text-lg group cursor-default">
+              <div className="w-9 h-9 rounded-xl bg-[#0284c7]/10 flex items-center justify-center text-[#0284c7] group-hover:scale-110 transition-transform">
+                <BarChart3 className="w-5 h-5" />
+              </div>
+              <span className="group-hover:text-[#0284c7] transition-colors">El Charco del Ingeniero</span>
+            </div>
+          </div>
+        </motion.div>
+
         {/* Case studies */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -249,17 +294,17 @@ export function StorytellingSection() {
         >
           <div className="text-center mb-16">
             <span className="text-xs font-bold tracking-wider text-[#264164] uppercase bg-[#264164]/5 px-4 py-1.5 rounded-full border border-[#264164]/10">
-              Casos de éxito
+              Nuestros Clientes & Casos de Éxito
             </span>
             <h3 className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-4 mb-4 tracking-tight">
               Proyectos de <span className="text-[#264164]">Alto Impacto</span>
             </h3>
             <p className="text-slate-500 text-base max-w-xl mx-auto">
-              Descubre cómo ayudamos a otros negocios a automatizarse y escalar sus operaciones con soluciones robustas.
+              Descubre cómo ayudamos a nuestros clientes a automatizarse, modernizarse y escalar sus operaciones con soluciones robustas.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
             {caseStudies.map((study, index) => (
               <motion.div
                 key={study.name}
@@ -267,21 +312,26 @@ export function StorytellingSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-white border border-slate-100 rounded-3xl p-8 hover:border-[#264164]/20 hover:shadow-[0_15px_30px_rgba(38,65,100,0.03)] transition-all duration-300 group"
+                className="bg-white border border-slate-100 rounded-3xl p-7 hover:border-[#264164]/20 hover:shadow-[0_20px_40px_rgba(38,65,100,0.06)] hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
               >
-                <div className="flex items-start gap-5">
-                  <div className="w-12 h-12 rounded-2xl bg-[#264164]/5 flex items-center justify-center group-hover:bg-[#264164] transition-colors duration-300">
-                    <study.icon className="w-6 h-6 text-[#264164] group-hover:text-white transition-colors duration-300" />
-                  </div>
-                  <div className="flex-1">
-                    <span className="text-xs font-extrabold text-[#457bb3] tracking-wide uppercase">
+                <div>
+                  <div className="flex items-start justify-between gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-2xl bg-[#264164]/5 flex items-center justify-center group-hover:bg-[#264164] transition-colors duration-300 shadow-sm">
+                      <study.icon className="w-6 h-6 text-[#264164] group-hover:text-white transition-colors duration-300" />
+                    </div>
+                    <span className="text-[11px] font-extrabold text-[#457bb3] tracking-wide uppercase px-2.5 py-1 rounded-full bg-[#457bb3]/5 border border-[#457bb3]/10 text-right">
                       {study.type}
                     </span>
-                    <h4 className="text-xl font-bold mt-1 text-slate-900">{study.name}</h4>
-                    <p className="text-slate-500 text-sm mt-3 leading-relaxed">
-                      {study.description}
-                    </p>
                   </div>
+                  <h4 className="text-xl font-bold text-slate-900 group-hover:text-[#264164] transition-colors">
+                    {study.name}
+                  </h4>
+                  <div className="text-[11px] font-semibold text-slate-400 mt-1 mb-3">
+                    {study.tag}
+                  </div>
+                  <p className="text-slate-500 text-sm leading-relaxed">
+                    {study.description}
+                  </p>
                 </div>
               </motion.div>
             ))}

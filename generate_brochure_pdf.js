@@ -753,27 +753,33 @@ function generateCorporateBrochurePDF() {
 
     y += 6.5;
 
-    // 2 Case Study Cards with DYNAMIC Y positioning and rounded accent pill!
-    const csW = (contentWidth - 6) / 2; // ~86.9 mm
-    const csH = 39;
+    // 3 Case Study Cards with DYNAMIC Y positioning and rounded accent pill!
+    const csW = (contentWidth - 8) / 3; // ~57.3 mm
+    const csH = 41;
 
     const cases = [
       {
-        name: 'JotaM Autopartes',
-        tag: 'E-COMMERCE & LOGÍSTICA AUTOMOTRIZ',
-        desc: 'Plataforma de comercio electrónico para repuestos con pasarela de pagos integrada, control automático de inventario multialmacén y analítica de compras.',
-        impact: '✓ Resultado: -70% en tiempo de despacho y expansión nacional.',
+        name: 'Merkhanto',
+        tag: 'MARKETPLACE & APPS MÓVILES',
+        desc: 'Ecosistema multivendedor con apps Android e iOS, panel admin, pagos Wompi y despacho por zonas postales.',
+        impact: '✓ Resultado: Cobertura nacional y cobro 100% automático.',
       },
       {
-        name: 'El Charco del Ingeniero & EnCaja POS',
-        tag: 'SISTEMAS POS & GESTIÓN INTEGRAL',
-        desc: 'Sistema de punto de venta y control de inventarios físicos para facturación inmediata, compras a proveedores y reportería de márgenes en vivo.',
-        impact: '✓ Resultado: Cero pérdidas de stock y facturación continua en caja.',
+        name: 'JotaM Autopartes',
+        tag: 'E-COMMERCE & LOGÍSTICA',
+        desc: 'Plataforma para repuestos con pasarela integrada, control de stock multialmacén y analítica de compras.',
+        impact: '✓ Resultado: -70% en tiempo de despacho y ventas 24/7.',
+      },
+      {
+        name: 'El Charco & EnCaja',
+        tag: 'SISTEMAS POS & GESTIÓN',
+        desc: 'Punto de venta y control de inventarios físicos para facturación ágil, compras y reportería offline.',
+        impact: '✓ Resultado: Cero pérdidas de stock y caja continua.',
       },
     ];
 
     cases.forEach((c, idx) => {
-      const cx = marginX + (idx * (csW + 6));
+      const cx = marginX + (idx * (csW + 4));
       doc.setFillColor(...COLOR_CARD_BG);
       doc.setDrawColor(...COLOR_BORDER);
       doc.setLineWidth(0.35);
@@ -781,36 +787,36 @@ function generateCorporateBrochurePDF() {
 
       // Left accent pill (rounded inside to avoid square protrusion!)
       doc.setFillColor(...COLOR_PRIMARY);
-      doc.roundedRect(cx + 1.2, y + 2.0, 2.6, csH - 4.0, 1.3, 1.3, 'F');
+      doc.roundedRect(cx + 1.2, y + 2.0, 2.4, csH - 4.0, 1.2, 1.2, 'F');
 
       doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(9.5);
+      doc.setFontSize(8.8);
       doc.setTextColor(...COLOR_DARK);
-      doc.text(c.name, cx + 7.0, y + 6.8);
+      doc.text(c.name, cx + 5.5, y + 6.5);
 
       doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(7.5);
+      doc.setFontSize(6.8);
       doc.setTextColor(...COLOR_ACCENT);
-      doc.text(c.tag, cx + 7.0, y + 11.0);
+      doc.text(c.tag, cx + 5.5, y + 10.5);
 
       // Description text
       doc.setFont(FONT_NAME, 'normal');
-      doc.setFontSize(8.2);
+      doc.setFontSize(7.4);
       doc.setTextColor(...COLOR_BODY);
-      const cLines = doc.splitTextToSize(c.desc, csW - 14);
-      doc.text(cLines, cx + 7.0, y + 16.0);
+      const cLines = doc.splitTextToSize(c.desc, csW - 8.5);
+      doc.text(cLines, cx + 5.5, y + 15.0);
 
       // Dynamically calculate impact Y so it is IMPOSSIBLE to collide!
-      const impY = y + 16.0 + (cLines.length * 4.0) + 2.2;
+      const impY = y + 15.0 + (cLines.length * 3.6) + 2.0;
 
       doc.setFont(FONT_NAME, 'bold');
-      doc.setFontSize(8.0);
+      doc.setFontSize(7.2);
       doc.setTextColor(...COLOR_SUCCESS);
-      const impLines = doc.splitTextToSize(c.impact, csW - 14);
-      doc.text(impLines, cx + 7.0, impY);
+      const impLines = doc.splitTextToSize(c.impact, csW - 8.5);
+      doc.text(impLines, cx + 5.5, impY);
     });
 
-    y += csH + 7.5;
+    y += csH + 6.5;
 
     // ==========================================
     // FICHA CORPORATIVA & CANALES OFICIALES DE CONTACTO
