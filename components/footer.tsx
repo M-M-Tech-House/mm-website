@@ -24,6 +24,7 @@ const quickLinks = [
   { name: "Mentoría PoC Gratuita", href: "/mentoria" },
   { name: "Descargar Programa PoC (PDF)", href: "/Programa_Mentoria_PoC_MM_Tech_House.pdf" },
   { name: "Contacto", href: "#contacto" },
+  { name: "Privacidad Facebook", href: "/privacidad-facebook" },
 ]
 
 export function Footer() {

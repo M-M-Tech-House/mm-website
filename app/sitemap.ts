@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/herramientas/automatizacion-iot',
     '/herramientas/politica-sst',
     '/herramientas/politica-calidad',
+    '/privacidad-facebook',
+    '/privacidad-facebook/eliminacion-de-datos',
   ]
 
   return routes.map((route) => ({
