@@ -1061,7 +1061,7 @@ export default function AutomatizacionIotPage() {
             "@context": "https://schema.org",
             "@type": "WebApplication",
             "name": "Constructor Visual de Automatizaciones IoT por Nodos",
-            "url": "https://mmtechhouse.com/herramientas/automatizacion-iot",
+            "url": "https://mmtechhouse.co/herramientas/automatizacion-iot",
             "applicationCategory": "DeveloperApplication",
             "operatingSystem": "All",
             "browserRequirements": "Requires JavaScript. Requires HTML5 Canvas.",

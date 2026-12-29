@@ -14,13 +14,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Generador de Cuenta de Cobro Gratis | En Línea y PDF',
     description: 'Crea tu cuenta de cobro online gratis en segundos. Formato profesional en PDF para Colombia listo para descargar e imprimir.',
-    url: 'https://mmtechhouse.com/herramientas/cuenta-de-cobro',
+    url: 'https://mmtechhouse.co/herramientas/cuenta-de-cobro',
     siteName: 'M&M Tech House',
     locale: 'es_CO',
     type: 'website',
     images: [
       {
-        url: 'https://mmtechhouse.com/images/og-cuenta-de-cobro.jpg',
+        url: 'https://mmtechhouse.co/images/og-cuenta-de-cobro.jpg',
         width: 1200,
         height: 630,
         alt: 'Generador de Cuenta de Cobro Gratis - M&M Tech House',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Generador de Cuenta de Cobro Gratis | En Línea y PDF',
     description: 'Crea tu cuenta de cobro online gratis en segundos. Formato profesional en PDF para Colombia listo para descargar e imprimir.',
-    images: ['https://mmtechhouse.com/images/og-cuenta-de-cobro.jpg'],
+    images: ['https://mmtechhouse.co/images/og-cuenta-de-cobro.jpg'],
   }
 }
 

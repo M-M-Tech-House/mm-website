@@ -766,7 +766,7 @@ export default function CuentaDeCobroPage() {
               "@context": "https://schema.org",
               "@type": "WebApplication",
               "name": "Generador de Cuenta de Cobro Gratis",
-              "url": "https://mmtechhouse.com/herramientas/cuenta-de-cobro",
+              "url": "https://mmtechhouse.co/herramientas/cuenta-de-cobro",
               "applicationCategory": "BusinessApplication",
               "operatingSystem": "All",
               "browserRequirements": "Requires JavaScript. Requires HTML5.",

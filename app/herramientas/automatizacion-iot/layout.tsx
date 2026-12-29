@@ -14,13 +14,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Constructor de Automatizaciones IoT por Nodos | M&M Tech House',
     description: 'Diseña, conecta y simula automatizaciones domóticas de forma visual por nodos. Elige protocolos como Matter y Zigbee en tiempo real.',
-    url: 'https://mmtechhouse.com/herramientas/automatizacion-iot',
+    url: 'https://mmtechhouse.co/herramientas/automatizacion-iot',
     siteName: 'M&M Tech House',
     locale: 'es_CO',
     type: 'website',
     images: [
       {
-        url: 'https://mmtechhouse.com/images/og-automatizacion-iot.jpg',
+        url: 'https://mmtechhouse.co/images/og-automatizacion-iot.jpg',
         width: 1200,
         height: 630,
         alt: 'Constructor Visual de Automatizaciones IoT - M&M Tech House',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Constructor de Automatizaciones IoT por Nodos | M&M Tech House',
     description: 'Diseña y simula flujos inteligentes IoT por nodos de forma visual y gratuita.',
-    images: ['https://mmtechhouse.com/images/og-automatizacion-iot.jpg'],
+    images: ['https://mmtechhouse.co/images/og-automatizacion-iot.jpg'],
   }
 }
 

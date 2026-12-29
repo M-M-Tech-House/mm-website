@@ -15,13 +15,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Dashboard OEE Interactivo | Medición de Eficiencia Industrial',
     description: 'Calcula y analiza el OEE de tu planta de producción. Tacómetro SVG interactivo con análisis de paradas y control de piezas defectuosas.',
-    url: 'https://mmtechhouse.com/herramientas/dashboard-oee',
+    url: 'https://mmtechhouse.co/herramientas/dashboard-oee',
     siteName: 'M&M Tech House',
     locale: 'es_CO',
     type: 'website',
     images: [
       {
-        url: 'https://mmtechhouse.com/images/og-dashboard-oee.jpg',
+        url: 'https://mmtechhouse.co/images/og-dashboard-oee.jpg',
         width: 1200,
         height: 630,
         alt: 'Dashboard OEE Interactivo - M&M Tech House',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Dashboard OEE Interactivo | Medición de Eficiencia Industrial',
     description: 'Visualiza la disponibilidad, rendimiento y calidad de tus líneas de producción con nuestro velocímetro OEE en tiempo real.',
-    images: ['https://mmtechhouse.com/images/og-dashboard-oee.jpg'],
+    images: ['https://mmtechhouse.co/images/og-dashboard-oee.jpg'],
   }
 }
 

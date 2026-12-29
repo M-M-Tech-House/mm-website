@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://mmtechhouse.com'),
+  metadataBase: new URL('https://mmtechhouse.co'),
   title: 'M&M Tech House | Tecnología Simple y a Tu Medida',
   description: 'Arquitectura de software que transforma problemas complejos en soluciones elegantes. Cloud Architecture, SaaS Development y Consultoría Estratégica.',
   keywords: ['software', 'arquitectura', 'cloud', 'aws', 'saas', 'desarrollo', 'colombia'],
@@ -37,21 +37,21 @@ const schemaMarkup = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://mmtechhouse.com/#website",
-      "url": "https://mmtechhouse.com",
+      "@id": "https://mmtechhouse.co/#website",
+      "url": "https://mmtechhouse.co",
       "name": "M&M Tech House",
       "alternateName": ["MM Tech House", "M&M Tech House S.A.S."],
       "description": "Arquitectura de software que transforma problemas complejos en soluciones elegantes."
     },
     {
       "@type": "Organization",
-      "@id": "https://mmtechhouse.com/#organization",
+      "@id": "https://mmtechhouse.co/#organization",
       "name": "M&M Tech House",
       "alternateName": "MM Tech House",
-      "url": "https://mmtechhouse.com",
+      "url": "https://mmtechhouse.co",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://mmtechhouse.com/images/logo.png"
+        "url": "https://mmtechhouse.co/images/logo.png"
       },
       "sameAs": [
         "https://www.linkedin.com/company/111298213/",
@@ -66,7 +66,7 @@ const schemaMarkup = {
     },
     {
       "@type": "ItemList",
-      "@id": "https://mmtechhouse.com/#sitelinks",
+      "@id": "https://mmtechhouse.co/#sitelinks",
       "name": "Herramientas de M&M Tech House",
       "itemListElement": [
         {
@@ -74,42 +74,42 @@ const schemaMarkup = {
           "position": 1,
           "name": "Cuenta de Cobro",
           "description": "Generador de cuenta de cobro profesional gratis en Colombia",
-          "url": "https://mmtechhouse.com/herramientas/cuenta-de-cobro"
+          "url": "https://mmtechhouse.co/herramientas/cuenta-de-cobro"
         },
         {
           "@type": "SiteNavigationElement",
           "position": 2,
           "name": "Dashboard OEE",
           "description": "Medidor y analítica de eficiencia de planta de producción",
-          "url": "https://mmtechhouse.com/herramientas/dashboard-oee"
+          "url": "https://mmtechhouse.co/herramientas/dashboard-oee"
         },
         {
           "@type": "SiteNavigationElement",
           "position": 3,
           "name": "Constructor IoT",
           "description": "Programación visual y simulación de automatizaciones IoT",
-          "url": "https://mmtechhouse.com/herramientas/automatizacion-iot"
+          "url": "https://mmtechhouse.co/herramientas/automatizacion-iot"
         },
         {
           "@type": "SiteNavigationElement",
           "position": 4,
           "name": "Políticas SG-SST",
           "description": "Generador y asistente de políticas SG-SST obligatorio",
-          "url": "https://mmtechhouse.com/herramientas/politica-sst"
+          "url": "https://mmtechhouse.co/herramientas/politica-sst"
         },
         {
           "@type": "SiteNavigationElement",
           "position": 5,
           "name": "Políticas SGC ISO 9001",
           "description": "Asistente y generador de políticas SGC ISO 9001",
-          "url": "https://mmtechhouse.com/herramientas/politica-calidad"
+          "url": "https://mmtechhouse.co/herramientas/politica-calidad"
         },
         {
           "@type": "SiteNavigationElement",
           "position": 6,
           "name": "Encaja",
           "description": "Sincroniza tus bases de datos locales y offline a Google Sheets",
-          "url": "https://mmtechhouse.com/encaja"
+          "url": "https://mmtechhouse.co/encaja"
         }
       ]
     }

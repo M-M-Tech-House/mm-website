@@ -14,13 +14,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Generador de Políticas SG-SST & Diagnóstico de Riesgos | M&M Tech House',
     description: 'Diagnostica la clase de riesgo legal de tu empresa y genera el formato de Política SG-SST obligatorio de forma gratuita y visual.',
-    url: 'https://mmtechhouse.com/herramientas/politica-sst',
+    url: 'https://mmtechhouse.co/herramientas/politica-sst',
     siteName: 'M&M Tech House',
     locale: 'es_CO',
     type: 'website',
     images: [
       {
-        url: 'https://mmtechhouse.com/images/og-politica-sst.jpg',
+        url: 'https://mmtechhouse.co/images/og-politica-sst.jpg',
         width: 1200,
         height: 630,
         alt: 'Generador de Políticas SG-SST - M&M Tech House',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Generador de Políticas SG-SST & Diagnóstico de Riesgos | M&M Tech House',
     description: 'Genera el formato de Política SG-SST obligatorio y evalúa tu riesgo legal gratis en minutos.',
-    images: ['https://mmtechhouse.com/images/og-politica-sst.jpg'],
+    images: ['https://mmtechhouse.co/images/og-politica-sst.jpg'],
   }
 }
 

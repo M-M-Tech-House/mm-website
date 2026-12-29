@@ -14,13 +14,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Generador de Políticas SGC ISO 9001 & Diagnóstico de Madurez | M&M Tech House',
     description: 'Genera el formato de Política de Calidad ISO 9001:2015 adaptado a tu sector y tamaño de empresa en minutos.',
-    url: 'https://mmtechhouse.com/herramientas/politica-calidad',
+    url: 'https://mmtechhouse.co/herramientas/politica-calidad',
     siteName: 'M&M Tech House',
     locale: 'es_CO',
     type: 'website',
     images: [
       {
-        url: 'https://mmtechhouse.com/images/og-politica-calidad.jpg',
+        url: 'https://mmtechhouse.co/images/og-politica-calidad.jpg',
         width: 1200,
         height: 630,
         alt: 'Generador de Políticas SGC ISO 9001 - M&M Tech House',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Generador de Políticas SGC ISO 9001 & Diagnóstico de Madurez | M&M Tech House',
     description: 'Genera tu Política de Calidad ISO 9001:2015 obligatoria gratis.',
-    images: ['https://mmtechhouse.com/images/og-politica-calidad.jpg'],
+    images: ['https://mmtechhouse.co/images/og-politica-calidad.jpg'],
   }
 }
 

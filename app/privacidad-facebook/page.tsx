@@ -59,14 +59,14 @@ export const metadata: Metadata = {
   title: "Política de Privacidad de Facebook y Messenger | M&M Tech House",
   description:
     "Cómo M&M Tech House recopila, usa, protege y permite eliminar los datos recibidos de Facebook y Messenger a través de Meta Graph API.",
-  alternates: { canonical: "https://mmtechhouse.com/privacidad-facebook" },
+  alternates: { canonical: "https://mmtechhouse.co/privacidad-facebook" },
   openGraph: {
     title: "Política de Privacidad de Facebook y Messenger | M&M Tech House",
     description:
       "Cómo M&M Tech House recopila, usa, protege y permite eliminar los datos recibidos de Facebook y Messenger a través de Meta Graph API.",
     type: "website",
     locale: "es_CO",
-    url: "https://mmtechhouse.com/privacidad-facebook",
+    url: "https://mmtechhouse.co/privacidad-facebook",
   },
 }
 
